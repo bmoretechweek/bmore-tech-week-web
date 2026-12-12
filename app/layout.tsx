@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import "@fontsource/figtree/400.css";
 import "@fontsource/figtree/500.css";
@@ -103,6 +104,12 @@ export default function RootLayout({
           <CookieNotice />
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Script
+          src="https://datafa.st/js/script.js"
+          data-website-id="dfid_NkMzxK2RVF41zqOJmuxkQ"
+          data-domain="www.bmoretechweek.com"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
