@@ -1,0 +1,496 @@
+import type { Metadata } from "next";
+
+/**
+ * Editable content for Bmore Tech Week 2027.
+ * Add confirmed sessions, exhibitors, sponsors, and partner events here.
+ * Do not add a partner event until the partnership, time, and capacity are confirmed.
+ * Bmore Tech Week runs Monday, April 26 through Wednesday, April 28, 2027.
+ * Set phase to "live" during the week to turn the homepage into the attendee view.
+ */
+
+export const sponsorCallUrl = "https://calendar.app.google/C69vNmaccTAaAgbf7";
+
+/** All-access pass checkout. Set NEXT_PUBLIC_TICKET_URL (Luma / Eventbrite / Stripe) before launch. */
+export const ticketUrl = process.env.NEXT_PUBLIC_TICKET_URL?.trim() || "";
+
+/** Primary nav CTA while checkout is closed (disabled). */
+export const ticketsSoonLabel = "Tickets announced soon";
+export const ticketsSoonHint = "Bmore Tech Week · April 2027 · Baltimore, MD";
+export const speakDeadlineLabel = "Speaker applications close December 30, 2026";
+
+/** Community “Fund a seat” sponsorship is currently hidden. */
+export const communitySponsorLive = false;
+
+/** Grassroots community sponsor amounts. Every $50 funds one student or laid-off pass. */
+export const communitySponsorAmounts = [25, 50, 75, 100, 150, 200, 250] as const;
+export const communitySponsorSeatCost = 50;
+
+export const communitySponsorCopy = {
+  kicker: "Community Sponsor",
+  title: "Fund a seat",
+  lede: "Every $50 puts a student or a laid-off neighbor in the room at Bmore Tech Week.",
+  belief:
+    "Not everyone has $500, $1,000, or $5,000+ to give a conference. We’re building this for Baltimore, so give what you can, from $25 up. The community starts with us first. Opportunities get made when we pull resources together, little by little.",
+  cta: "Checkout coming soon",
+  note: "Checkout will be added soon. You can still pick an amount to see how many seats it funds.",
+};
+
+export const sponsorPaths = [
+  {
+    href: "/corporate",
+    title: "Sponsor as a company",
+    text: "Sponsorships start at $250. Support the week’s curated program.",
+    tone: "corporate" as const,
+  },
+] as const;
+
+export const site = {
+  name: "Bmore Tech Week",
+  year: 2027,
+  url: "https://bmoretechweek.com",
+  email: "hello@bmoretechweek.com",
+  instagram: "https://www.instagram.com/bmoretechfest",
+  linkedin: "https://www.linkedin.com/company/bmore-tech-fest",
+  phase: "preview" as "preview" | "live",
+  liveDay: "tuesday" as DayId,
+  dates: "April 2027",
+  when: "",
+  where: "Baltimore, Maryland",
+  tagline: "Build. Learn. Connect.",
+  promise: "Build. Learn. Connect.",
+  headline: "Your next idea, skill, or connection starts here.",
+  sell: "Three days to explore what technology can do, learn by doing, and meet the people shaping what’s next in Baltimore.",
+  ticketLine: "Bmore Tech Week · April 2027 · Baltimore, MD",
+  idea: "Technology should create more opportunities for everyday people.",
+  positioning: "Baltimore’s three-day technology week for builders, curious minds, and people ready for what’s next.",
+  room: "Technology professionals, founders, entrepreneurs, creatives, students, and community leaders come together to learn, build, connect, and celebrate.",
+  roomHeadline: "The people shaping what’s next.",
+  roomKicker: "Who you’ll meet",
+  identityTitle: "Technology is for everyone.",
+  identityLede:
+    "Discover what technology can do for your work and your community. Learn by doing, meet people across Baltimore, and leave with ideas you can use.",
+  passes: "Get the pass",
+  whyHeadline: "New ideas. Useful skills. Real connections.",
+  whyLede: "Try something hands-on, hear how technology is changing work and daily life, and meet people who can help you take your next step.",
+  venueShort: "4MLK · 4 N Martin Luther King Jr Blvd, Baltimore, MD 21201",
+};
+/** Founder story. Lives on About. Keep the homepage short. */
+export const founderStory = {
+  title: "Why Bmore Tech Week Exists",
+  name: "Khalif Cooper",
+  linkedin: "https://www.linkedin.com/in/kcooperdev/",
+  paragraphs: [
+    "Khalif Cooper founded Bmore Tech Week after growing up in Philadelphia and living in Atlanta, where he watched the city transform into a tech powerhouse over more than fifteen years.",
+    "He discovered technology as a career while working as a food server at a tech conference. A theater grad with no formal background in the field, he taught himself from a laptop, showed up at events, and put his work in front of people. When there wasn’t a path, he built one.",
+    "Having spent nearly every summer in Baltimore growing up, he had long been drawn to the city’s culture. More than five years ago, a job brought him here for good. While living and building locally, he recognized the same potential he had seen in Atlanta: the builders are already here.",
+    "That belief shaped everything that followed: helping people break into tech, building community, and growing a Baltimore-rooted network past 1,200 people. Now, that work culminates in gathering the ecosystem for three days each spring.",
+    "His motto is simple: It’s never too late to start, and you’re never too old to build. The key is to keep showing up.",
+    "Bmore Tech Week exists to make space for Baltimore’s technology community to learn, build, connect, and celebrate together.",
+  ],
+};
+
+export const festTargets = [
+  "300+ attendees",
+  "30 sessions",
+  "3 days",
+  "Three technology pillars",
+  "Hands-on workshops",
+];
+
+export const programmingTopics = [
+  "AI & Automation",
+  "Software Engineering",
+  "Cybersecurity",
+  "Biotechnology",
+  "MedTech & HealthTech",
+  "Product Management",
+  "UX & Design",
+  "Data & Analytics",
+  "Entrepreneurship",
+  "GovTech",
+] as const;
+
+export const programmingAreas = [
+  "AI & automation",
+  "Software & product",
+  "Cybersecurity",
+  "Health & life sciences",
+  "Data, GovTech & entrepreneurship",
+] as const;
+
+export const speakExamples = [
+  "Modernizing legacy systems in government",
+  "Shipping generative AI into production",
+  "Threat intelligence for critical infrastructure",
+  "Cloud security patterns that actually hold",
+  "Building a GovTech company that sells",
+  "AI engineering beyond the demo",
+  "Zero-trust architecture for public systems",
+  "What VCs look for in AI and cyber founders",
+];
+
+export type DayId = "monday" | "tuesday" | "wednesday";
+export type DayPart = "morning" | "afternoon" | "evening";
+export type Place = "hq" | "partner";
+
+export type DayStopKind = "hq" | "pause" | "city";
+
+export type DayPlace = {
+  name: string;
+  line: string;
+  href?: string;
+};
+
+export type DayStop = {
+  id: string;
+  when: string;
+  where: string;
+  title: string;
+  text: string;
+  kind: DayStopKind;
+  pair?: string;
+  places?: DayPlace[];
+};
+
+export type Pillar = {
+  id: DayId;
+  day: string;
+  date: string;
+  name: string;
+  night: string;
+  question: string;
+  tagline: string;
+  summary: string;
+  purpose: string;
+  stops: DayStop[];
+};
+
+export const pillars: Pillar[] = [
+  {
+    id: "monday",
+    day: "Monday",
+    date: "Monday",
+    name: "Monday",
+    night: "Bmore Tech Week kickoff",
+    question: "Who will you meet?",
+    tagline: "Community kickoff",
+    summary: "Meet Baltimore’s technology community and start the week together.",
+    purpose: "Kickoff details to be announced.",
+    stops: [],
+  },
+  {
+    id: "tuesday",
+    day: "Tuesday",
+    date: "Tuesday",
+    name: "Tuesday",
+    night: "Conference & workshops",
+    question: "What will you build?",
+    tagline: "Conference & workshops",
+    summary: "A day to build skills, explore ideas, and connect with Baltimore’s tech community.",
+    purpose: "Full programming to be announced.",
+    stops: [],
+  },
+  {
+    id: "wednesday",
+    day: "Wednesday",
+    date: "Wednesday",
+    name: "Wednesday",
+    night: "Conference, workshops & closing reception",
+    question: "What will you take with you?",
+    tagline: "Conference & closing reception",
+    summary: "Continue learning, make connections, and celebrate Baltimore’s tech community.",
+    purpose: "Conference and closing details to be announced.",
+    stops: [],
+  },
+];
+
+/** Broad programming areas across Bmore Tech Week. */
+export const techPillars = [
+  {
+    id: "tuesday",
+    label: "Build",
+    name: "Engineering & Artificial Intelligence",
+    text: "Explore how technology gets built, from software engineering and AI to product management and entrepreneurship.",
+    focus: [
+      "Software engineering",
+      "Artificial intelligence",
+      "Product management",
+      "Entrepreneurship",
+    ],
+  },
+  {
+    id: "wednesday",
+    label: "Design & Deliver",
+    name: "Product, UX & Public Interest Tech",
+    text: "Shape useful, accessible experiences across digital products, government technology, and healthcare.",
+    focus: [
+      "Product management",
+      "UX and design",
+      "GovTech",
+      "HealthTech",
+    ],
+  },
+  {
+    id: "monday",
+    label: "Secure & Discover",
+    name: "Cybersecurity & Life Sciences",
+    text: "Examine how technology protects critical systems and advances discovery in life sciences.",
+    focus: [
+      "Cybersecurity",
+      "Life sciences",
+      "Security engineering",
+      "Emerging technologies",
+    ],
+  },
+] as const;
+
+/** @deprecated Use techPillars. Kept for any leftover imports. */
+export const tracks = techPillars.map((pillar) => ({
+  name: pillar.name,
+  text: pillar.text,
+}));
+
+export const programmingSummary = "Program details are being confirmed. Session announcements are coming soon.";
+
+export const sponsorAudience = [
+  "Technology professionals",
+  "Founders and entrepreneurs",
+  "Creatives and students",
+  "Community leaders and remote workers",
+  "Product, UX, and design practitioners",
+  "Technology executives and investors",
+];
+
+/** Confirmed founding supporters only. Add a name when the partnership is real. */
+export const foundingSupporters: { name: string; role: string }[] = [];
+
+export const scheduleExperiences = "Bmore Tech Week brings three days of technology, learning, and connection to Baltimore in April 2027. Full programming to be announced.";
+
+export const hq = {
+  venue: "4MLK",
+  websiteUrl: "",
+  street: "4 N Martin Luther King Jr Blvd",
+  cityLine: "Baltimore, MD 21201",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=4MLK%2C%204%20N%20Martin%20Luther%20King%20Jr%20Blvd%2C%20Baltimore%2C%20MD%2021201",
+  holds: [
+    "Registration and check-in",
+    "Conference and workshops",
+    "Main programming",
+    "Workshops",
+    "Talks",
+    "Networking",
+    "Sponsor experiences",
+    "Selected evening programming",
+  ],
+};
+
+export const waysIn: { href: string; title: string; text: string }[] = [
+  { href: "/speak", title: "Speak", text: "Pitch a practical workshop or tech talk. Applications close December 30, 2026." },
+  {
+    href: "/corporate",
+    title: "Sponsor",
+    text: communitySponsorLive
+      ? "Community gifts and company sponsorships start at $250."
+      : "Sponsorships start at $250. Book a call to find the right fit.",
+  },
+];
+
+export const nav = {
+  primary: [
+    { href: "/", label: "Home" },
+    { href: "/speak", label: "Apply to speak" },
+    { href: "/corporate", label: "Partner with us" },
+  ],
+};
+
+export type ScheduleItem = {
+  id: string;
+  day: DayId;
+  time: string;
+  title: string;
+  description: string;
+  speakers: string[];
+  venue: string;
+  category: string;
+  registration: string;
+  place: Place;
+  part: DayPart;
+};
+
+/** Confirmed sessions only. Leave empty until programming is set. */
+export const schedule: ScheduleItem[] = [];
+
+export type Exhibitor = {
+  name: string;
+  url?: string;
+};
+
+/** Confirmed exhibitors only. */
+export const exhibitors: Exhibitor[] = [];
+
+export type SponsorPackage = {
+  id: string;
+  name: string;
+  price?: string;
+  summary: string;
+  includes: string[];
+};
+
+/**
+ * Draft 2027 sponsorship packages. Confirm delivery details before agreement.
+ */
+export const sponsorPackages: SponsorPackage[] = [
+  {
+    id: "community",
+    name: "Community Sponsor",
+    price: "$250",
+    summary: "A clear way to show your support for the week.",
+    includes: [
+      "Logo on the Bmore Tech Week sponsor page",
+      "Inclusion in a shared sponsor thank-you",
+      "1 conference pass",
+    ],
+  },
+  {
+    id: "supporting",
+    name: "Supporting Sponsor",
+    price: "$500",
+    summary: "Give your organization more visibility with the community.",
+    includes: [
+      "Everything in Community",
+      "Larger logo placement on the sponsor page",
+      "One dedicated social media spotlight",
+      "2 conference passes",
+    ],
+  },
+  {
+    id: "presenting",
+    name: "Presenting Sponsor",
+    price: "$1,000",
+    summary: "Lead the sponsor lineup and be recognized during the conference.",
+    includes: [
+      "Everything in Supporting",
+      "Top logo placement on the website and sponsor page",
+      "Recognition during a main conference session",
+      "4 conference passes",
+    ],
+  },
+];
+
+export const sponsorLeadPrivacyNote =
+  "To protect attendee privacy, we never distribute unconsented email lists. On-site lead capture is limited to attendees who voluntarily check in at a sponsor table.";
+
+export const partnerFilters = [
+  "All",
+  "Networking",
+  "GovTech",
+  "AI",
+  "Cybersecurity",
+  "Startups",
+  "Community",
+] as const;
+
+export type PartnerFilter = (typeof partnerFilters)[number];
+
+export type PartnerEvent = {
+  id: string;
+  name: string;
+  host: string;
+  venue: string;
+  neighborhood: string;
+  date: string;
+  time: string;
+  description: string;
+  category: Exclude<PartnerFilter, "All">;
+  capacity: string;
+  ticket: string;
+  rsvpUrl?: string;
+  day?: DayId;
+};
+
+/** Confirmed partner events only. */
+export const partnerEvents: PartnerEvent[] = [];
+
+export type ExploringVenue = {
+  id: string;
+  name: string;
+  neighborhood: string;
+  address: string;
+  focus: string;
+  categories: Exclude<PartnerFilter, "All">[];
+  possible: string[];
+};
+
+/**
+ * Venues in conversation. These are not confirmed Tech Week events.
+ * Move a venue into `partnerEvents` only after details are confirmed.
+ */
+export const exploringVenues: ExploringVenue[] = [
+  {
+    id: "spark",
+    name: "Spark Baltimore",
+    neighborhood: "Downtown",
+    address: "8 Market Place, Baltimore, MD 21202",
+    focus: "Founders",
+    categories: ["Startups", "Networking"],
+    possible: [
+      "Founders",
+      "Entrepreneurship",
+      "Startups",
+      "Founder networking",
+      "Startup ecosystem conversations",
+    ],
+  },
+  {
+    id: "gallery",
+    name: "1023 W Baltimore St Art Gallery",
+    neighborhood: "Poppleton",
+    address: "1023 W Baltimore St, Baltimore, MD 21223",
+    focus: "Community gathering",
+    categories: ["Community", "Networking"],
+    possible: [
+      "Community gathering",
+      "Networking",
+      "Creative showcases",
+      "After-hours programming",
+    ],
+  },
+  {
+    id: "jerk-at-nite",
+    name: "Jerk At Nite",
+    neighborhood: "Downtown",
+    address: "21 N Eutaw St, Baltimore, MD 21201",
+    focus: "Social",
+    categories: ["Networking", "Community"],
+    possible: [
+      "Networking",
+      "Social gathering",
+      "Food",
+      "Community",
+      "After-hours programming",
+      "Closing celebration",
+    ],
+  },
+];
+
+export function formatPrice(amount: number) {
+  return `$${amount}`;
+}
+
+export function pageMeta(title: string, description: string): Metadata {
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} · ${site.name} ${site.year}`,
+      description,
+    },
+    twitter: {
+      title: `${title} · ${site.name} ${site.year}`,
+      description,
+    },
+  };
+}
+
+export const homeDescription =
+  "A three-day gathering for Baltimore’s tech community in April 2027. Explore new ideas, learn by doing, and meet the people shaping what comes next.";
