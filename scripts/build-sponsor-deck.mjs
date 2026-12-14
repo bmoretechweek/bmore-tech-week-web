@@ -937,7 +937,7 @@ packageSlide({
     fill: { color: C.orange },
     rectRadius: 0.12,
   });
-  s.addText("Partner with us for April 2027", {
+  s.addText("Partner with us for April 26–28, 2027", {
     x: 0.85,
     y: 5.7,
     w: 8,

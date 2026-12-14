@@ -15,7 +15,7 @@ export const ticketUrl = process.env.NEXT_PUBLIC_TICKET_URL?.trim() || "";
 
 /** Primary nav CTA while checkout is closed (disabled). */
 export const ticketsSoonLabel = "Tickets announced soon";
-export const ticketsSoonHint = "Bmore Tech Week · April 2027 · Baltimore, MD";
+export const ticketsSoonHint = "Bmore Tech Week · April 26–28, 2027 · Baltimore, MD";
 
 /** Community “Fund a seat” sponsorship is currently hidden. */
 export const communitySponsorLive = false;
@@ -52,14 +52,14 @@ export const site = {
   linkedin: "https://www.linkedin.com/company/bmore-tech-fest",
   phase: "preview" as "preview" | "live",
   liveDay: "tuesday" as DayId,
-  dates: "April 2027",
+  dates: "April 26–28, 2027",
   when: "",
   where: "Baltimore, Maryland",
   tagline: "Build. Learn. Connect.",
   promise: "Build. Learn. Connect.",
   headline: "Your next idea, skill, or connection starts here.",
   sell: "Three days to explore what technology can do, learn by doing, and meet the people shaping what’s next in Baltimore.",
-  ticketLine: "Bmore Tech Week · April 2027 · Baltimore, MD",
+  ticketLine: ticketsSoonHint,
   idea: "Technology should create more opportunities for everyday people.",
   positioning: "Baltimore’s three-day technology week for builders, curious minds, and people ready for what’s next.",
   room: "Technology professionals, founders, entrepreneurs, creatives, students, and community leaders come together to learn, build, connect, and celebrate.",
@@ -263,7 +263,7 @@ export const sponsorAudience = [
 /** Confirmed founding supporters only. Add a name when the partnership is real. */
 export const foundingSupporters: { name: string; role: string }[] = [];
 
-export const scheduleExperiences = "Bmore Tech Week brings three days of technology, learning, and connection to Baltimore in April 2027. Full programming to be announced.";
+export const scheduleExperiences = "Bmore Tech Week brings three days of technology, learning, and connection to Baltimore April 26–28, 2027. Full programming to be announced.";
 
 export const hq = {
   venue: "4MLK",
@@ -490,4 +490,4 @@ export function pageMeta(title: string, description: string): Metadata {
 }
 
 export const homeDescription =
-  "A three-day gathering for Baltimore’s tech community in April 2027. Explore new ideas, learn by doing, and meet the people shaping what comes next.";
+  "A three-day gathering for Baltimore’s tech community April 26–28, 2027. Explore new ideas, learn by doing, and meet the people shaping what comes next.";

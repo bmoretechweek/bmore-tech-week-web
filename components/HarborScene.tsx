@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/lib/site";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Topbar } from "@/components/Topbar";
@@ -66,7 +67,7 @@ export function HarborScene() {
 
       if (night > 0.8 && !announced.current) {
         announced.current = true;
-        setStatus("Bmore Tech Week. April 2027.");
+        setStatus(`Bmore Tech Week. ${site.dates}.`);
       }
       if (night < 0.2 && announced.current) {
         announced.current = false;
@@ -114,7 +115,7 @@ export function HarborScene() {
       className={pinClass}
       id="main"
       data-nav-tone={navTone}
-      aria-label="Bmore Tech Week, April 2027, from sunset into night."
+      aria-label={`Bmore Tech Week, ${site.dates}, from sunset into night.`}
     >
       <Topbar scene />
       <div className="cycle-progress" aria-hidden="true" />
@@ -176,7 +177,7 @@ export function HarborScene() {
               <span>Tech Week</span>
             </h1>
             <p className="night-eyebrow night-title-date">
-              <time dateTime="2027-04"><span className="night-title-accent">April 2027</span></time>
+              <span className="night-title-accent">{site.dates}</span>
             </p>
           </div>
         </div>
