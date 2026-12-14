@@ -15,9 +15,6 @@ export default function NotFound() {
             <Link className="week-btn week-btn-ghost" href="/">
               Home
             </Link>
-            <Link className="week-btn week-btn-ghost" href="/speak">
-              Speak
-            </Link>
             <Link className="week-btn week-btn-ghost" href="/corporate">
               Partner
             </Link>

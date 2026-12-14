@@ -16,7 +16,6 @@ export const ticketUrl = process.env.NEXT_PUBLIC_TICKET_URL?.trim() || "";
 /** Primary nav CTA while checkout is closed (disabled). */
 export const ticketsSoonLabel = "Tickets announced soon";
 export const ticketsSoonHint = "Bmore Tech Week · April 2027 · Baltimore, MD";
-export const speakDeadlineLabel = "Speaker applications close December 30, 2026";
 
 /** Community “Fund a seat” sponsorship is currently hidden. */
 export const communitySponsorLive = false;
@@ -285,7 +284,6 @@ export const hq = {
 };
 
 export const waysIn: { href: string; title: string; text: string }[] = [
-  { href: "/speak", title: "Speak", text: "Pitch a practical workshop or tech talk. Applications close December 30, 2026." },
   {
     href: "/corporate",
     title: "Sponsor",
@@ -298,7 +296,6 @@ export const waysIn: { href: string; title: string; text: string }[] = [
 export const nav = {
   primary: [
     { href: "/", label: "Home" },
-    { href: "/speak", label: "Apply to speak" },
     { href: "/corporate", label: "Partner with us" },
   ],
 };

@@ -1,10 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Topbar } from "@/components/Topbar";
 import { currentNavTone } from "@/lib/nav-tone";
-import { site } from "@/lib/site";
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotion(sync: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", sync);
+  return () => media.removeEventListener("change", sync);
+}
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
@@ -13,24 +20,17 @@ function clamp(value: number, min = 0, max = 1) {
 export function HarborScene() {
   const pin = useRef<HTMLElement>(null);
   const announced = useRef(false);
-  const [reduced, setReduced] = useState(false);
+  const reduced = useSyncExternalStore(
+    subscribeToMotion,
+    () => window.matchMedia(motionQuery).matches,
+    () => null,
+  );
   const [mode, setMode] = useState<"sunset" | "night">("night");
   const [hintOn, setHintOn] = useState(true);
   const [isNight, setIsNight] = useState(false);
   const [isPast, setIsPast] = useState(false);
   const [navTone, setNavTone] = useState("night");
   const [status, setStatus] = useState("");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-
   useEffect(() => {
     const el = pin.current;
     if (!el) return;
@@ -121,7 +121,7 @@ export function HarborScene() {
       <p className="sr-only" aria-live="polite">
         {status}
       </p>
-      {mounted && reduced ? (
+      {reduced ? (
         <div className="mode-toggle">
           <button type="button" aria-pressed={mode === "sunset"} onClick={() => setMode("sunset")}>
             Sunset
