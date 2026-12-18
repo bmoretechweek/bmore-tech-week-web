@@ -3,7 +3,8 @@ import { SponsorBoard } from "@/components/SponsorBoard";
 import { pageMeta, sponsorCallUrl } from "@/lib/site";
 
 export const metadata = pageMeta(
-  "Partner with Baltimore Tech Week",
+  "/corporate",
+  "Sponsorship",
   "Reach the people building and investing in technology across Baltimore. Sponsor Baltimore Tech Week and support the festival’s talks and workshops.",
 );
 

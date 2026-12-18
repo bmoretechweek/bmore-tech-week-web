@@ -8,6 +8,15 @@ import "@fontsource/space-grotesk/latin-500.css";
 import "@fontsource/space-grotesk/latin-600.css";
 import { sponsorTierCopy } from "@/lib/involve";
 
+export const metadata = { alternates: { canonical: "/" } };
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
+};
+
 function TicketAction() {
   return ticketUrl ? (
     <Link className="guide-button" href="/tickets">Get Tickets <ArrowUpRight /></Link>
@@ -19,6 +28,7 @@ function TicketAction() {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <HarborScene />
       <main className="landing-page guide">
         <div className="guide-inner">

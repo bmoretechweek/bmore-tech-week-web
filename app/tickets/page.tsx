@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMeta, site, ticketUrl } from "@/lib/site";
 
 export const metadata = pageMeta(
+  "/tickets",
   "Tickets",
   `Ticket information for Baltimore Tech Week in Baltimore, ${site.dates}.`,
 );

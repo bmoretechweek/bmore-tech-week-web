@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata = pageMeta(
+  "/conduct",
   "Code of Conduct",
   "Baltimore Tech Week is for anyone curious about what is being built in the city. Harassment is not welcome.",
 );

@@ -46,7 +46,7 @@ export const sponsorPaths = [
 export const site = {
   name: "Baltimore Tech Week",
   year: 2027,
-  url: "https://bmoretechweek.com",
+  url: "https://www.bmoretechweek.com",
   email: "hello@bmoretechweek.com",
   instagram: "https://www.instagram.com/bmoretechwk",
   linkedin: "https://www.linkedin.com/company/baltimore-tech-wk",
@@ -475,11 +475,14 @@ export function formatPrice(amount: number) {
   return `$${amount}`;
 }
 
-export function pageMeta(title: string, description: string): Metadata {
+export function pageMeta(path: string, title: string, description: string): Metadata {
   return {
     title,
     description,
+    alternates: { canonical: path },
     openGraph: {
+      siteName: site.name,
+      url: path,
       title: `${title} · ${site.name} ${site.year}`,
       description,
     },

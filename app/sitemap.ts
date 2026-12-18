@@ -13,7 +13,7 @@ const paths = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({
     url: `${site.url}${path}`,
-    lastModified: new Date("2026-11-03"),
+    lastModified: new Date("2026-12-18"),
     changeFrequency: "weekly",
     priority: path === "" ? 1 : 0.7,
   }));

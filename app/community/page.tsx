@@ -4,6 +4,7 @@ import { CommunityGive } from "@/components/CommunityGive";
 import { communitySponsorCopy, communitySponsorLive, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
+  "/community",
   "Community Sponsor",
   "Every $50 funds a student or laid-off neighbor at Baltimore Tech Week. Give $25–$250.",
 );

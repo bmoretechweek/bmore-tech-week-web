@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata = pageMeta(
+  "/privacy",
   "Privacy",
   "How Baltimore Tech Week uses form answers and cookies, including GDPR and CCPA choices.",
 );
