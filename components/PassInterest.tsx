@@ -6,7 +6,7 @@ import { ticketsSoonHint } from "@/lib/site";
 export function PassInterest({
   id = "pass-list",
   compact = false,
-  pass = "Bmore Tech Week event updates",
+  pass = "Baltimore Tech Week event updates",
   buttonLabel = "Join the list",
   successMessage = "You’re on the list. We’ll let you know when tickets and the program are announced.",
   hint = ticketsSoonHint,

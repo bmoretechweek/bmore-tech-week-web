@@ -57,7 +57,7 @@
 @media (min-width: 1041px) {
   .harbor-pin:not(.is-night):not(.is-past) .topbar-desktop,
   .harbor-pin:not(.is-night):not(.is-past) .topbar-cta {
-    opacity: var(--title);
+    opacity: var(--night);
   }
 }
 
@@ -1169,11 +1169,11 @@
   color: #f4cc5c;
 }
 
-/* Bmore Tech Week landing page */
+/* Baltimore Tech Week landing page */
 .landing-brand {
   margin: 0 0 0.85rem;
   color: #f4cc5c;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -1255,7 +1255,7 @@
 .landing-kicker {
   margin: 0 0 1.1rem;
   color: #a87908;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1298,7 +1298,7 @@
 .landing-opportunity-number {
   margin: 0;
   color: #a87908;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1346,7 +1346,7 @@
 .landing-topic-grid li > span {
   flex: 0 0 1.6rem;
   color: #f4cc5c;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
   font-size: 0.65rem;
 }
 
@@ -1390,7 +1390,7 @@
 .landing-day-date {
   margin: 0;
   color: #a87908;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1591,7 +1591,7 @@
 .pillar-label {
   margin: 0 0 0.4rem !important;
   color: #a87908 !important;
-  font-family: var(--font-mono), "JetBrains Mono", monospace !important;
+  font-family: var(--font-sans) !important;
   font-size: 0.68rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em;
@@ -2553,7 +2553,7 @@
 .landing-kicker {
   margin: 0 0 0.65rem;
   color: #705315;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -2639,7 +2639,7 @@
 .landing-day-date {
   margin: 0;
   color: #705315;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;

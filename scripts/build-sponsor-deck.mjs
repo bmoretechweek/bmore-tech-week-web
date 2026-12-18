@@ -51,7 +51,7 @@ const dayPerks = [
 ];
 
 function footer(slide, pptx) {
-  slide.addText("BMORE TECH WEEK", {
+  slide.addText("BALTIMORE TECH WEEK", {
     x: 0.5,
     y: 7.05,
     w: 4,
@@ -112,8 +112,8 @@ function bullets(slide, items, opts) {
 const pptx = new PptxGenJS();
 pptx.defineLayout({ name: "WIDE", width: 13.333, height: 7.5 });
 pptx.layout = "WIDE";
-pptx.author = "Bmore Tech Week";
-pptx.title = "Bmore Tech Week 2027 Sponsorship Deck";
+pptx.author = "Baltimore Tech Week";
+pptx.title = "Baltimore Tech Week 2027 Sponsorship Deck";
 
 // 1. Cover
 {
@@ -137,7 +137,7 @@ pptx.title = "Bmore Tech Week 2027 Sponsorship Deck";
     bold: true,
     margin: 0,
   });
-  s.addText("Bmore Tech Week", {
+  s.addText("Baltimore Tech Week", {
     x: 0.7,
     y: 2.5,
     w: 11,
@@ -412,8 +412,8 @@ pptx.title = "Bmore Tech Week 2027 Sponsorship Deck";
 
   const days = [
     { x: 0.55, tag: "MON · APR 26 · EVENING", tagColor: C.teal, head: "Kickoff Night", sub: "Open the week", body: "Monday evening kickoff with attendees, speakers, and the region’s tech community." },
-    { x: 4.7, tag: "TUE · APR 27", tagColor: C.orange, head: "Summit + evenings", sub: "Three pillars", body: "Bmore Build Summit by day. Optional partner-hosted evenings after 5:30." },
-    { x: 8.85, tag: "WED · APR 28", tagColor: C.blue, head: "Summit + Closing", sub: "Three pillars", body: "Bmore Build Summit by day. Closing Night to end the week." },
+    { x: 4.7, tag: "TUE · APR 27", tagColor: C.orange, head: "Summit + evenings", sub: "Three pillars", body: "Baltimore Tech Week daytime program. Optional partner-hosted evenings after 5:30." },
+    { x: 8.85, tag: "WED · APR 28", tagColor: C.blue, head: "Summit + Closing", sub: "Three pillars", body: "Baltimore Tech Week daytime program. Closing Night to end the week." },
   ];
   for (const d of days) {
     s.addShape(pptx.shapes.ROUNDED_RECTANGLE, {
@@ -496,7 +496,7 @@ pptx.title = "Bmore Tech Week 2027 Sponsorship Deck";
   const s = pptx.addSlide();
   s.addShape(pptx.shapes.RECTANGLE, { x: 0, y: 0, w: 13.333, h: 7.5, fill: { color: C.navy } });
   eyebrow(s, "PROVEN DEMAND");
-  title(s, "A response that sparked Bmore Tech Week");
+  title(s, "A response that sparked Baltimore Tech Week");
 
   s.addShape(pptx.shapes.ROUNDED_RECTANGLE, {
     x: 0.55,
@@ -593,7 +593,7 @@ pptx.title = "Bmore Tech Week 2027 Sponsorship Deck";
     margin: 0,
   });
   s.addText(
-    "In February 2026, Khalif Cooper organized an entire Baltimore tech week in just 21 days.\n\nThe overwhelming response (754+ registrations across seven events) revealed intense community hunger for connection and led directly to the launch of Bmore Tech Week.",
+    "In February 2026, Khalif Cooper organized an entire Baltimore tech week in just 21 days.\n\nThe overwhelming response (754+ registrations across seven events) revealed intense community hunger for connection and led directly to the launch of Baltimore Tech Week.",
     {
       x: 6.8,
       y: 3.25,
@@ -720,7 +720,7 @@ packageSlide({
   tagBg: "111111",
   name: "Presenting Sponsor",
   price: "$2,500",
-  blurb: "Be the featured sponsor across both days of the Bmore Build Summit.",
+  blurb: "Be the featured sponsor across the April 27–28 program at Baltimore Tech Week.",
   perks: dayPerks,
   cardFill: C.orange,
   textColor: C.navy,
@@ -829,7 +829,7 @@ packageSlide({
   const s = pptx.addSlide();
   s.addShape(pptx.shapes.RECTANGLE, { x: 0, y: 0, w: 13.333, h: 7.5, fill: { color: C.navy } });
   eyebrow(s, "JOIN US");
-  title(s, "Help build the first Bmore Tech Week");
+  title(s, "Help build the first Baltimore Tech Week");
 
   s.addShape(pptx.shapes.ROUNDED_RECTANGLE, {
     x: 0.55,

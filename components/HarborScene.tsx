@@ -39,9 +39,9 @@ export function HarborScene() {
 
     const paint = (progress: number) => {
       const travel = clamp(progress);
-      const night = clamp((travel - 0.16) / 0.52);
-      const title = clamp((travel - 0.42) / 0.34);
-      const intro = clamp(1 - travel / 0.42);
+      const sunsetEnd = 0.16;
+      const night = clamp((travel - sunsetEnd) / 0.52);
+      const intro = clamp(1 - travel / sunsetEnd);
       const hint = clamp(1 - travel / 0.22);
       const copy = night > 0.45 ? "#f3ead7" : "#16120c";
       const past = el.getBoundingClientRect().bottom <= 48;
@@ -51,7 +51,6 @@ export function HarborScene() {
 
       el.style.setProperty("--day", String(1 - night));
       el.style.setProperty("--night", String(night));
-      el.style.setProperty("--title", String(title));
       el.style.setProperty("--intro", String(intro));
       el.style.setProperty("--hint", String(hint));
       el.style.setProperty("--progress", String(travel));
@@ -67,7 +66,7 @@ export function HarborScene() {
 
       if (night > 0.8 && !announced.current) {
         announced.current = true;
-        setStatus(`Bmore Tech Week. ${site.dates}.`);
+        setStatus(`Baltimore Tech Week. ${site.dates}.`);
       }
       if (night < 0.2 && announced.current) {
         announced.current = false;
@@ -115,7 +114,7 @@ export function HarborScene() {
       className={pinClass}
       id="main"
       data-nav-tone={navTone}
-      aria-label={`Bmore Tech Week, ${site.dates}, from sunset into night.`}
+      aria-label={`Baltimore Tech Week, ${site.dates}, from sunset into night.`}
     >
       <Topbar scene />
       <div className="cycle-progress" aria-hidden="true" />
@@ -140,19 +139,27 @@ export function HarborScene() {
           fill
           priority
           sizes="100vw"
-          quality={78}
         />
-        <Image
-          className="plate plate-night"
-          src="/images/harbor-night.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={78}
-          aria-hidden={true}
-        />
+        <div className="night-harbor" aria-hidden="true">
+          <div className="night-art">
+            <Image className="plate" src="/images/harbor-night.jpg" alt="" fill unoptimized />
+            <svg width="0" height="0" className="absolute">
+              <defs>
+                <filter id="domino-tubes" colorInterpolationFilters="sRGB">
+                  {/* Isolate the bright painted lettering from the dark sign backing. */}
+                  <feColorMatrix values="0 0 0 0 1
+                                         0 .65 0 0 -.16
+                                         0 .42 0 0 -.12
+                                         2 1 0 0 -.85" />
+                </filter>
+              </defs>
+            </svg>
+            <div className="domino-light" />
+            <div className="domino-reflection" />
+          </div>
+        </div>
         <div className="plate-veil" />
-        <div className="hero-intro" aria-hidden="true">
+        <div className="hero-intro">
           <p className="hero-intro-message">
             <span>Explore what’s next in tech.</span>
             <span>Meet the people building it in Baltimore.</span>
@@ -161,7 +168,7 @@ export function HarborScene() {
         <button
           className={hintOn ? "day-scroll day-scroll-cue is-on" : "day-scroll day-scroll-cue"}
           type="button"
-          aria-label="Scroll into Bmore Tech Week"
+          aria-label="Scroll into Baltimore Tech Week"
           tabIndex={hintOn ? 0 : -1}
           onClick={scrollIn}
         >
@@ -173,7 +180,7 @@ export function HarborScene() {
         <div className="night-title" tabIndex={-1}>
           <div className="night-title-inner">
             <h1 id="landing-title">
-              <span>Bmore</span>
+              <span>Baltimore</span>{" "}
               <span>Tech Week</span>
             </h1>
             <p className="night-eyebrow night-title-date">

@@ -7,16 +7,16 @@ export default function NotFound() {
         <div className="week-wrap">
           <p className="week-kicker">404</p>
           <h1 className="week-title">Let’s get you back to the week.</h1>
-          <p className="week-lede">Find the event overview, share what you know, or explore ways to be part of Bmore Tech Week.</p>
+          <p className="week-lede">Explore the three days or find out how to sponsor Baltimore Tech Week.</p>
           <div className="week-actions">
             <Link className="week-btn" href="/#why-baltimore">
-              Why Baltimore
+              Festival Guide
             </Link>
             <Link className="week-btn week-btn-ghost" href="/">
               Home
             </Link>
             <Link className="week-btn week-btn-ghost" href="/corporate">
-              Partner
+              Become a Sponsor
             </Link>
           </div>
         </div>

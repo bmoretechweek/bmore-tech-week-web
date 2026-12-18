@@ -5,7 +5,7 @@ import { communitySponsorCopy, communitySponsorLive, pageMeta } from "@/lib/site
 
 export const metadata = pageMeta(
   "Community Sponsor",
-  "Every $50 funds a student or laid-off neighbor at Bmore Tech Week. Give $25–$250.",
+  "Every $50 funds a student or laid-off neighbor at Baltimore Tech Week. Give $25–$250.",
 );
 
 export default function CommunitySponsorPage() {

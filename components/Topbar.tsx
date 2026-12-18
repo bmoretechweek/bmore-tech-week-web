@@ -94,7 +94,7 @@ export function Topbar({
           <button type="button" className="topbar-drawer-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
           <div className="topbar-drawer" id="site-menu" role="dialog" aria-label="Menu">
             <Link href="/" className="topbar-drawer-brand" onClick={() => setOpen(false)}>
-              Bmore
+              Baltimore
               <br />
               <span>Tech</span> Week
             </Link>

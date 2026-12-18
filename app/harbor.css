@@ -11,7 +11,6 @@
   --copy: #16120c;
   --day: 1;
   --night: 0;
-  --title: 0;
   --hint: 1;
   --progress: 0;
 }
@@ -58,11 +57,88 @@ html:has(.harbor-pin) body {
   z-index: 1;
 }
 
-.plate-night {
-  opacity: var(--night);
+.night-harbor {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  /* Keep the sun on the viewport's center axis, clear of the left-aligned hero copy. */
-  object-position: 50% 52%;
+  opacity: var(--night);
+  container-type: size;
+  pointer-events: none;
+}
+
+/* Keep the light and the water in the same 1280 × 720 coordinate space. */
+.night-art {
+  position: absolute;
+  width: max(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  top: 52%;
+  translate: 0 -52%;
+  /* Center the harbor until the sign would cross the right margin. */
+  left: min(0px, 50cqw - 100cqh * 8 / 9, 92cqw - 80cqh * 16 / 9);
+}
+
+.domino-light {
+  position: absolute;
+  left: 73%;
+  top: 57%;
+  width: 7%;
+  height: 8%;
+  --red-lit: drop-shadow(0 0 1px #ff1000) drop-shadow(0 0 4px #ff130ac9) drop-shadow(0 0 12px #ff181796);
+  --red-low: drop-shadow(0 0 1px #ff1000bf) drop-shadow(0 0 3px #ff130a75) drop-shadow(0 0 8px #ff18174d);
+  filter: var(--red-lit);
+}
+
+.domino-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Align the crop using offset / (1 - crop size) on each axis. */
+  background: url(/images/harbor-night.jpg) 78.4946% 61.9565% / 1428.5714% 1250% no-repeat;
+  filter: url(#domino-tubes);
+}
+
+.domino-reflection {
+  position: absolute;
+  left: 71%;
+  top: 75%;
+  width: 11%;
+  height: 18%;
+  background: radial-gradient(ellipse at 50% 26%, #ff28178a, transparent 68%);
+  mix-blend-mode: color-dodge;
+  mask-image: repeating-linear-gradient(177deg, #0003, #000 2px, #0002 4px, #0008 7px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .harbor-pin:not(.is-night) .domino-light { filter: var(--red-low); }
+  .harbor-pin:not(.is-night) .domino-reflection { opacity: .4; }
+
+  .harbor-pin.is-night:not(.is-past) .domino-light {
+    animation: neon-ignite .85s ease-out both, domino-current 6.4s .85s ease-in-out infinite;
+  }
+
+  .harbor-pin.is-night:not(.is-past) .domino-reflection {
+    animation: domino-ripple 3.6s ease-in-out infinite alternate;
+  }
+}
+
+/* A single dip at ignition, then a steady core with small changes in the halo. */
+@keyframes neon-ignite {
+  0% { opacity: .35; }
+  24% { opacity: .94; }
+  37% { opacity: .58; }
+  65%, 100% { opacity: 1; }
+}
+
+@keyframes domino-current {
+  0%, 29%, 65%, 100% { filter: var(--red-lit); }
+  16%, 72% { filter: var(--red-low); }
+  75% { filter: var(--red-lit); }
+  79% { filter: var(--red-low); }
+}
+
+@keyframes domino-ripple {
+  from { opacity: .4; transform: translateX(-3%) scaleY(.9); }
+  to { opacity: .85; transform: translateX(3%) scaleY(1.05); }
 }
 
 .plate-veil {
@@ -87,9 +163,8 @@ html:has(.harbor-pin) body {
   width: min(38rem, calc(100% - 2.5rem));
   transform: translateX(-50%);
   color: #fff8ea;
-  opacity: var(--intro, 1);
+  opacity: var(--intro, var(--day));
   text-shadow: 0 1px 3px rgb(7 11 22 / 0.72), 0 4px 18px rgb(7 11 22 / 0.38);
-  transition: opacity 0.2s linear;
   pointer-events: none;
   text-align: center;
 }
@@ -120,8 +195,8 @@ html:has(.harbor-pin) body {
   padding: max(6rem, calc(env(safe-area-inset-top) + 4.5rem)) 1.5rem max(2rem, 5vh);
   text-align: center;
   pointer-events: none;
-  opacity: var(--title);
-  transform: translateY(calc((1 - var(--title)) * -18px));
+  opacity: var(--night);
+  transform: translateY(calc((1 - var(--night)) * -18px));
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
@@ -406,8 +481,8 @@ html:has(.harbor-pin) body {
 }
 
 .harbor-pin .topbar {
-  opacity: var(--title);
-  transform: translateY(calc((1 - var(--title)) * -8px));
+  opacity: var(--night);
+  transform: translateY(calc((1 - var(--night)) * -8px));
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2002,8 +2077,9 @@ html.is-nav-open body {
     object-position: 28% 56%;
   }
 
-  .plate-night {
-    object-position: 50% 50%;
+  .night-art {
+    top: 50%;
+    translate: 0 -50%;
   }
 
   .week-wrap {
@@ -2111,7 +2187,6 @@ html.is-nav-open body {
   .harbor-pin {
     --day: 0;
     --night: 1;
-    --title: 1;
     --hint: 0;
     --copy: #f3ead7;
     height: 100lvh;

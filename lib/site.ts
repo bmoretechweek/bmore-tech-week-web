@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 /**
- * Editable content for Bmore Tech Week 2027.
+ * Editable content for Baltimore Tech Week 2027.
  * Add confirmed sessions, exhibitors, sponsors, and partner events here.
  * Do not add a partner event until the partnership, time, and capacity are confirmed.
- * Bmore Tech Week runs Monday, April 26 through Wednesday, April 28, 2027.
+ * Baltimore Tech Week runs Monday, April 26 through Wednesday, April 28, 2027.
  * Set phase to "live" during the week to turn the homepage into the attendee view.
  */
 
@@ -15,7 +15,7 @@ export const ticketUrl = process.env.NEXT_PUBLIC_TICKET_URL?.trim() || "";
 
 /** Primary nav CTA while checkout is closed (disabled). */
 export const ticketsSoonLabel = "Tickets announced soon";
-export const ticketsSoonHint = "Bmore Tech Week · April 26–28, 2027 · Baltimore, MD";
+export const ticketsSoonHint = "Baltimore Tech Week · April 26–28, 2027 · Baltimore, MD";
 
 /** Community “Fund a seat” sponsorship is currently hidden. */
 export const communitySponsorLive = false;
@@ -27,9 +27,9 @@ export const communitySponsorSeatCost = 50;
 export const communitySponsorCopy = {
   kicker: "Community Sponsor",
   title: "Fund a seat",
-  lede: "Every $50 puts a student or a laid-off neighbor in the room at Bmore Tech Week.",
+  lede: "Every $50 puts a student or a laid-off neighbor in the room at Baltimore Tech Week.",
   belief:
-    "Not everyone has $500, $1,000, or $5,000+ to give a conference. We’re building this for Baltimore, so give what you can, from $25 up. The community starts with us first. Opportunities get made when we pull resources together, little by little.",
+    "Not everyone has $500, $1,000, or $5,000+ to give a festival. We’re building this for Baltimore, so give what you can, from $25 up. The community starts with us first. Opportunities get made when we pull resources together, little by little.",
   cta: "Checkout coming soon",
   note: "Checkout will be added soon. You can still pick an amount to see how many seats it funds.",
 };
@@ -38,30 +38,30 @@ export const sponsorPaths = [
   {
     href: "/corporate",
     title: "Sponsor as a company",
-    text: "Sponsorships start at $250. Support the week’s curated program.",
+    text: "Sponsorships start at $250. Support the festival’s talks and workshops.",
     tone: "corporate" as const,
   },
 ] as const;
 
 export const site = {
-  name: "Bmore Tech Week",
+  name: "Baltimore Tech Week",
   year: 2027,
   url: "https://bmoretechweek.com",
   email: "hello@bmoretechweek.com",
-  instagram: "https://www.instagram.com/bmoretechfest",
-  linkedin: "https://www.linkedin.com/company/bmore-tech-fest",
+  instagram: "https://www.instagram.com/bmoretechwk",
+  linkedin: "https://www.linkedin.com/company/baltimore-tech-wk",
   phase: "preview" as "preview" | "live",
   liveDay: "tuesday" as DayId,
   dates: "April 26–28, 2027",
   when: "",
   where: "Baltimore, Maryland",
-  tagline: "Build. Learn. Connect.",
-  promise: "Build. Learn. Connect.",
-  headline: "Your next idea, skill, or connection starts here.",
+  tagline: "Three Days. One City. All Things Tech.",
+  promise: "Three Days. One City. All Things Tech.",
+  headline: "Three Days. One City. All Things Tech.",
   sell: "Three days to explore what technology can do, learn by doing, and meet the people shaping what’s next in Baltimore.",
   ticketLine: ticketsSoonHint,
   idea: "Technology should create more opportunities for everyday people.",
-  positioning: "Baltimore’s three-day technology week for builders, curious minds, and people ready for what’s next.",
+  positioning: "Baltimore’s three-day technology festival for builders, curious minds, and people ready for what’s next.",
   room: "Technology professionals, founders, entrepreneurs, creatives, students, and community leaders come together to learn, build, connect, and celebrate.",
   roomHeadline: "The people shaping what’s next.",
   roomKicker: "Who you’ll meet",
@@ -75,16 +75,16 @@ export const site = {
 };
 /** Founder story. Lives on About. Keep the homepage short. */
 export const founderStory = {
-  title: "Why Bmore Tech Week Exists",
+  title: "Why Baltimore Tech Week Exists",
   name: "Khalif Cooper",
   linkedin: "https://www.linkedin.com/in/kcooperdev/",
   paragraphs: [
-    "Khalif Cooper founded Bmore Tech Week after growing up in Philadelphia and living in Atlanta, where he watched the city transform into a tech powerhouse over more than fifteen years.",
+    "Khalif Cooper founded Baltimore Tech Week after growing up in Philadelphia and living in Atlanta, where he watched the city transform into a tech powerhouse over more than fifteen years.",
     "He discovered technology as a career while working as a food server at a tech conference. A theater grad with no formal background in the field, he taught himself from a laptop, showed up at events, and put his work in front of people. When there wasn’t a path, he built one.",
     "Having spent nearly every summer in Baltimore growing up, he had long been drawn to the city’s culture. More than five years ago, a job brought him here for good. While living and building locally, he recognized the same potential he had seen in Atlanta: the builders are already here.",
     "That belief shaped everything that followed: helping people break into tech, building community, and growing a Baltimore-rooted network past 1,200 people. Now, that work culminates in gathering the ecosystem for three days each spring.",
     "His motto is simple: It’s never too late to start, and you’re never too old to build. The key is to keep showing up.",
-    "Bmore Tech Week exists to make space for Baltimore’s technology community to learn, build, connect, and celebrate together.",
+    "Baltimore Tech Week exists to make space for Baltimore’s technology community to learn, build, connect, and celebrate together.",
   ],
 };
 
@@ -97,16 +97,15 @@ export const festTargets = [
 ];
 
 export const programmingTopics = [
-  "AI & Automation",
-  "Software Engineering",
+  "AI & Machine Learning",
   "Cybersecurity",
-  "Biotechnology",
-  "MedTech & HealthTech",
-  "Product Management",
-  "UX & Design",
-  "Data & Analytics",
-  "Entrepreneurship",
-  "GovTech",
+  "Software & Engineering",
+  "Gaming",
+  "Design & Creativity",
+  "Startups & Entrepreneurship",
+  "Health Tech",
+  "Government Tech",
+  "Emerging Technology",
 ] as const;
 
 export const programmingAreas = [
@@ -170,10 +169,10 @@ export const pillars: Pillar[] = [
     day: "Monday",
     date: "Monday",
     name: "Monday",
-    night: "Bmore Tech Week kickoff",
+    night: "Baltimore Tech Week kickoff",
     question: "Who will you meet?",
-    tagline: "Community kickoff",
-    summary: "Meet Baltimore’s technology community and start the week together.",
+    tagline: "Connect",
+    summary: "Grab coffee, settle in for coworking, and meet Baltimore’s tech community over music. Bring a project or just come say hello.",
     purpose: "Kickoff details to be announced.",
     stops: [],
   },
@@ -182,10 +181,10 @@ export const pillars: Pillar[] = [
     day: "Tuesday",
     date: "Tuesday",
     name: "Tuesday",
-    night: "Conference & workshops",
+    night: "Learn",
     question: "What will you build?",
-    tagline: "Conference & workshops",
-    summary: "A day to build skills, explore ideas, and connect with Baltimore’s tech community.",
+    tagline: "Learn",
+    summary: "Try a new tool in a hands-on workshop. Hear how people landed their first tech jobs and ask what helped them get started.",
     purpose: "Full programming to be announced.",
     stops: [],
   },
@@ -194,16 +193,16 @@ export const pillars: Pillar[] = [
     day: "Wednesday",
     date: "Wednesday",
     name: "Wednesday",
-    night: "Conference, workshops & closing reception",
+    night: "Community celebration",
     question: "What will you take with you?",
-    tagline: "Conference & closing reception",
-    summary: "Continue learning, make connections, and celebrate Baltimore’s tech community.",
-    purpose: "Conference and closing details to be announced.",
+    tagline: "Build & Celebrate",
+    summary: "See live demos and hear how local founders turned ideas into businesses. Close out the festival with the people you’ve met.",
+    purpose: "Festival and closing details to be announced.",
     stops: [],
   },
 ];
 
-/** Broad programming areas across Bmore Tech Week. */
+/** Broad programming areas across Baltimore Tech Week. */
 export const techPillars = [
   {
     id: "tuesday",
@@ -263,7 +262,7 @@ export const sponsorAudience = [
 /** Confirmed founding supporters only. Add a name when the partnership is real. */
 export const foundingSupporters: { name: string; role: string }[] = [];
 
-export const scheduleExperiences = "Bmore Tech Week brings three days of technology, learning, and connection to Baltimore April 26–28, 2027. Full programming to be announced.";
+export const scheduleExperiences = "Baltimore Tech Week brings three days of technology, learning, and connection to Baltimore April 26–28, 2027. Full programming to be announced.";
 
 export const hq = {
   venue: "4MLK",
@@ -273,7 +272,7 @@ export const hq = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=4MLK%2C%204%20N%20Martin%20Luther%20King%20Jr%20Blvd%2C%20Baltimore%2C%20MD%2021201",
   holds: [
     "Registration and check-in",
-    "Conference and workshops",
+    "Talks and workshops",
     "Main programming",
     "Workshops",
     "Talks",
@@ -296,7 +295,9 @@ export const waysIn: { href: string; title: string; text: string }[] = [
 export const nav = {
   primary: [
     { href: "/", label: "Home" },
-    { href: "/corporate", label: "Partner with us" },
+    { href: "/#why-baltimore", label: "Festival Guide" },
+    { href: "/corporate", label: "Become a Sponsor" },
+    { href: ticketUrl ? "/tickets" : "/#tickets", label: ticketUrl ? "Get Tickets" : "Tickets" },
   ],
 };
 
@@ -341,35 +342,35 @@ export const sponsorPackages: SponsorPackage[] = [
     id: "community",
     name: "Community Sponsor",
     price: "$250",
-    summary: "A clear way to show your support for the week.",
+    summary: "Put your name behind the festival and attend in person.",
     includes: [
-      "Logo on the Bmore Tech Week sponsor page",
+      "Logo on the Baltimore Tech Week sponsor page",
       "Inclusion in a shared sponsor thank-you",
-      "1 conference pass",
+      "1 festival pass",
     ],
   },
   {
     id: "supporting",
     name: "Supporting Sponsor",
     price: "$500",
-    summary: "Give your organization more visibility with the community.",
+    summary: "Introduce your team to the festival audience on social media.",
     includes: [
       "Everything in Community",
       "Larger logo placement on the sponsor page",
       "One dedicated social media spotlight",
-      "2 conference passes",
+      "2 festival passes",
     ],
   },
   {
     id: "presenting",
     name: "Presenting Sponsor",
     price: "$1,000",
-    summary: "Lead the sponsor lineup and be recognized during the conference.",
+    summary: "Get top billing online and recognition during a main session.",
     includes: [
       "Everything in Supporting",
       "Top logo placement on the website and sponsor page",
-      "Recognition during a main conference session",
-      "4 conference passes",
+      "Recognition during a main festival session",
+      "4 festival passes",
     ],
   },
 ];
@@ -490,4 +491,4 @@ export function pageMeta(title: string, description: string): Metadata {
 }
 
 export const homeDescription =
-  "A three-day gathering for Baltimore’s tech community April 26–28, 2027. Explore new ideas, learn by doing, and meet the people shaping what comes next.";
+  "Join Baltimore Tech Week in Baltimore, MD, April 26–28, 2027. Meet local founders, try new tools in hands-on workshops, and celebrate with music and live demos.";

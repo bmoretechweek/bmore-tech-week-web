@@ -14,7 +14,7 @@ import "./partnership.css";
 import { CookieNotice } from "@/components/CookieNotice";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
-import { homeDescription, hq, site } from "@/lib/site";
+import { homeDescription, site } from "@/lib/site";
 
 export const viewport: Viewport = {
   themeColor: "#07141f",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "Festival",
   name: `${site.name} ${site.year}`,
   description: homeDescription,
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -65,13 +65,11 @@ const jsonLd = {
   image: `${site.url}/images/harbor-sunset.jpg`,
   location: {
     "@type": "Place",
-    name: hq.venue,
+    name: site.where,
     address: {
       "@type": "PostalAddress",
-      streetAddress: hq.street,
       addressLocality: "Baltimore",
       addressRegion: "MD",
-      postalCode: "21201",
       addressCountry: "US",
     },
   },

@@ -1,8 +1,10 @@
+import { SaveDates } from "@/components/SaveDates";
+import Link from "next/link";
 import { pageMeta, site, ticketUrl } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Tickets",
-  `Ticket information for Bmore Tech Week in Baltimore, ${site.dates}.`,
+  `Ticket information for Baltimore Tech Week in Baltimore, ${site.dates}.`,
 );
 
 export default function TicketsPage() {
@@ -10,17 +12,21 @@ export default function TicketsPage() {
     <main className="plain-page">
       <div className="week-wrap packs">
         <header className="packs-head" id="main">
-          <h1>Tickets</h1>
-          <p>Ticket details will be posted here when registration opens.</p>
+          <h1>Join Baltimore Tech Week</h1>
+          <p>{site.dates} · {site.where}</p>
         </header>
 
         {ticketUrl ? (
           <a className="week-btn" href={ticketUrl} target="_blank" rel="noreferrer">
-            Register for Bmore Tech Week
+            Register for Baltimore Tech Week
           </a>
         ) : (
           <div className="pack-waitlist">
-            <p className="pack-waitlist-label">Registration details will be announced closer to the event.</p>
+            <p className="pack-waitlist-label">Tickets are coming soon. Save April 26–28 while we get registration ready.</p>
+            <div className="week-actions">
+              <SaveDates className="week-btn" />
+              <Link className="week-btn week-btn-ghost" href="/#schedule">Preview the Three Days</Link>
+            </div>
           </div>
         )}
       </div>
