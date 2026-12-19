@@ -78,7 +78,6 @@ export function Topbar({
       data-nav-tone={tone}
       inert={inertBar || undefined}
     >
-      <Link className="mobile-wordmark" href="/" tabIndex={open ? -1 : undefined}>Baltimore Tech Week</Link>
       <button
         type="button"
         className="topbar-burger"
