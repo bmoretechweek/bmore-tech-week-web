@@ -11,6 +11,7 @@ import "./cyber.css";
 import "./apply.css";
 import "./landing.css";
 import "./partnership.css";
+import "./mobile.css";
 import { CookieNotice } from "@/components/CookieNotice";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";

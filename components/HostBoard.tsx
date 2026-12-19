@@ -39,7 +39,10 @@ export function HostBoard() {
   function go(next: number) {
     setError("");
     setStep(next);
-    requestAnimationFrame(() => heading.current?.focus());
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -114,8 +117,8 @@ export function HostBoard() {
             <legend>{day === 27 ? "Tuesday" : "Wednesday"}, April {day}, 2027</legend>
             <div className="host-times">
               {available.length === 0 && <p>No times available.</p>}
-              {available.map(s => <button key={s.starts} aria-pressed={starts===s.starts}
-                onClick={() => {setStarts(s.starts); setError("");}}>{when(s).split(" · ")[1]}</button>)}
+              {available.map(s => <button key={s.starts} aria-label={when(s)} aria-pressed={starts===s.starts}
+                onClick={() => {setStarts(s.starts); setError("");}}>{when(s).split(" · ")[1].replace(" ET", "").replaceAll(":00", "")}</button>)}
             </div>
           </fieldset>;
         })}

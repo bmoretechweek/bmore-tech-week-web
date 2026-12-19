@@ -22,23 +22,18 @@ export function Topbar({
   const pathname = usePathname();
   const primaryLinks = nav.primary.filter((item) => item.href !== "/" || pathname !== "/");
   const bar = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
   const [tone, setTone] = useState(scene ? "night" : "dark");
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (scene) {
-      setTone("night");
-      return;
-    }
+    if (scene) return;
     const paint = () => setTone(currentNavTone());
-    paint();
+    const frame = requestAnimationFrame(paint);
     window.addEventListener("scroll", paint, { passive: true });
     window.addEventListener("resize", paint);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", paint);
       window.removeEventListener("resize", paint);
     };
@@ -47,12 +42,31 @@ export function Topbar({
   useEffect(() => {
     if (!open) return;
     document.documentElement.classList.add("is-nav-open");
+    const toggle = bar.current?.querySelector<HTMLButtonElement>(".topbar-burger");
+    const links = bar.current?.querySelectorAll<HTMLAnchorElement>(".topbar-drawer a");
+    const first = links?.[0];
+    const last = links?.[links.length - 1];
+    first?.focus();
+    const desktop = window.matchMedia("(min-width: 1041px)");
+    const close = () => setOpenPath(null);
+    window.addEventListener("popstate", close);
+    desktop.addEventListener("change", close);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpenPath(null);
+        toggle?.focus();
+      }
+      if (event.key === "Tab" && ((event.shiftKey && document.activeElement === toggle) ||
+          (!event.shiftKey && document.activeElement === last))) {
+        event.preventDefault();
+        (event.shiftKey ? last : toggle)?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.classList.remove("is-nav-open");
+      window.removeEventListener("popstate", close);
+      desktop.removeEventListener("change", close);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -64,13 +78,14 @@ export function Topbar({
       data-nav-tone={tone}
       inert={inertBar || undefined}
     >
+      <Link className="mobile-wordmark" href="/" tabIndex={open ? -1 : undefined}>Baltimore Tech Week</Link>
       <button
         type="button"
         className="topbar-burger"
         aria-expanded={open}
         aria-controls="site-menu"
         aria-label={open ? "Close menu" : "Open menu"}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpenPath(open ? null : pathname)}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {open ? (
@@ -91,9 +106,9 @@ export function Topbar({
       </nav>
       {open ? (
         <div className="topbar-drawer-layer">
-          <button type="button" className="topbar-drawer-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
+          <button type="button" className="topbar-drawer-backdrop" tabIndex={-1} aria-label="Close menu" onClick={() => setOpenPath(null)} />
           <div className="topbar-drawer" id="site-menu" role="dialog" aria-label="Menu">
-            <Link href="/" className="topbar-drawer-brand" onClick={() => setOpen(false)}>
+            <Link href="/" className="topbar-drawer-brand" onClick={() => setOpenPath(null)}>
               Baltimore
               <br />
               <span>Tech</span> Week
@@ -104,7 +119,7 @@ export function Topbar({
                 href={item.href}
                 className="topbar-drawer-link"
                 aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-                onClick={() => setOpen(false)}
+                onClick={() => setOpenPath(null)}
               >
                 {item.label}
               </Link>
