@@ -102,8 +102,7 @@ export function HostBoard() {
             </li>
           ))}
         </ul>
-        {closed && <><p>Online requests are closed. Book a call to discuss your event and available times.</p>
-          <HostBooking className="partnership-cta" /></>}
+        {closed && <HostBooking className="partnership-cta" />}
       </>}
       {step > 1 && <p className="host-summary">{plan.name} · ${plan.price.toLocaleString("en-US")} · {plan.room} · {plan.hours*60} minutes
         {selected && step > 2 && <><br />{when(selected)}</>}</p>}
