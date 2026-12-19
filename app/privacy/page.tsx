@@ -25,6 +25,7 @@ export default function PrivacyPage() {
             If you are in the EU or UK, you can accept, refuse, or change optional cookies, and you can ask us to access, correct, or delete information you sent in a form. If you are in California, you can opt out of sale or sharing, and you can ask what we hold. Email{" "}
             <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
+          <p>We store host contact information, session proposals, and requested times in Supabase to review and coordinate events. Google Calendar handles planning calls separately.</p>
           <p>
             <CookieSettings />
           </p>

@@ -298,10 +298,11 @@ export const waysIn: { href: string; title: string; text: string }[] = [
 
 export const nav = {
   primary: [
+    { href: "/", label: "Home" },
     { href: "/#why-baltimore", label: "About" },
-    { href: "/#schedule", label: "Festival Guide" },
+    { href: "/schedule", label: "Festival Guide" },
     { href: "/partners", label: "Host an Event" },
-    { href: ticketUrl ? "/tickets" : "/#tickets", label: ticketUrl ? "Get Tickets" : "Tickets" },
+    { href: "/tickets", label: ticketUrl ? "Get Tickets" : "Tickets" },
   ],
 };
 

@@ -470,3 +470,6 @@
 .guide-faq summary:focus-visible { outline: 2px solid #16365c; }
 .guide-faq p { max-width: 65ch; margin: 0 0 1.25rem; overflow-wrap: anywhere; }
 .guide-faq a { color: #16365c; text-decoration: underline; text-underline-offset: .2em; }
+
+.festival-guide { position: relative; padding-block: 7rem 4rem; color: #16120c; }
+.festival-guide h1 { font: 600 clamp(2.6rem,6vw,5rem)/1.1 var(--face); letter-spacing: -.05em; }

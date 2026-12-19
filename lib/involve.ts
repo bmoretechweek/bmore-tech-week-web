@@ -89,12 +89,6 @@ export const sponsorTiers = [
   { value: "presenting", label: "Presenting Sponsor · $1,000" },
 ];
 
-export const hostPackages = [
-  { name: "Workshop Host", price: "$250", room: "20-person workshop room", summary: "Hands-on workshops and small discussions" },
-  { name: "Session Host", price: "$500", room: "75-person main room", summary: "Panels, talks, and larger sessions" },
-  { name: "Featured Event Host", price: "$1,000", room: "75-person main room", summary: "Longer events and multi-part programs" },
-];
-
 export const roles = [
   "Founder",
   "Engineer",

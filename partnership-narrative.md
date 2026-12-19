@@ -19,7 +19,7 @@ Your team brings the speakers and programming. Baltimore Tech Week provides an a
 | Hosting package | Room | Suggested format |
 | --- | --- | --- |
 | Workshop Host · $250 | 20 people | Hands-on practice or small discussion |
-| Session Host · $500 | 75 people | Talk, panel, or demonstration |
+| Session or Networking Host · $500 | 75 people | Talk, panel, demonstration, mixer, or industry meetup |
 | Featured Event Host · $1,000 | 75 people | Longer or multi-part program |
 
 Restaurants, cafés, and beverage brands can also bring people together over breakfast, lunch, or refreshments between sessions.

@@ -41,3 +41,18 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 # bmore-tech-week-web
 # bmore-tech-week-web
 # bmore-tech-week-web
+
+## Event host requests
+
+Open /partners in development to preview package selection, event times, proposal fields, and the planning call link. Without live configuration the preview uses an empty calendar and saves nothing. Production falls back to the planning call.
+
+1. Run scripts/hosting.sql once in the intended Supabase project. Set NEXT_PUBLIC_SUPABASE_URL and the server-only SUPABASE_SERVICE_ROLE_KEY in the deployment environment.
+2. Set HOSTING_OPEN=true and restart or redeploy. Verify that /api/hosting returns open=true. Test on a staging database first with two overlapping main-room requests.
+3. Review host_requests in the Supabase dashboard. Tier 0 is Workshop, 1 is Session, and 2 is Featured. The proposal column contains contact information and event details. Keep access private.
+4. Pending, approved, and confirmed requests block the room. Change status to declined or expired to release a hold. Review pending requests regularly, including requests from hosts who skip the call. Holds do not expire automatically. Calendar calls are separate from room inventory. Review, follow-up, and payment collection are manual.
+
+Event times use hourly starts April 27–28, 2027, 9 AM to 5 PM Eastern, without setup buffers. Run `node --test scripts/hosting.test.mjs` with Node 24 to check availability and form validation.
+
+## Photography
+
+Food and beverage section — [Coffee and pastries by S O C I A L . C U T on Unsplash](https://unsplash.com/photos/a-breakfast-tray-with-coffee-croissants-and-croissants-hlkmA5Tw3Gk).

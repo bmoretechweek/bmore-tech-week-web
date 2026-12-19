@@ -28,7 +28,7 @@ export default function TicketsPage() {
             <p className="pack-waitlist-label">{ticketsSoonLabel}</p>
             <div className="week-actions">
               <SaveDates className="week-btn" />
-              <Link className="week-btn week-btn-ghost" href="/#schedule">Preview the Three Days</Link>
+              <Link className="week-btn week-btn-ghost" href="/schedule">Preview the Three Days</Link>
             </div>
           </div>
         )}
