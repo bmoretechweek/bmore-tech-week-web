@@ -218,3 +218,35 @@
   }
 
 }
+
+.partnership-section details,
+.partnership-section .sheet-form {
+  margin-top: 1.5rem;
+}
+
+#food .partnership-cta {
+  cursor: pointer;
+  white-space: normal;
+  height: auto;
+  max-width: 100%;
+}
+
+.partnership-section .sheet-form {
+  max-width: 42rem;
+  color: inherit;
+}
+
+.partnership-section .sheet-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.partnership-section .sheet-form .field {
+  color: #16120c;
+  border-bottom-color: #705315;
+}
+
+.partnership-section .sheet-form .field:focus {
+  outline: 2px solid #705315;
+  outline-offset: 3px;
+}

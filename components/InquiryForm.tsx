@@ -24,6 +24,7 @@ export function InquiryForm({
   submitLabel: string;
   id?: string;
 }) {
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [preview, setPreview] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [openedMail, setOpenedMail] = useState(false);
@@ -36,6 +37,7 @@ export function InquiryForm({
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    setAnswers(Object.fromEntries(fields.map(({ name }) => [name, String(data.get(name) ?? "")])));
     const lines = fields.map((field) => {
       const value = String(data.get(field.name) ?? "").trim();
       return `${field.label}: ${value || "-"}`;
@@ -97,6 +99,7 @@ export function InquiryForm({
           {field.required ? " *" : ""}
           {field.type === "textarea" ? (
             <textarea
+              defaultValue={answers[field.name]}
               name={field.name}
               required={field.required}
               placeholder={field.placeholder}
@@ -104,7 +107,7 @@ export function InquiryForm({
               className="field"
             />
           ) : field.type === "select" ? (
-            <select name={field.name} required={field.required} className="field" defaultValue="">
+            <select name={field.name} required={field.required} className="field" defaultValue={answers[field.name] ?? ""}>
               <option value="" disabled>
                 Select
               </option>
@@ -116,6 +119,7 @@ export function InquiryForm({
             </select>
           ) : (
             <input
+              defaultValue={answers[field.name]}
               name={field.name}
               type={field.type ?? "text"}
               required={field.required}

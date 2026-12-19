@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CommunityGive } from "@/components/CommunityGive";
 import { communitySponsorCopy, communitySponsorLive, pageMeta } from "@/lib/site";
@@ -10,7 +9,7 @@ export const metadata = pageMeta(
 );
 
 export default function CommunitySponsorPage() {
-  if (!communitySponsorLive) redirect("/corporate");
+  if (!communitySponsorLive) redirect("/partners");
 
   return (
     <main className="plain-page">
@@ -28,11 +27,6 @@ export default function CommunitySponsorPage() {
             <h2 id="community-why">Why this exists</h2>
             <p>{communitySponsorCopy.belief}</p>
           </section>
-
-          <p className="community-switch">
-            Sponsoring as a company?{" "}
-              <Link href="/corporate">See sponsor packages</Link>
-          </p>
         </div>
       </div>
     </main>

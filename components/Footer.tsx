@@ -27,7 +27,8 @@ export function Footer() {
               <a href={site.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
-              <Link href="/corporate">Become a Sponsor</Link>
+              <Link href="/partners">Host an Event</Link>
+              <Link href="/#faq">FAQ</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/conduct">Code of Conduct</Link>
             </nav>

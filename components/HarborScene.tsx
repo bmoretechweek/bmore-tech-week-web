@@ -148,8 +148,8 @@ export function HarborScene() {
                 <filter id="domino-tubes" colorInterpolationFilters="sRGB">
                   {/* Isolate the bright painted lettering from the dark sign backing. */}
                   <feColorMatrix values="0 0 0 0 1
-                                         0 .65 0 0 -.16
-                                         0 .42 0 0 -.12
+                                         0 .45 0 0 .22
+                                         0 .18 0 0 .025
                                          2 1 0 0 -.85" />
                 </filter>
               </defs>

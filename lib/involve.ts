@@ -89,48 +89,10 @@ export const sponsorTiers = [
   { value: "presenting", label: "Presenting Sponsor · $1,000" },
 ];
 
-export const sponsorTierCopy = [
-  {
-    id: "community",
-    name: "Community Sponsor",
-    price: "$250",
-    summary: "Put your name behind the festival and attend in person.",
-    perks: [
-      "Logo on the Baltimore Tech Week sponsor page",
-      "Inclusion in a shared sponsor thank-you",
-      "1 festival pass",
-    ],
-    pick: false,
-    top: false,
-  },
-  {
-    id: "supporting",
-    name: "Supporting Sponsor",
-    price: "$500",
-    summary: "Introduce your team to the festival audience on social media.",
-    perks: [
-      "Everything in Community",
-      "Larger logo placement on the sponsor page",
-      "One dedicated social media spotlight",
-      "2 festival passes",
-    ],
-    pick: true,
-    top: false,
-  },
-  {
-    id: "presenting",
-    name: "Presenting Sponsor",
-    price: "$1,000",
-    summary: "Get top billing online and recognition during a main session.",
-    perks: [
-      "Everything in Supporting",
-      "Top logo placement on the website and sponsor page",
-      "Recognition during a main festival session",
-      "4 festival passes",
-    ],
-    pick: false,
-    top: false,
-  },
+export const hostPackages = [
+  { name: "Workshop Host", price: "$250", room: "20-person workshop room", summary: "Hands-on workshops and small discussions" },
+  { name: "Session Host", price: "$500", room: "75-person main room", summary: "Panels, talks, and larger sessions" },
+  { name: "Featured Event Host", price: "$1,000", room: "75-person main room", summary: "Longer events and multi-part programs" },
 ];
 
 export const roles = [

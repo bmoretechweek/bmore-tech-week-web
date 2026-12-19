@@ -1,18 +1,16 @@
-import { sponsorTierCopy } from "@/lib/involve";
+import { hostPackages } from "@/lib/involve";
 
-export function SponsorBoard() {
+export function HostBoard() {
   return (
     <ul className="tier-grid">
-      {sponsorTierCopy.map((item) => (
-        <li key={item.id}>
+      {hostPackages.map((item) => (
+        <li key={item.name}>
           <article className="tier-card">
             <p className="tier-name">{item.name}</p>
             <p className="tier-price">{item.price}</p>
             <p className="tier-summary">{item.summary}</p>
             <ul className="tier-perks">
-              {item.perks.map((perk) => (
-                <li key={perk}>{perk}</li>
-              ))}
+              <li>{item.room}</li>
             </ul>
           </article>
         </li>

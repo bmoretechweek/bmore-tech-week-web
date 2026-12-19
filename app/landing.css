@@ -384,7 +384,7 @@
 .guide-sponsors .guide-button { background: var(--gold); color: var(--ink); }
 .guide-sponsors .guide-button:hover { background: var(--paper); }
 .guide .guide-sponsors p { color: #f3ead7cc; margin-top: .7rem; }
-.guide-tickets { padding-block: 3rem; }
+.guide-tickets { padding-block: 3rem; border-top: 1px solid var(--line); }
 .guide-tickets p { margin-top: .4rem; }
 .bmore:has(.guide) .harbor-footer { background: var(--paper); border-top: 1px solid #16120c24; }
 .bmore:has(.guide) .harbor-footer-inner { width: min(72rem, 91%); margin: auto; padding-inline: 0; }
@@ -431,3 +431,42 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.guide-inner > section[id] { scroll-margin-top: 6rem; }
+
+.guide-faq {
+  padding-bottom: 3rem;
+}
+
+.guide-faq h2 { margin-bottom: 1.25rem; }
+.guide-faq details { border-top: 1px solid var(--line); }
+.guide-faq details:last-child { border-bottom: 1px solid var(--line); }
+
+.guide-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  cursor: pointer;
+  list-style: none;
+  font: 600 1.1rem/1.4 var(--face);
+  color: #16365c;
+}
+
+.guide-faq summary::-webkit-details-marker { display: none; }
+.guide-faq summary::after {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  margin-right: .4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.guide-faq details[open] summary::after { transform: rotate(225deg); }
+.guide-faq summary:focus-visible { outline: 2px solid #16365c; }
+.guide-faq p { max-width: 65ch; margin: 0 0 1.25rem; overflow-wrap: anywhere; }
+.guide-faq a { color: #16365c; text-decoration: underline; text-underline-offset: .2em; }

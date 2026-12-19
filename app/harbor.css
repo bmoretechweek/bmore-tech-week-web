@@ -77,14 +77,22 @@ html:has(.harbor-pin) body {
   left: min(0px, 50cqw - 100cqh * 8 / 9, 92cqw - 80cqh * 16 / 9);
 }
 
+.night-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 20% 16% at 76% 68%, #789bc84d, #789bc829 50%, transparent);
+  mix-blend-mode: screen;
+}
+
 .domino-light {
   position: absolute;
   left: 73%;
   top: 57%;
   width: 7%;
   height: 8%;
-  --red-lit: drop-shadow(0 0 1px #ff1000) drop-shadow(0 0 4px #ff130ac9) drop-shadow(0 0 12px #ff181796);
-  --red-low: drop-shadow(0 0 1px #ff1000bf) drop-shadow(0 0 3px #ff130a75) drop-shadow(0 0 8px #ff18174d);
+  --red-lit: drop-shadow(0 0 1px #ff5a10) drop-shadow(0 0 4px #ff4908c9) drop-shadow(0 0 12px #ff400596);
+  --red-low: drop-shadow(0 0 1px #ff5a10bf) drop-shadow(0 0 3px #ff490875) drop-shadow(0 0 8px #ff40054d);
   filter: var(--red-lit);
 }
 
@@ -103,7 +111,7 @@ html:has(.harbor-pin) body {
   top: 75%;
   width: 11%;
   height: 18%;
-  background: radial-gradient(ellipse at 50% 26%, #ff28178a, transparent 68%);
+  background: radial-gradient(ellipse at 50% 26%, #ff510a8a, transparent 68%);
   mix-blend-mode: color-dodge;
   mask-image: repeating-linear-gradient(177deg, #0003, #000 2px, #0002 4px, #0008 7px);
 }

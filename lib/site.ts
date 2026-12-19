@@ -10,11 +10,15 @@ import type { Metadata } from "next";
 
 export const sponsorCallUrl = "https://calendar.app.google/C69vNmaccTAaAgbf7";
 
-/** All-access pass checkout. Set NEXT_PUBLIC_TICKET_URL (Luma / Eventbrite / Stripe) before launch. */
-export const ticketUrl = process.env.NEXT_PUBLIC_TICKET_URL?.trim() || "";
+/** Festival pass checkout. Set NEXT_PUBLIC_TICKET_URL (Luma / Eventbrite / Stripe) before launch. */
+export const ticketPrice = "$30";
+export const ticketSalesOpen = false;
+export const ticketUrl = ticketSalesOpen ? process.env.NEXT_PUBLIC_TICKET_URL?.trim() || "" : "";
 
 /** Primary nav CTA while checkout is closed (disabled). */
-export const ticketsSoonLabel = "Tickets announced soon";
+export const ticketsSoonLabel = "Passes are not on sale yet.";
+export const passCoverage = "Your pass includes the April 26 kickoff, the main program on April 27–28, and the closing celebration.";
+export const independentEvents = "Independent events are separate. Some are free and others require a paid ticket.";
 export const ticketsSoonHint = "Baltimore Tech Week · April 26–28, 2027 · Baltimore, MD";
 
 /** Community “Fund a seat” sponsorship is currently hidden. */
@@ -36,7 +40,7 @@ export const communitySponsorCopy = {
 
 export const sponsorPaths = [
   {
-    href: "/corporate",
+    href: "/partners",
     title: "Sponsor as a company",
     text: "Sponsorships start at $250. Support the festival’s talks and workshops.",
     tone: "corporate" as const,
@@ -60,7 +64,7 @@ export const site = {
   headline: "Three Days. One City. All Things Tech.",
   sell: "Three days to explore what technology can do, learn by doing, and meet the people shaping what’s next in Baltimore.",
   ticketLine: ticketsSoonHint,
-  idea: "Technology should create more opportunities for everyday people.",
+  idea: "Technology Creates Opportunity.",
   positioning: "Baltimore’s three-day technology festival for builders, curious minds, and people ready for what’s next.",
   room: "Technology professionals, founders, entrepreneurs, creatives, students, and community leaders come together to learn, build, connect, and celebrate.",
   roomHeadline: "The people shaping what’s next.",
@@ -171,7 +175,7 @@ export const pillars: Pillar[] = [
     name: "Monday",
     night: "Baltimore Tech Week kickoff",
     question: "Who will you meet?",
-    tagline: "Connect",
+    tagline: "Kickoff & coworking",
     summary: "Grab coffee, settle in for coworking, and meet Baltimore’s tech community over music. Bring a project or just come say hello.",
     purpose: "Kickoff details to be announced.",
     stops: [],
@@ -183,7 +187,7 @@ export const pillars: Pillar[] = [
     name: "Tuesday",
     night: "Learn",
     question: "What will you build?",
-    tagline: "Learn",
+    tagline: "Workshops & career talks",
     summary: "Try a new tool in a hands-on workshop. Hear how people landed their first tech jobs and ask what helped them get started.",
     purpose: "Full programming to be announced.",
     stops: [],
@@ -195,7 +199,7 @@ export const pillars: Pillar[] = [
     name: "Wednesday",
     night: "Community celebration",
     question: "What will you take with you?",
-    tagline: "Build & Celebrate",
+    tagline: "Demos & closing celebration",
     summary: "See live demos and hear how local founders turned ideas into businesses. Close out the festival with the people you’ve met.",
     purpose: "Festival and closing details to be announced.",
     stops: [],
@@ -284,7 +288,7 @@ export const hq = {
 
 export const waysIn: { href: string; title: string; text: string }[] = [
   {
-    href: "/corporate",
+    href: "/partners",
     title: "Sponsor",
     text: communitySponsorLive
       ? "Community gifts and company sponsorships start at $250."
@@ -294,9 +298,9 @@ export const waysIn: { href: string; title: string; text: string }[] = [
 
 export const nav = {
   primary: [
-    { href: "/", label: "Home" },
-    { href: "/#why-baltimore", label: "Festival Guide" },
-    { href: "/corporate", label: "Become a Sponsor" },
+    { href: "/#why-baltimore", label: "About" },
+    { href: "/#schedule", label: "Festival Guide" },
+    { href: "/partners", label: "Host an Event" },
     { href: ticketUrl ? "/tickets" : "/#tickets", label: ticketUrl ? "Get Tickets" : "Tickets" },
   ],
 };
@@ -494,4 +498,4 @@ export function pageMeta(path: string, title: string, description: string): Meta
 }
 
 export const homeDescription =
-  "Join Baltimore Tech Week in Baltimore, MD, April 26–28, 2027. Meet local founders, try new tools in hands-on workshops, and celebrate with music and live demos.";
+  "Join Baltimore Tech Week in Baltimore, MD, April 26–28, 2027. Explore career paths, practice new skills, and meet local employers, educators, and founders.";
