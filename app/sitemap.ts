@@ -6,6 +6,7 @@ const paths = [
   ...(communitySponsorLive ? ["/community"] : []),
   "/schedule",
   "/partners",
+  "/faq",
   "/tickets",
   "/conduct",
   "/privacy",

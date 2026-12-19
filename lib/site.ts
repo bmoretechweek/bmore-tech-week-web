@@ -51,7 +51,7 @@ export const site = {
   name: "Baltimore Tech Week",
   year: 2027,
   url: "https://www.bmoretechweek.com",
-  email: "hello@bmoretechweek.com",
+  email: "team@bmoretechweek.com",
   instagram: "https://www.instagram.com/bmoretechwk",
   linkedin: "https://www.linkedin.com/company/baltimore-tech-wk",
   phase: "preview" as "preview" | "live",
@@ -302,6 +302,7 @@ export const nav = {
     { href: "/#why-baltimore", label: "About" },
     { href: "/schedule", label: "Festival Guide" },
     { href: "/partners", label: "Host an Event" },
+    { href: "/faq", label: "FAQ" },
     { href: "/tickets", label: ticketUrl ? "Get Tickets" : "Tickets" },
   ],
 };

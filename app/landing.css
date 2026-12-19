@@ -283,13 +283,41 @@
   background: var(--sheet);
 }
 
-.guide .guide-intro h2 {
-  font-size: clamp(1.95rem, 3.2vw, 2.8rem);
-  letter-spacing: -.04em;
-  margin: 0 0 .7rem;
+.guide-intro .intro-date {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-bottom: 1rem;
+  color: #16365c;
+  font: 600 .85rem/1.4 var(--face);
+  letter-spacing: .065em;
+  text-transform: uppercase;
 }
 
-.guide :is(.guide-intro,.guide-sponsors) p { max-width: 65ch; }
+.guide-intro .intro-date::before {
+  content: "";
+  width: 2rem;
+  height: 3px;
+  background: #d69a19;
+}
+
+.guide .guide-intro h2 {
+  text-wrap: balance;
+  line-height: 1.1;
+  font-size: clamp(1.95rem, 3.2vw, 2.8rem);
+  letter-spacing: -.04em;
+  margin: 0 0 1rem;
+}
+
+.guide .guide-intro p {
+  max-width: 55ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
+  color: #403a32;
+}
+
+.guide .guide-sponsors p { max-width: 65ch; }
 .guide-button {
   display: flex;
   gap: .55rem;
@@ -398,7 +426,7 @@
 
 @media (max-width: 720px) {
   .guide-inner { max-width: 32rem; }
-  .guide .guide-intro h2 { font-size: clamp(1.5rem, 7.3vw, 2rem); text-wrap: pretty; }
+  .guide .guide-intro h2 { font-size: clamp(1.5rem, 7.3vw, 2rem); }
   .day-prints { grid-template-columns: 1fr; }
   .guide-index ul { gap: .35rem; }
 }
@@ -473,3 +501,7 @@
 
 .festival-guide { position: relative; padding-block: 7rem 4rem; color: #16120c; }
 .festival-guide h1 { font: 600 clamp(2.6rem,6vw,5rem)/1.1 var(--face); letter-spacing: -.05em; }
+
+.guide-inner.faq-content { max-width: 52rem; }
+.faq-content h1 { margin-bottom: clamp(2rem, 5vw, 4rem); text-wrap: balance; }
+.faq-content summary::after { flex-shrink: 0; }

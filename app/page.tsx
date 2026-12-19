@@ -33,8 +33,9 @@ export default function Home() {
         <div className="guide-inner">
           <section id="why-baltimore" className="guide-intro">
             <div>
+              <span className="intro-date">{site.dates}</span>
               <h2>{site.idea}</h2>
-              <p>Baltimore Tech Week is a three-day festival of hands-on workshops, live demos, and conversations with the people building technology in Baltimore.</p>
+              <p>Spend three days with Baltimore’s builders, founders, and educators. Try a new skill in a workshop, see a local project in action, or ask someone how they got their first job in tech.</p>
             </div>
             <TicketAction />
           </section>
@@ -42,7 +43,7 @@ export default function Home() {
           <section id="schedule">
             <h2>Three days in Baltimore</h2>
             <FestivalDays />
-            <p className="guide-note"><Link href="/schedule"><u>Explore the festival guide and FAQ</u></Link></p>
+            <p className="guide-note"><Link href="/schedule"><u>Explore the festival guide</u></Link></p>
           </section>
 
           <section id="tickets" className="guide-tickets">

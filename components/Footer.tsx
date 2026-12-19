@@ -28,7 +28,7 @@ export function Footer() {
                 LinkedIn
               </a>
               <Link href="/partners">Host an Event</Link>
-              <Link href="/schedule#faq">FAQ</Link>
+              <Link href="/faq">FAQ</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/conduct">Code of Conduct</Link>
             </nav>
