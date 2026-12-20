@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { HostBooking } from "@/components/HostBooking";
 import { HostBoard } from "@/components/HostBoard";
@@ -15,6 +16,7 @@ export default function PartnersPage() {
             <h1>Host an Event</h1>
             <p className="plain-lede"><strong>You lead the session. We provide the venue and promotion.</strong><br />
               Teach a skill, show how you built your business, or introduce people to careers in your field. Host for one hour starting at $250.</p>
+            <p className="partnership-proof"><Link href="/community-events">Have your own venue and programming? Host a community event for $150.</Link></p>
           </header>
           <section className="partnership-section">
             <HostBoard />

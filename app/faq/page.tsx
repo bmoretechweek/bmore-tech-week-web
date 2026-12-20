@@ -15,6 +15,7 @@ const questions = [
   ["How do I get tickets?", ticketUrl ? <Link href="/tickets">Get your festival pass</Link> : <>{ticketsSoonLabel} <Link href="/tickets">Save the dates</Link>.</>],
   ["Do I need to RSVP separately?", "Check each event listing. Some hosts require an RSVP or a separate ticket, even if you have a festival pass."],
   ["How do I host an event?", <>Hosting starts at ${packages[0].price} for a private room at {hq.venue} for one hour. <Link href="/partners#packages">Compare packages</Link> or <HostBooking className="faq-booking" label="book a hosting call" />.</>],
+  ["Can I host at my own venue?", <>Yes. For $150, you manage the venue, programming, registration, and operations. We list and promote approved events. <Link href="/community-events">See community event details</Link>.</>],
   ["Can my business provide food or drinks?", <>Yes. <Link href="/partners#food">See food and beverage options and book a call</Link>.</>],
 ] as const;
 

@@ -361,3 +361,110 @@
   .food-photo { aspect-ratio: 1.85; }
   #food .partnership-cta { width: 100%; }
 }
+
+.community-host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(23rem, 40%);
+  column-gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.community-host .community-package {
+  grid-area: 1 / 2 / 3 / 3;
+  height: auto;
+  min-height: 0;
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  align-self: center;
+}
+
+.community-host h2,
+.community-package .tier-name {
+  margin: 0;
+  min-height: 0;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.community-package .tier-price:last-of-type {
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+.community-package .tier-price span {
+  font-size: 1rem;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+
+.community-package .tier-perks {
+  padding-block: 1.25rem;
+  border-top: 1px solid #16120c33;
+  gap: .85rem;
+}
+
+.community-package .tier-perks li { font-size: 1rem; }
+.community-package .partnership-cta { gap: .5rem; text-align: center; }
+.community-package .partnership-cta svg { flex: none; }
+.community-package small {
+  margin-top: .8rem;
+  text-align: center;
+  line-height: 1.45;
+  color: #5b5346;
+}
+
+.community-dates dl { margin: 1rem 0 0; }
+.community-dates dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid #16120c33;
+}
+.community-dates dt { min-width: 9rem; font-weight: 700; }
+.community-dates dd { margin: 0; }
+
+.community-terms {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #16120c33;
+  line-height: 1.55;
+}
+.community-terms p { margin: 0 0 1rem; max-width: 70ch; }
+.venue-prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin-top: 1.5rem;
+}
+
+.venue-prompt a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 3rem;
+  padding: .7rem 1rem;
+  border: 1px solid #16120c;
+  background: #fffdf8;
+  color: #16120c;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.venue-prompt svg { flex: none; }
+.venue-prompt a:is(:hover, :focus-visible, :active) { background: #f4cc5c; }
+.venue-prompt a:focus-visible { outline: 3px solid #215988; outline-offset: 3px; }
+
+@media (max-width: 850px) {
+  .community-host, .community-terms { grid-template-columns: minmax(0, 1fr); }
+  .community-host .community-package { grid-area: auto; margin-bottom: 2rem; }
+  .community-terms { margin-top: 1rem; }
+}
