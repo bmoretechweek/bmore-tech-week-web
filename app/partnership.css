@@ -45,25 +45,6 @@
   line-height: 1.55;
 }
 
-.partnership-proof {
-  max-width: 52rem;
-  margin: 1.35rem 0 0;
-  color: rgb(22 18 12 / 0.78);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.partnership-proof strong {
-  color: #16120c;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.partnership-proof span {
-  padding-inline: 0.25rem;
-  color: #a87913;
-}
-
 .partnership-source {
   margin: 0.3rem 0 0;
   color: rgb(22 18 12 / 0.64);
