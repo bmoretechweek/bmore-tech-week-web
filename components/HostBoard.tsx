@@ -6,7 +6,7 @@ export function HostBoard() {
   return (
     <div className="host-flow" id="packages">
       <h2>Hosting packages</h2>
-      <p>Every package includes a private room at {hq.venue} for one hour on April 27 or 28.</p>
+      <p>Every package includes a private room at {hq.venue} on April 27 or 28. Each event receives a 60-minute time slot, including 45 minutes of programming and 15 minutes for attendee transitions and room setup.</p>
       <ul className="tier-grid">
         {packages.map((item, index) => (
           <li key={item.name}>

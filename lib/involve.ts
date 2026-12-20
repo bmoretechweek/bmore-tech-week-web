@@ -1,5 +1,4 @@
 import type { ApplyField } from "@/lib/apply-fields";
-import { programmingTopics } from "@/lib/site";
 
 export const pronouns = ["she / her", "he / him", "they / them", "Prefer not to say", "Something else"];
 
@@ -32,24 +31,7 @@ export const neighborhoods = [
   "Other",
 ];
 
-export const sessionTypes = [
-  { value: "workshop", label: "Workshop · 45–60 minutes" },
-  { value: "techtalk", label: "Tech Talk · 20–30 minutes" },
-];
-
-export const audienceLevels = ["Beginner", "Intermediate", "Advanced", "General Audience"];
-
-/** Conference days for the Give a Talk flow. */
-export const speakDays = [
-  { value: "2027-04-27", label: "Tuesday" },
-  { value: "2027-04-28", label: "Wednesday" },
-  { value: "Any", label: "No preference" },
-];
-
 export const partnerNights = ["Monday", "Tuesday", "Wednesday"];
-
-/** Curated program areas for speaker applications. */
-export const speakerTopics = [...programmingTopics];
 
 export const partnerTypes = [
   "Meetup",
@@ -163,127 +145,6 @@ export const ambassadorReach = [
 ];
 
 const you = "You";
-
-export const speakFields: ApplyField[] = [
-  { name: "name", label: "Full name", required: true, autoComplete: "name", placeholder: "Your name", step: you },
-  { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", placeholder: "you@studio.com", step: you },
-  {
-    name: "company",
-    label: "Company / organization",
-    autoComplete: "organization",
-    placeholder: "Studio, company, or independent",
-    hint: "Optional. Where you do the work.",
-    step: you,
-  },
-  {
-    name: "linkedinUrl",
-    label: "LinkedIn",
-    type: "url",
-    placeholder: "https://linkedin.com/in/",
-    hint: "Optional. Helps us put a face to the talk.",
-    step: you,
-  },
-  {
-    name: "bio",
-    label: "Short bio",
-    type: "textarea",
-    required: true,
-    placeholder: "A few sentences about you and the work you do.",
-    hint: "Used if you’re selected for the speaker lineup.",
-    step: you,
-  },
-  {
-    name: "headshot",
-    label: "Headshot",
-    type: "file",
-    required: true,
-    accept: "image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif",
-    maxMb: 5,
-    hint: "JPG, PNG, WEBP, or HEIC · up to 5 MB. Used if you’re selected for the speaker lineup.",
-    step: you,
-    wide: true,
-  },
-  {
-    name: "spokenBefore",
-    label: "Have you spoken before?",
-    type: "radio",
-    required: true,
-    choices: [
-      { value: "yes", label: "Yes" },
-      { value: "no", label: "No" },
-    ],
-    step: you,
-  },
-  {
-    name: "previousTalks",
-    label: "Examples of past talks",
-    type: "textarea",
-    required: true,
-    placeholder: "Links or titles of talks, panels, or workshops you’ve done.",
-    when: { field: "spokenBefore", is: ["yes"] },
-    step: you,
-  },
-  {
-    name: "firstTimeSpeaker",
-    label: "Are you a first-time speaker?",
-    type: "radio",
-    required: true,
-    choices: [
-      { value: "yes", label: "Yes, I’m a first-time speaker" },
-      { value: "no", label: "No" },
-    ],
-    when: { field: "spokenBefore", is: ["no"] },
-    step: you,
-  },
-  {
-    name: "format",
-    label: "Session type",
-    type: "radio",
-    required: true,
-    choices: sessionTypes,
-    step: "Your session",
-  },
-  {
-    name: "topic",
-    label: "Category",
-    type: "radio",
-    required: true,
-    choices: speakerTopics.map((topic) => ({ value: topic, label: topic })),
-    hint: "Pick the category that best fits your session.",
-    step: "Your session",
-  },
-  {
-    name: "talkTitle",
-    label: "Session title",
-    required: true,
-    placeholder: "What the room is actually about",
-    step: "Your session",
-    wide: true,
-  },
-  {
-    name: "description",
-    label: "Session description",
-    type: "textarea",
-    required: true,
-    placeholder: "What people will do, hear, or leave with.",
-    step: "Your session",
-  },
-  {
-    name: "nights",
-    label: "Preferred day",
-    type: "radio",
-    required: true,
-    choices: speakDays,
-    step: "Day & fit",
-  },
-  {
-    name: "notes",
-    label: "Anything else we should know?",
-    type: "textarea",
-    placeholder: "Access needs, co-presenter, timing constraints…",
-    step: "Day & fit",
-  },
-];
 
 export const partnerFields: ApplyField[] = [
   { name: "name", label: "Your name", required: true, autoComplete: "name", step: you },

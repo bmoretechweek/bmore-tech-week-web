@@ -1,6 +1,3 @@
-import { speakerTopics } from "@/lib/involve";
-import { appendTalksRow, talksSheetUrl } from "@/lib/talks-sheet";
-
 const LIVE = "https://www.bmoretechweek.com";
 
 export class SubmitError extends Error {
@@ -35,7 +32,7 @@ function list(value: unknown) {
   return one ? [one] : [];
 }
 
-/** Preferred speaker days for the April 2027 program. */
+/** Preferred venue days for the April 2027 program. */
 function datesFor(value: unknown) {
   const map: Record<string, string> = {
     monday: "2027-04-26",
@@ -84,15 +81,6 @@ function oneOf(value: unknown, label: string, allowed: string[]) {
   return next;
 }
 
-function sessionFormat(value: string) {
-  const next = value.toLowerCase();
-  if (next === "panel" || next.startsWith("panel")) return "panel";
-  if (next === "workshop" || next.startsWith("workshop")) return "workshop";
-  if (next === "fireside" || next.startsWith("fireside")) return "fireside";
-  if (next === "techtalk" || next.startsWith("tech")) return "techtalk";
-  throw new SubmitError("Session type is invalid");
-}
-
 const SPONSOR_CALL = "https://calendar.app.google/C69vNmaccTAaAgbf7";
 
 const TIER_LABEL: Record<string, string> = {
@@ -114,87 +102,6 @@ async function forward(path: string, body: Record<string, unknown>): Promise<Sav
   const payload = (await response.json().catch(() => ({}))) as { error?: string; id?: string };
   if (!response.ok) throw new SubmitError(payload.error || "Could not save that.", response.status);
   return { ok: true, id: payload.id };
-}
-
-export async function saveSpeaker(body: Record<string, unknown>) {
-  const nights = list(body.nights);
-  const preferredNights = nights.includes("Any") ? ["Any"] : nights.filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item));
-  if (!preferredNights.length) throw new SubmitError("Select a day");
-  const topic = oneOf(body.topic, "Category", speakerTopics);
-  const spokenBefore = oneOf(body.spokenBefore, "Have you spoken before?", ["yes", "no"]);
-  const previousTalks =
-    spokenBefore === "yes" ? text(body.previousTalks, "Examples of past talks", 2500) : "";
-  const firstTimeSpeaker =
-    spokenBefore === "no" ? oneOf(body.firstTimeSpeaker, "Are you a first-time speaker?", ["yes", "no"]) : "";
-  const payload = {
-    name: text(body.name, "Full name", 120),
-    email: email(body.email),
-    phone: "",
-    company: optional(body.company, "Company", 140),
-    title: "",
-    cityState: "",
-    bio: text(body.bio, "Short bio", 2000),
-    headshotUrl: text(body.headshotUrl, "Headshot", 500),
-    talkTitle: text(body.talkTitle, "Session title", 140),
-    talkDescription: text(body.description, "Session description", 2500),
-    takeaways: "",
-    format: sessionFormat(text(body.format, "Session type", 40)),
-    preferredNights,
-    preferredNeighborhood: "Any",
-    topics: [topic],
-    audienceLevel: "",
-    spokenBefore,
-    previousTalks,
-    firstTimeSpeaker,
-    accessibility: "",
-    panelistFallback: "no",
-    notes: optional(body.notes, "Notes", 2000),
-    linkedinUrl: siteUrl(body.linkedinUrl, "LinkedIn"),
-    websiteUrl: "",
-  };
-
-  const dayLabel: Record<string, string> = {
-    "2027-04-26": "Monday, April 26",
-    "2027-04-27": "Tuesday, April 27",
-    "2027-04-28": "Wednesday, April 28",
-    Any: "No preference",
-  };
-  const formatLabel: Record<string, string> = {
-    workshop: "Workshop",
-    panel: "Panel",
-    techtalk: "Tech talk",
-    fireside: "Fireside",
-  };
-  const yesNo = (value: string) => (value === "yes" ? "Yes" : value === "no" ? "No" : "");
-
-  if (talksSheetUrl()) {
-    try {
-      await appendTalksRow([
-        new Date().toISOString(),
-        payload.name,
-        payload.email,
-        payload.company,
-        payload.linkedinUrl,
-        payload.bio,
-        payload.headshotUrl,
-        yesNo(payload.spokenBefore),
-        payload.previousTalks,
-        yesNo(payload.firstTimeSpeaker),
-        formatLabel[payload.format] ?? payload.format,
-        payload.preferredNights.map((night) => dayLabel[night] ?? night).join(", "),
-        payload.talkTitle,
-        payload.talkDescription,
-        topic,
-        payload.panelistFallback === "yes" ? "Yes" : "No",
-        payload.notes,
-      ]);
-    } catch {
-      throw new SubmitError("Could not save talk.", 502);
-    }
-    return { ok: true } satisfies SaveResult;
-  }
-
-  return forward("/api/speakers", payload);
 }
 
 export async function saveVenue(body: Record<string, unknown>) {

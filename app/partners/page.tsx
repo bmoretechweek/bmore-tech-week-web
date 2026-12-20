@@ -16,7 +16,7 @@ export default function PartnersPage() {
             <p className="week-kicker">Baltimore Tech Week · April 26–28, 2027</p>
             <h1>Host an Event</h1>
             <p className="plain-lede"><strong>You lead the session. We provide the venue and promotion.</strong><br />
-              Teach a skill, show how you built your business, or introduce people to careers in your field. Host for one hour starting at $250.</p>
+              Teach a skill, show how you built your business, or introduce people to careers in your field. Host a 45-minute session starting at $250.</p>
             <div className="venue-prompt">
               <strong>Have your own venue and programming?</strong>
               <Link href="/community-events">
