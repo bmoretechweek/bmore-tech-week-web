@@ -1,35 +1,22 @@
 export const packages = [
   {
     name: "Community Host", price: 250, seats: 20,
-    badge: null,
-    description: "For workshops, demos, and small discussions.",
     benefits: [
-      "Creative control over your event",
-      "Official festival calendar listing",
-      "Your logo on the event page",
-      "Official brand kit and host badge",
-      "Manage your own registration",
+      "Your event on the festival schedule",
+      "A link you can share so people can sign up",
+      "Your name and logo on our website",
+      "Your event included in festival announcements",
     ],
   },
   {
-    name: "Event Host", price: 500, seats: 75,
-    badge: "Recommended",
-    description: "For panels, talks, and networking events.",
+    name: "Featured Host", price: 500, seats: 75,
+    includes: "Everything in Community Host, plus",
     benefits: [
-      "Your logo on shared signage",
-      "One dedicated social media spotlight",
-    ],
-  },
-  {
-    name: "Featured Event Partner", price: 1000, seats: 75,
-    badge: "Limited availability",
-    description: "Promote your brand throughout Tech Week.",
-    benefits: [
-      "Your logo on festival banners",
-      "Featured placement on our website",
-      "Two social media spotlights in total",
-      "Your event featured in an attendee email",
-      "Official Featured Event Partner designation",
+      "Your event marked “Featured” on the festival schedule",
+      "One social media post just for your event",
+      "Priority choice of available event times",
+      "Your event featured in a Tech Week email",
+      "Your logo on Tech Week signage",
     ],
   },
 ];

@@ -1,31 +1,27 @@
-import { hq } from "@/lib/site";
 import { packages } from "@/lib/hosting";
 import { HostBooking } from "./HostBooking";
 
 export function HostBoard() {
   return (
     <div className="host-flow" id="packages">
-      <h2>Hosting packages</h2>
-      <p>Every package includes a private room at {hq.venue} for 45 minutes on April 27 or 28. We reserve an additional 15 minutes for attendee transitions and room setup.</p>
+      <h2>Choose a room for your event</h2>
       <ul className="tier-grid">
-        {packages.map((item, index) => (
+        {packages.map((item) => (
           <li key={item.name}>
-            <article className="tier-card" data-recommended={item.badge === "Recommended"}>
-              {item.badge && <span className="host-badge">{item.badge}</span>}
+            <article className="tier-card">
               <h3 className="tier-name">{item.name}</h3>
               <p className="tier-price">${item.price.toLocaleString("en-US")}</p>
-              <strong>Private room for up to {item.seats} guests</strong>
-              <p className="tier-summary">{item.description}</p>
-              <strong>{index ? `Everything in ${packages[index - 1].name}, plus` : "Includes"}</strong>
+              <strong>{item.includes ?? `Private room for up to ${item.seats} people`}</strong>
               <ul className="tier-perks">
+                {item.includes && <li>A larger private room for up to {item.seats} people</li>}
                 {item.benefits.map(text => <li key={text}>{text}</li>)}
               </ul>
-              <HostBooking className="partnership-cta" label="Book a hosting call" />
+              <HostBooking className="partnership-cta" label="Book a call" />
             </article>
           </li>
         ))}
       </ul>
-      <p>We’ll confirm your start time during booking. Additional events require separate bookings.</p>
+      <p>On the call, we’ll help you pick a time. You get 45 minutes to lead your event. We set aside 15 minutes between events for room setup. Attendance isn’t guaranteed.</p>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { HostBooking } from "@/components/HostBooking";
 import { HostBoard } from "@/components/HostBoard";
-import { pageMeta } from "@/lib/site";
+import { hq, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta("/partners", "Host an Event", "Help Baltimore residents discover career paths, learn practical skills, and connect with local resources. Host a session starting at $250.");
 
@@ -13,12 +13,11 @@ export default function PartnersPage() {
       <div className="page-top">
         <div className="week-wrap partnership-wrap">
           <header className="partnership-hero" id="main">
-            <p className="week-kicker">Baltimore Tech Week · April 26–28, 2027</p>
+            <p className="week-kicker">Baltimore Tech Week · April 27–28, 2027 · {hq.venue}, Baltimore</p>
             <h1>Host an Event</h1>
-            <p className="plain-lede"><strong>You lead the session. We provide the venue and promotion.</strong><br />
-              Teach a skill, show how you built your business, or introduce people to careers in your field. Host a 45-minute session starting at $250.</p>
+            <p className="plain-lede">You lead a 45-minute talk, workshop, or discussion. We provide the room and help spread the word.</p>
             <div className="venue-prompt">
-              <strong>Have your own venue and programming?</strong>
+              <strong>Already have a place to hold your event?</strong>
               <Link href="/community-events">
                 Host a community event for $150
                 <ArrowRight size={18} aria-hidden="true" />
