@@ -53,8 +53,8 @@ export default function Home() {
             </figure>
             <div className="venue-info">
               <div>
-                <h3>Planned Baltimore Tech Week headquarters at {hq.venue}</h3>
-                <p>After Monday’s kickoff, we plan to gather at {hq.venue} in downtown Baltimore on April 27–28 for talks, workshops and demos. Between sessions, grab coffee in the Civic Lounge and catch up with someone you met in a workshop.</p>
+                <h3>Baltimore Tech Week headquarters at {hq.venue}</h3>
+                <p>After Monday’s kickoff, we’ll gather at {hq.venue} in downtown Baltimore on April 27–28 for talks, workshops and demos. Between sessions, grab coffee in the Civic Lounge and catch up with someone you met in a workshop.</p>
                 <Link href="/partners">Explore sponsorship opportunities</Link>
               </div>
               <div>
