@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { FestivalDays } from "@/components/FestivalDays";
-import { pageMeta, programmingTopics, site } from "@/lib/site";
+import { pageMeta, eventCategories, site } from "@/lib/site";
 import "@fontsource/space-grotesk/latin-600.css";
 
-export const metadata = pageMeta("/schedule", "Festival Guide", "Plan your three days at Baltimore Tech Week. Explore daily highlights and topics.");
+export const metadata = pageMeta("/schedule", "Festival Guide", "Join the April 26 kickoff, explore community-hosted events on April 27–28, and celebrate the close of Baltimore Tech Week.");
 
 export default function FestivalGuide() {
   return (
@@ -14,11 +14,11 @@ export default function FestivalGuide() {
         <section id="schedule">
           <h2>Three days in Baltimore</h2>
           <FestivalDays />
-          <p className="guide-note">We’ll add individual sessions as they’re confirmed.</p>
+          <p className="guide-note">We’ll add individual events as they’re confirmed.</p>
         </section>
         <section className="guide-index">
-          <h2>Topics to explore</h2>
-          <ul>{programmingTopics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+          <h2>Event topics</h2>
+          <ul>{eventCategories.map(topic => <li key={topic}>{topic}</li>)}</ul>
         </section>
         <Link className="guide-button" href="/tickets">View ticket details</Link>
       </div>

@@ -34,8 +34,8 @@ export default function Home() {
           <section id="why-baltimore" className="guide-intro">
             <div>
               <span className="intro-date">{site.dates}</span>
-              <h2>{site.idea}</h2>
-              <p>Spend three days with Baltimore’s builders, founders, and educators. Try a new skill in a workshop, see a local project in action, or ask someone how they got their first job in tech.</p>
+              <h2>What could you do with tech?</h2>
+              <p>Looking for your first tech job or a better way to run your business? Meet people in Baltimore who’ve taken that step and hear how they did it.</p>
             </div>
             <TicketAction />
           </section>

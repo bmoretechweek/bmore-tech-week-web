@@ -99,7 +99,7 @@ export function ScheduleBoard() {
         <header>
           <p className="day-sheet-date">{active.date}</p>
           <h2>{active.day}</h2>
-          <p>{active.tagline}</p>
+          {active.tagline && <p>{active.tagline}</p>}
           <p className="day-sheet-summary">{active.summary}</p>
         </header>
 

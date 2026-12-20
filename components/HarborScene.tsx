@@ -161,8 +161,7 @@ export function HarborScene() {
         <div className="plate-veil" />
         <div className="hero-intro">
           <p className="hero-intro-message">
-            <span>Explore what’s next in tech.</span>
-            <span>Meet the people building it in Baltimore.</span>
+            <span>{site.idea}</span>
           </p>
         </div>
         <button

@@ -14,7 +14,7 @@
 
 .partnership-hero {
   max-width: 58rem;
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: 1.5rem;
 }
 
 .partnership-page .partnership-hero .week-kicker,
@@ -29,7 +29,7 @@
 }
 
 .partnership-page .partnership-hero h1 {
-  max-width: 16ch;
+  max-width: 21ch; text-wrap: balance;
   margin: 0;
   font-size: clamp(2.8rem, 6vw, 5rem);
   font-weight: 600;
@@ -114,6 +114,7 @@
 }
 
 .partnership-page .tier-card {
+  position: relative;
   min-height: 100%;
   padding: 1.35rem;
   border: 1px solid rgb(22 18 12 / 0.22);
@@ -121,6 +122,39 @@
   border-radius: 0;
   background: #fffdf8;
   color: #16120c;
+}
+
+.partnership-page .tier-card[data-recommended="true"] {
+  background: #fff6da;
+  border-color: #16120c;
+  box-shadow: inset 0 0 0 1px #16120c;
+}
+
+.host-badge {
+  position: absolute;
+  top: 0;
+  left: 1.15rem;
+  transform: translateY(-55%);
+  padding: .25rem .7rem;
+  background: #f4cc5c;
+  color: #16120c;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+[data-recommended="true"] .host-badge,
+.partnership-page [data-recommended="true"] .partnership-cta {
+  background: #16120c;
+  color: #fff6da;
+}
+
+.partnership-page [data-recommended="true"] .partnership-cta:hover {
+  background: #443a2b;
+}
+
+@media (max-width: 800px) {
+  .partnership-page .host-flow .tier-grid { row-gap: 1.8rem; }
 }
 
 .partnership-page .tier-name {
@@ -137,7 +171,7 @@
 }
 
 .partnership-page .tier-summary {
-  min-height: 3.6rem;
+  min-height: 2.7rem;
   margin-top: 0.75rem;
   color: rgb(22 18 12 / 0.72);
   font-size: 0.92rem;
@@ -257,13 +291,14 @@
 .host-flow button { cursor: pointer; }
 .host-flow button:disabled { opacity: .55; cursor: default; }
 .host-flow .tier-card { display: flex; flex-direction: column; }
-.host-flow .tier-summary { flex: 1; }
+.host-flow .tier-summary { margin-bottom: 1rem; }
+.host-flow .tier-perks { flex-grow: 1; }
+.host-flow h2:not(:first-child) { margin-top: 2.5rem; }
+.host-fields label:last-child { grid-column: 1 / -1; }
 .host-flow .partnership-cta { margin-top: 1rem; }
-.host-summary { padding: 1rem; background: #fffaf0; border-left: 3px solid #e2b13c; }
-.host-flow fieldset { margin: 1.6rem 0; min-width: 0; }
-.host-flow legend, .host-flow label { font-weight: 600; }
-.host-times, .host-fields { display: grid; gap: .8rem; margin-block: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
-.host-times button, .host-fields :is(input,textarea,select) {
+.host-flow label { font-weight: 600; }
+.host-fields { display: grid; margin-block: 1rem; }
+.host-fields :is(input,textarea,select) {
   background: #fffdf8;
   border: 1px solid #897e6a;
   border-radius: .4rem;
@@ -273,10 +308,6 @@
   font-weight: 400;
   width: 100%;
 }
-.host-times button[aria-pressed=true] { background: #16365c; color: white; }
-.host-controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.host-controls button:first-child { text-decoration: underline; }
-.host-controls .partnership-cta { margin: 0; }
 .host-fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem; }
 .host-fields :is(input,textarea,select) { display: block; margin-top: .4rem; }
 .host-flow [role=alert] { color: #8b260c; }

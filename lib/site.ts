@@ -17,7 +17,7 @@ export const ticketUrl = ticketSalesOpen ? process.env.NEXT_PUBLIC_TICKET_URL?.t
 
 /** Primary nav CTA while checkout is closed (disabled). */
 export const ticketsSoonLabel = "Passes are not on sale yet.";
-export const passCoverage = "Your pass includes the April 26 kickoff, the main program on April 27–28, and the closing celebration.";
+export const passCoverage = "Your pass includes the April 26 kickoff, the main festival program on April 27–28, and the closing celebration.";
 export const independentEvents = "Independent events are separate. Some are free and others require a paid ticket.";
 export const ticketsSoonHint = "Baltimore Tech Week · April 26–28, 2027 · Baltimore, MD";
 
@@ -47,6 +47,8 @@ export const sponsorPaths = [
   },
 ] as const;
 
+const festivalTheme = "Technology Creates Opportunity.";
+
 export const site = {
   name: "Baltimore Tech Week",
   year: 2027,
@@ -59,15 +61,15 @@ export const site = {
   dates: "April 26–28, 2027",
   when: "",
   where: "Baltimore, Maryland",
-  tagline: "Three Days. One City. All Things Tech.",
-  promise: "Three Days. One City. All Things Tech.",
-  headline: "Three Days. One City. All Things Tech.",
-  sell: "Three days to explore what technology can do, learn by doing, and meet the people shaping what’s next in Baltimore.",
+  tagline: festivalTheme,
+  promise: festivalTheme,
+  headline: festivalTheme,
+  sell: "Explore a career in tech, try a tool for your business, or meet someone in Baltimore who can help with your project.",
   ticketLine: ticketsSoonHint,
-  idea: "Technology Creates Opportunity.",
-  positioning: "Baltimore’s three-day technology festival for builders, curious minds, and people ready for what’s next.",
+  idea: festivalTheme,
+  positioning: "A three-day festival where Baltimore comes together to explore careers, learn new skills, and start businesses.",
   room: "Technology professionals, founders, entrepreneurs, creatives, students, and community leaders come together to learn, build, connect, and celebrate.",
-  roomHeadline: "The people shaping what’s next.",
+  roomHeadline: "Meet the people building businesses and teaching tech in Baltimore.",
   roomKicker: "Who you’ll meet",
   identityTitle: "Technology is for everyone.",
   identityLede:
@@ -99,6 +101,13 @@ export const festTargets = [
   "Three technology pillars",
   "Hands-on workshops",
 ];
+
+export const eventCategories = [
+  "Careers & Talent",
+  "Startups & Entrepreneurship",
+  "Building Technology",
+  "Technology & Community",
+] as const;
 
 export const programmingTopics = [
   "AI & Machine Learning",
@@ -161,7 +170,7 @@ export type Pillar = {
   name: string;
   night: string;
   question: string;
-  tagline: string;
+  tagline?: string;
   summary: string;
   purpose: string;
   stops: DayStop[];
@@ -175,8 +184,8 @@ export const pillars: Pillar[] = [
     name: "Monday",
     night: "Baltimore Tech Week kickoff",
     question: "Who will you meet?",
-    tagline: "Kickoff & coworking",
-    summary: "Grab coffee, settle in for coworking, and meet Baltimore’s tech community over music. Bring a project or just come say hello.",
+    tagline: "Official Kickoff",
+    summary: "Meet Baltimore’s tech community over coffee and music. Share what you’re working on or what you’d like to learn.",
     purpose: "Kickoff details to be announced.",
     stops: [],
   },
@@ -187,8 +196,8 @@ export const pillars: Pillar[] = [
     name: "Tuesday",
     night: "Learn",
     question: "What will you build?",
-    tagline: "Workshops & career talks",
-    summary: "Try a new tool in a hands-on workshop. Hear how people landed their first tech jobs and ask what helped them get started.",
+    tagline: "Tech Week Events",
+    summary: "Explore talks, workshops, panels, and meetups hosted by local organizations. Discover new career paths, startups, and emerging technologies.",
     purpose: "Full programming to be announced.",
     stops: [],
   },
@@ -199,8 +208,8 @@ export const pillars: Pillar[] = [
     name: "Wednesday",
     night: "Community celebration",
     question: "What will you take with you?",
-    tagline: "Demos & closing celebration",
-    summary: "See live demos and hear how local founders turned ideas into businesses. Close out the festival with the people you’ve met.",
+    tagline: "Tech Week Events & Closing Celebration",
+    summary: "Join more events hosted by companies, founders, and community groups. Then come together for the official closing celebration.",
     purpose: "Festival and closing details to be announced.",
     stops: [],
   },
@@ -351,6 +360,7 @@ export const sponsorPackages: SponsorPackage[] = [
     summary: "Put your name behind the festival and attend in person.",
     includes: [
       "Logo on the Baltimore Tech Week sponsor page",
+      "Official Baltimore Tech Week brand kit to promote your sponsorship",
       "Inclusion in a shared sponsor thank-you",
       "1 festival pass",
     ],
@@ -500,4 +510,4 @@ export function pageMeta(path: string, title: string, description: string): Meta
 }
 
 export const homeDescription =
-  "Join Baltimore Tech Week in Baltimore, MD, April 26–28, 2027. Explore career paths, practice new skills, and meet local employers, educators, and founders.";
+  `${site.idea} Join Baltimore Tech Week, April 26–28, 2027, for two days of community-hosted events following the official kickoff.`;

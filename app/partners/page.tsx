@@ -11,9 +11,10 @@ export default function PartnersPage() {
       <div className="page-top">
         <div className="week-wrap partnership-wrap">
           <header className="partnership-hero" id="main">
-            <p className="week-kicker">Technology Creates Opportunity</p>
+            <p className="week-kicker">Baltimore Tech Week · April 26–28, 2027</p>
             <h1>Host an Event</h1>
-            <p className="plain-lede">Lead a workshop, talk, demo, or networking meetup at Baltimore Tech Week, April 26–28, 2027. Think about what attendees will learn or who you can help them meet.</p>
+            <p className="plain-lede"><strong>You lead the session. We provide the venue and promotion.</strong><br />
+              Teach a skill, show how you built your business, or introduce people to careers in your field. Host for one hour starting at $250.</p>
           </header>
           <section className="partnership-section">
             <HostBoard />

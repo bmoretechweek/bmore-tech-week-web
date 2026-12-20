@@ -1,11 +1,11 @@
 import { SaveDates } from "@/components/SaveDates";
 import Link from "next/link";
-import { pageMeta, site, independentEvents, passCoverage, ticketPrice, ticketUrl, ticketsSoonLabel } from "@/lib/site";
+import { hq, pageMeta, site, independentEvents, passCoverage, ticketPrice, ticketUrl, ticketsSoonLabel } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/tickets",
   "Tickets",
-  `Baltimore Tech Week’s ${ticketPrice} pass includes April 27–28, the kickoff and closing events. Independent events may be free or paid.`,
+  `The ${ticketPrice} Baltimore Tech Week pass covers the April 26 kickoff, the main program on April 27–28, and the closing celebration. Independent events are separate.`,
 );
 
 export default function TicketsPage() {
@@ -14,7 +14,7 @@ export default function TicketsPage() {
       <div className="week-wrap packs">
         <header className="packs-head" id="main">
           <h1>{ticketPrice} Festival Pass</h1>
-          <p>{site.dates} · {site.where}</p>
+          <p>{site.dates} · {site.where}<br />April 27–28 at {hq.venue}</p>
           <p>{passCoverage}</p>
           <p>{independentEvents}</p>
         </header>
@@ -28,7 +28,7 @@ export default function TicketsPage() {
             <p className="pack-waitlist-label">{ticketsSoonLabel}</p>
             <div className="week-actions">
               <SaveDates className="week-btn" />
-              <Link className="week-btn week-btn-ghost" href="/schedule">Preview the Three Days</Link>
+              <Link className="week-btn week-btn-ghost" href="/schedule">Explore the festival guide</Link>
             </div>
           </div>
         )}

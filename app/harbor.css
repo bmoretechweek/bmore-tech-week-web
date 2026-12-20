@@ -1425,8 +1425,12 @@ html:has(.harbor-pin) body {
 
 .harbor-footer-meta a {
   color: #16120c;
-  border-bottom: 1px solid #16120c59;
   text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+.harbor-footer-meta a:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 
 .harbor-footer-meta .hq-address {

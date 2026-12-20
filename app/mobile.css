@@ -76,12 +76,12 @@
   .guide-note a { display: inline-flex; align-items: center; min-height: 44px; }
   .guide #schedule h2 { margin-top: 2rem; }
   .guide-index, .guide-faq { padding-block: 1rem; }
-  .guide-faq h2, .guide-index h2 { margin-bottom: .65rem; }
+  .guide-index h2 { margin-bottom: .65rem; }
   .guide-faq summary { padding-block: .95rem; font-size: 1.02rem; }
-  .guide-faq p { padding-right: .5rem; }
+  .faq-answer { padding-right: .5rem; }
   .packs .pack-waitlist { text-align: center; }
   .packs .week-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; }
-  .harbor-footer-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .harbor-footer-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .harbor-footer-inner { padding-bottom: max(1.5rem,env(safe-area-inset-bottom)); }
   .cookie-actions { gap: .4rem; justify-content: space-between; }
   .cookie-notice .cookie-actions > * { padding-inline: .5rem; font-size: .82rem; }

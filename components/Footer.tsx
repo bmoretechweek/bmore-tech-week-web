@@ -14,7 +14,7 @@ export function Footer() {
         </Link>
         <div className="harbor-footer-meta">
           <div>
-            <p>{site.dates}<br />{site.where}</p>
+            <p><strong>{site.idea}</strong><br />{site.dates}<br />{site.where}</p>
           </div>
           <div>
             <p>

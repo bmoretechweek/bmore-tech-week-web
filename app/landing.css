@@ -193,9 +193,10 @@
 }
 
 .harbor-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  justify-items: start;
+  gap: .5rem clamp(.75rem, 2vw, 1.5rem);
   margin-top: 0.5rem;
 }
 
@@ -284,21 +285,11 @@
 }
 
 .guide-intro .intro-date {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  margin-bottom: 1rem;
+  display: block;
+  margin-bottom: .75rem;
   color: #16365c;
-  font: 600 .85rem/1.4 var(--face);
-  letter-spacing: .065em;
-  text-transform: uppercase;
-}
-
-.guide-intro .intro-date::before {
-  content: "";
-  width: 2rem;
-  height: 3px;
-  background: #d69a19;
+  font: 500 1rem/1.4 "Figtree", sans-serif;
+  letter-spacing: normal;
 }
 
 .guide .guide-intro h2 {
@@ -389,6 +380,14 @@
 .day-prints article > div { padding: 1.35rem; }
 .guide .day-prints h3 { margin-bottom: .5rem; font-size: 1.35rem; }
 .day-prints p { font-size: .96rem; }
+.day-prints .day-venue {
+  display: inline-block;
+  margin-bottom: .65rem;
+  color: #16365c;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 
 .guide .guide-note { margin: 1rem 0 3.5rem; font-size: .88rem; }
 .guide-index {
@@ -463,10 +462,9 @@
 .guide-inner > section[id] { scroll-margin-top: 6rem; }
 
 .guide-faq {
-  padding-bottom: 3rem;
+  padding-block: 1.5rem;
 }
 
-.guide-faq h2 { margin-bottom: 1.25rem; }
 .guide-faq details { border-top: 1px solid var(--line); }
 .guide-faq details:last-child { border-bottom: 1px solid var(--line); }
 
@@ -496,12 +494,20 @@
 
 .guide-faq details[open] summary::after { transform: rotate(225deg); }
 .guide-faq summary:focus-visible { outline: 2px solid #16365c; }
-.guide-faq p { max-width: 65ch; margin: 0 0 1.25rem; overflow-wrap: anywhere; }
-.guide-faq a { color: #16365c; text-decoration: underline; text-underline-offset: .2em; }
+.faq-contact { overflow-wrap: anywhere; }
+.faq-content a { color: #16365c; text-decoration: underline; text-underline-offset: .2em; }
 
 .festival-guide { position: relative; padding-block: 7rem 4rem; color: #16120c; }
 .festival-guide h1 { font: 600 clamp(2.6rem,6vw,5rem)/1.1 var(--face); letter-spacing: -.05em; }
 
 .guide-inner.faq-content { max-width: 52rem; }
-.faq-content h1 { margin-bottom: clamp(2rem, 5vw, 4rem); text-wrap: balance; }
+.faq-content h1 { margin-bottom: .65rem; text-wrap: balance; }
 .faq-content summary::after { flex-shrink: 0; }
+
+.faq-answer {
+  max-width: 65ch;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  padding-bottom: 1.25rem;
+}
+.faq-booking svg { display: inline; vertical-align: middle; }
