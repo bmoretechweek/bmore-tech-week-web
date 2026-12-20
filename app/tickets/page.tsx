@@ -1,6 +1,6 @@
 import { SaveDates } from "@/components/SaveDates";
 import Link from "next/link";
-import { hq, pageMeta, site, independentEvents, passCoverage, ticketPrice, ticketUrl, ticketsSoonLabel } from "@/lib/site";
+import { closingVenue, hq, pageMeta, site, independentEvents, passCoverage, ticketPrice, ticketUrl, ticketsSoonLabel } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/tickets",
@@ -14,7 +14,7 @@ export default function TicketsPage() {
       <div className="week-wrap packs">
         <header className="packs-head" id="main">
           <h1>{ticketPrice} Festival Pass</h1>
-          <p>{site.dates} · {site.where}<br />April 27–28 at {hq.venue}</p>
+          <p>{site.dates} · {site.where}<br />Main program April 27–28 at {hq.venue}<br />Closing celebration April 28 at <a className="underline" href={closingVenue.mapsUrl}>{closingVenue.name}</a></p>
           <p>{passCoverage}</p>
           <p>{independentEvents}</p>
         </header>

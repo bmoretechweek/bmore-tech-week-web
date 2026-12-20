@@ -1,5 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
 import { HarborPrint } from "@/components/HarborPrint";
-import { hq, pillars } from "@/lib/site";
+import { closingVenue, hq, pillars } from "@/lib/site";
 
 export function FestivalDays() {
   return (
@@ -14,15 +15,31 @@ export function FestivalDays() {
           </time>
           <div>
             {tagline && <h3>{tagline}</h3>}
-            {id !== "monday" && (
-              <a className="day-venue" href={hq.mapsUrl} aria-label={`View ${hq.venue} on Google Maps for ${day}`}>
-                {hq.venue} · Get directions
-              </a>
-            )}
             <p>{summary}</p>
+            {id === "monday" ? (
+              <div className="day-locations">
+                <p className="day-venue">Location to be announced</p>
+              </div>
+            ) : (
+              <div className="day-locations">
+                <VenueLink label="Main program" name={hq.venue} href={hq.mapsUrl} />
+                {id === "wednesday" && (
+                  <VenueLink label="Closing celebration" name={closingVenue.name} href={closingVenue.mapsUrl} />
+                )}
+              </div>
+            )}
           </div>
         </article>
       ))}
     </div>
+  );
+}
+
+function VenueLink({ label, name, href }: { label: string; name: string; href: string }) {
+  return (
+    <a className="day-venue" href={href} aria-label={`${label} at ${name} — get directions`}>
+      <span><small>{label}</small>{name}</span>
+      <ArrowUpRight aria-hidden="true" />
+    </a>
   );
 }

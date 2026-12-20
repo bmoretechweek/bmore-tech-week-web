@@ -17,6 +17,10 @@ export const ticketUrl = ticketSalesOpen ? process.env.NEXT_PUBLIC_TICKET_URL?.t
 
 /** Primary nav CTA while checkout is closed (disabled). */
 export const ticketsSoonLabel = "Passes are not on sale yet.";
+export const closingVenue = {
+  name: "Unity Bar & Restaurant",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Unity%20Bar%20%26%20Restaurant%2C%20Baltimore%2C%20MD",
+};
 export const passCoverage = "Your pass includes the April 26 kickoff, the main festival program on April 27–28, and the closing celebration.";
 export const independentEvents = "Independent events are separate. Some are free and others require a paid ticket.";
 export const ticketsSoonHint = "Baltimore Tech Week · April 26–28, 2027 · Baltimore, MD";
@@ -208,9 +212,9 @@ export const pillars: Pillar[] = [
     name: "Wednesday",
     night: "Community celebration",
     question: "What will you take with you?",
-    tagline: "Tech Week Events & Closing Celebration",
-    summary: "Join more events hosted by companies, founders, and community groups. Then come together for the official closing celebration.",
-    purpose: "Festival and closing details to be announced.",
+    tagline: "Tech Week Finale",
+    summary: "Spend the day with local founders and community groups, then meet up at Unity to celebrate the end of Tech Week.",
+    purpose: `Closing celebration at ${closingVenue.name}.`,
     stops: [],
   },
 ];
@@ -482,7 +486,6 @@ export const exploringVenues: ExploringVenue[] = [
       "Food",
       "Community",
       "After-hours programming",
-      "Closing celebration",
     ],
   },
 ];

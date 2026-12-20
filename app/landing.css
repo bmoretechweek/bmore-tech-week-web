@@ -368,7 +368,7 @@
   letter-spacing: -.048em;
 }
 
-.day-prints svg {
+.day-prints time svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -380,14 +380,27 @@
 .day-prints article > div { padding: 1.35rem; }
 .guide .day-prints h3 { margin-bottom: .5rem; font-size: 1.35rem; }
 .day-prints p { font-size: .96rem; }
-.day-prints .day-venue {
-  display: inline-block;
-  margin-bottom: .65rem;
+.day-locations { margin-top: 1rem; }
+.day-venue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-block: .75rem;
+  border-top: 1px solid var(--line);
   color: #16365c;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+  font: 600 1rem/1.3 var(--face);
+  text-decoration: none;
 }
+.day-venue:last-child { padding-bottom: 0; }
+.day-venue small {
+  display: block;
+  margin-bottom: .15rem;
+  color: #61594b;
+  font: 500 .8rem/1.4 system-ui, sans-serif;
+}
+.day-venue svg { flex: none; }
+.day-venue:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .2em; }
 
 .guide .guide-note { margin: 1rem 0 3.5rem; font-size: .88rem; }
 .guide-index {

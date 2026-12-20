@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HostBooking } from "@/components/HostBooking";
 import { packages } from "@/lib/hosting";
-import { hq, pageMeta, passCoverage, site, ticketPrice, ticketUrl, ticketsSoonLabel } from "@/lib/site";
+import { closingVenue, hq, pageMeta, passCoverage, site, ticketPrice, ticketUrl, ticketsSoonLabel } from "@/lib/site";
 import "@fontsource/space-grotesk/latin-600.css";
 
 export const metadata = pageMeta("/faq", "Frequently Asked Questions", "Find answers about Baltimore Tech Week tickets, venues, accessibility, hosting and food partnerships.");
@@ -9,7 +9,7 @@ export const metadata = pageMeta("/faq", "Frequently Asked Questions", "Find ans
 const email = <a href={`mailto:${site.email}`}>{site.email}</a>;
 const questions = [
   ["Who can attend?", "Everyone is welcome. You don’t need a tech background."],
-  ["Where are the events?", <>April 27–28 events are at <a href={hq.mapsUrl}>{hq.venue}, {hq.street}, {hq.cityLine}</a>. We’ll announce the April 26 kickoff location separately.</>],
+  ["Where are the events?", <>The April 27–28 main program is at <a href={hq.mapsUrl}>{hq.venue}, {hq.street}, {hq.cityLine}</a>. The April 28 closing celebration is at <a href={closingVenue.mapsUrl}>{closingVenue.name}</a>. We’ll announce the April 26 kickoff location separately.</>],
   ["What’s on the schedule?", <>The kickoff is April 26. Explore community-hosted events on April 27 and 28, then join the closing celebration on April 28. <Link href="/schedule">View the festival guide</Link>.</>],
   [`What’s included in the ${ticketPrice} pass?`, <>{passCoverage} Independent events are separate.</>],
   ["How do I get tickets?", ticketUrl ? <Link href="/tickets">Get your festival pass</Link> : <>{ticketsSoonLabel} <Link href="/tickets">Save the dates</Link>.</>],
