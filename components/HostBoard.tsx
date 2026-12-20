@@ -9,6 +9,7 @@ export function HostBoard() {
         {packages.map((item) => (
           <li key={item.name}>
             <article className="tier-card">
+              <span className="host-availability">{item.slotsLeft} {item.slotsLeft === 1 ? "slot" : "slots"} left</span>
               <h3 className="tier-name">{item.name}</h3>
               <p className="tier-price">${item.price.toLocaleString("en-US")}</p>
               <strong>{item.includes ?? `Private room for up to ${item.seats} people`}</strong>
@@ -21,7 +22,7 @@ export function HostBoard() {
           </li>
         ))}
       </ul>
-      <p>On the call, we’ll help you pick a time. You get 45 minutes to lead your event. We set aside 15 minutes between events for room setup. Attendance isn’t guaranteed.</p>
+      <p>On the call, we’ll help you pick a time. You get 45 minutes to lead your event. We set aside 15 minutes between events for room setup.</p>
     </div>
   );
 }

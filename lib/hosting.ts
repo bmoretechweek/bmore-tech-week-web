@@ -1,6 +1,6 @@
 export const packages = [
   {
-    name: "Community Host", price: 250, seats: 20,
+    name: "Community Host", price: 250, seats: 20, slotsLeft: 9,
     benefits: [
       "Your event on the festival schedule",
       "A link you can share so people can sign up",
@@ -9,7 +9,7 @@ export const packages = [
     ],
   },
   {
-    name: "Featured Host", price: 500, seats: 75,
+    name: "Featured Host", price: 500, seats: 75, slotsLeft: 8,
     includes: "Everything in Community Host, plus",
     benefits: [
       "Your event marked “Featured” on the festival schedule",
