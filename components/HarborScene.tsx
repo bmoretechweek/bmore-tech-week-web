@@ -160,7 +160,6 @@ export function HarborScene() {
         <div className="plate-veil" />
         <div className="hero-intro">
           <p className="hero-intro-message">
-            <span className="sunset-name">{site.name}</span>
             <span className="sunset-invite">Three days of tech, new connections and nights out in Baltimore.</span>
             <small>{site.dates} · Baltimore, MD</small>
           </p>
@@ -184,7 +183,7 @@ export function HarborScene() {
               <span>Tech Week</span>
             </h1>
             <p className="night-eyebrow night-title-date">
-              <span className="night-title-accent">Technology Creates Opportunity.</span>
+              <span className="night-title-accent">Connect. Learn. Grow.</span>
             </p>
           </div>
         </div>

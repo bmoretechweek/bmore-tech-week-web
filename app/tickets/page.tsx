@@ -1,3 +1,4 @@
+import { roomLimits } from "@/lib/session-times";
 import Link from "next/link";
 import { PassAction } from "@/components/PassAction";
 import { closingVenue, kickoffVenue, pageMeta, site, studentPolicy, studentPrice, ticketPrice } from "@/lib/site";
@@ -8,7 +9,7 @@ export const metadata = pageMeta("/tickets", `Tickets · ${pricing}`, `Baltimore
 
 const questions = [
   ["What can I attend for free?", "Join the Monday social and coworking at Tribe Social Cafe from 9 AM to 2 PM. No pass is required."],
-  ["Does my pass reserve a seat in every session?", "No. Workshops and roundtables seat up to 75 people in the Featured Host room and up to 20 in the Community Host room. Check individual listings for registration requirements."],
+  ["Does my pass reserve a seat in every session?", `No. ${roomLimits} Check individual listings for registration requirements.`],
   ["When will sessions be announced?", "Sessions are announced weekly starting in January, and the full schedule lands in February. Pass holders hear first."],
   ["Do I need a tech background?", "No. Sessions are built for beginners and the curious as much as for people already in the field."],
   ["Are community events included?", "Independent events are run by their own organizers. Some are free, some are paid, and each has its own registration."],

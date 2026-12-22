@@ -148,7 +148,7 @@ pptx.title = "Baltimore Tech Week 2027 Sponsorship Deck";
     bold: true,
     margin: 0,
   });
-  s.addText("Three days of tech, founders, and community in one place.", {
+  s.addText("Three days. One tech community.", {
     x: 0.7,
     y: 3.4,
     w: 10,
@@ -408,12 +408,12 @@ pptx.title = "Baltimore Tech Week 2027 Sponsorship Deck";
   const s = pptx.addSlide();
   s.addShape(pptx.shapes.RECTANGLE, { x: 0, y: 0, w: 13.333, h: 7.5, fill: { color: C.navy } });
   eyebrow(s, "AGENDA OVERVIEW");
-  title(s, "Three days. One week. Three technology pillars.");
+  title(s, "Connect. Learn. Grow.");
 
   const days = [
-    { x: 0.55, tag: "MON · APR 26 · EVENING", tagColor: C.teal, head: "Kickoff Night", sub: "Open the week", body: "Monday evening kickoff with attendees, speakers, and the region’s tech community." },
-    { x: 4.7, tag: "TUE · APR 27", tagColor: C.orange, head: "Summit + evenings", sub: "Three pillars", body: "Baltimore Tech Week daytime program. Optional partner-hosted evenings after 5:30." },
-    { x: 8.85, tag: "WED · APR 28", tagColor: C.blue, head: "Summit + Closing", sub: "Three pillars", body: "Baltimore Tech Week daytime program. Closing Night to end the week." },
+    { x: 0.55, tag: "MON · APR 26", tagColor: C.teal, head: "Connect.", sub: "Coworking & kickoff", body: "Meet the community at free coworking or join the evening kickoff." },
+    { x: 4.7, tag: "TUE · APR 27", tagColor: C.orange, head: "Learn.", sub: "Skills & careers", body: "Try a workshop at 4MLK and explore tech careers. Join community events after 5 PM." },
+    { x: 8.85, tag: "WED · APR 28", tagColor: C.blue, head: "Grow.", sub: "Entrepreneurship", body: "Meet local founders at 4MLK and reconnect at the closing celebration." },
   ];
   for (const d of days) {
     s.addShape(pptx.shapes.ROUNDED_RECTANGLE, {

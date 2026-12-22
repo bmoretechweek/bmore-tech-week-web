@@ -4,22 +4,23 @@
 
 April 27–28, 2027 · 4MLK, Baltimore · Apply by February 14, 2027
 
-Reach up to 75 people with a talk, panel, workshop or roundtable. Your package includes priority scheduling, featured schedule placement, a dedicated social post, featured email coverage and logo recognition online and on festival signage. We provide the room, AV, microphones and on-site coordination. No payment is due today.
+Reach up to 75 people with a talk, panel or workshop. Your package includes priority scheduling, featured schedule placement, a dedicated social post, featured email coverage and logo recognition online and on festival signage. We provide the room, AV, microphones and on-site coordination. No payment is due today.
 
 **Which format would you like to host?** (Single choice, required)
 
 - Tech talk · 30 minutes · up to 75 people
 - Panel discussion · 30 minutes · up to 75 people
 - Hands-on workshop · 45 minutes · up to 75 people
-- Roundtable · 45 minutes · up to 75 people
 
 **When can you host?** (Choose all that work, required)
 
 - Tuesday, April 27 · 10:30 AM–noon
-- Tuesday, April 27 · 1–5 PM
+- Tuesday, April 27 · 1–4:30 PM
 - Wednesday, April 28 · 10:30 AM–noon
-- Wednesday, April 28 · 1–5 PM
+- Wednesday, April 28 · 1–4:30 PM
 - Any eligible time
+
+Proposed starts each day (Eastern) · Panels at 10:30 AM and 3 PM, workshops at 11:15 AM and 2 PM, tech talks at 1 PM and 3:45 PM.
 
 All times are Eastern. We’ll review your preferences before offering a time.
 
@@ -41,7 +42,6 @@ Show only the matching question and require it when visible.
 
 - Panel only · Would you like help finding panelists? Choose Yes, No or Not sure yet. Introductions depend on availability.
 - Workshop only · What will participants build, practice or complete?
-- Roundtable only · What question will guide the conversation?
 
 ## 3. Contact and submit
 

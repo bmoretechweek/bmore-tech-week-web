@@ -68,9 +68,7 @@ export const sponsorPaths = [
 ] as const;
 
 export const ticketPricing = `${ticketPrice} general admission · ${studentPrice} for students`;
-export const workshopMinutes = 45;
-export const sessionFormats = `Talks and panels run 30 minutes. Workshops and roundtables run ${workshopMinutes} minutes. All formats accommodate up to 75 people for Featured Hosts and up to 20 for Community Hosts.`;
-const festivalTheme = "Three days of tech talks, workshops, and meetups.";
+const festivalTheme = "Three days. One tech community.";
 
 export const site = {
   name: "Baltimore Tech Week",
@@ -207,8 +205,8 @@ export const pillars: Pillar[] = [
     name: "Monday",
     night: "Baltimore Tech Week kickoff",
     question: "Who will you meet?",
-    tagline: "Morning social, coworking & kickoff",
-    summary: "Bring your laptop or just stop in to meet people. Coworking is free and open to everyone. Come back in the evening for the official kickoff.",
+    tagline: "Connect.",
+    summary: "Meet the people shaping Baltimore’s tech community. Join free coworking in the morning or stop by the evening kickoff.",
     purpose: "Free public coworking followed by the evening kickoff.",
     stops: [],
   },
@@ -219,8 +217,8 @@ export const pillars: Pillar[] = [
     name: "Tuesday",
     night: "Learn",
     question: "What will you build?",
-    tagline: "Technology, skills & careers",
-    summary: "Explore career paths through talks, panels and hands-on workshops. Independent community events follow in the evening.",
+    tagline: "Learn.",
+    summary: "Try new tools in hands-on workshops and explore tech careers through talks and panels. Join community events across Baltimore after 5 PM.",
     purpose: "Full programming to be announced.",
     stops: [],
   },
@@ -231,8 +229,8 @@ export const pillars: Pillar[] = [
     name: "Wednesday",
     night: "Community celebration",
     question: "What will you take with you?",
-    tagline: "Technology, business & entrepreneurship",
-    summary: "Learn how founders use technology to start and grow businesses. Join us for the evening closing celebration in cocktail attire.",
+    tagline: "Grow.",
+    summary: "Meet local founders, learn how they grew their businesses and find people to work with on your next idea. Join us for the evening closing celebration in cocktail attire.",
     purpose: `Closing celebration at ${closingVenue.name}.`,
     stops: [],
   },

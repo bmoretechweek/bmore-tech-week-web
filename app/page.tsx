@@ -24,14 +24,15 @@ export default function Home() {
         <div className="guide-inner">
           <section id="why-baltimore" className="guide-intro">
             <div>
-              <h2>One pass. Three days.</h2>
+              <h2>One pass for all three days</h2>
               <p>{ticketPricing}</p>
             </div>
             <PassAction hero id="hero-list" />
           </section>
 
           <section id="schedule">
-            <h2>Plan your week</h2>
+            <h2>Connect. Learn. Grow.</h2>
+            <p>Baltimore Tech Week brings builders, founders, creatives, students and the tech-curious together for three days of learning, connection and discovery across Baltimore.</p>
             <FestivalDays preview />
           </section>
           {foundingSupporters.length > 0 && (

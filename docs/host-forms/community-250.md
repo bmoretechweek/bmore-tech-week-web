@@ -15,10 +15,12 @@ Lead a focused session for up to 20 people. Your package includes an official fe
 **When can you host?** (Choose all that work, required)
 
 - Tuesday, April 27 · 10:30 AM–noon
-- Tuesday, April 27 · 1–5 PM
+- Tuesday, April 27 · 1–4:30 PM
 - Wednesday, April 28 · 10:30 AM–noon
-- Wednesday, April 28 · 1–5 PM
+- Wednesday, April 28 · 1–4:30 PM
 - Any eligible time
+
+Proposed starts each day (Eastern) · Tech talks at 10:30 AM and 3 PM, roundtables at 11:15 AM and 2 PM, workshops at 1 PM and 3:45 PM.
 
 All times are Eastern. We’ll review your preferences before offering a time.
 

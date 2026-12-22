@@ -116,6 +116,7 @@
 /* Solid lettering against the sky. Only the date carries a glow. */
 .harbor-pin .night-title-inner {
   width: 100%;
+  translate: 0 min(3svh, 24px);
   font-size: min(16vw, 13svh, 7.5rem);
 }
 
@@ -214,7 +215,7 @@
 
 @media (min-width: 760px) {
   .harbor-pin .hero-intro {
-    width: min(48rem, 94vw);
+    width: min(55rem, 94vw);
     top: calc(clamp(8rem, 19vh, 11rem) + 32px);
   }
 
@@ -246,16 +247,11 @@
   justify-items: center;
   gap: clamp(.65rem, 1.6vh, 1.15rem);
 }
-.sunset-name {
-  font-size: clamp(1.75rem, 8.4vw, 4.35rem);
-  line-height: 1;
-  letter-spacing: -.055em;
-}
 .sunset-invite {
   max-width: 42ch;
-  font-size: clamp(1.05rem, 2vw, 1.55rem);
-  line-height: 1.3;
-  letter-spacing: -.015em;
+  font-size: clamp(1.5rem, 4.8vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
 }
 .hero-intro-message small {
   font-size: clamp(.9rem, 1.5vw, 1.15rem);
@@ -263,8 +259,7 @@
 }
 @media (max-height: 540px) {
   .harbor-pin .hero-intro { top: 4.5rem; }
-  .sunset-name { font-size: 2rem; }
-  .sunset-invite { font-size: 1rem; }
+  .sunset-invite { font-size: clamp(1.25rem, 5vh, 1.65rem); }
 }
 .festival-inquiry { display: grid; gap: 1rem; margin-block: 2rem; }
 .festival-inquiry label { display: grid; gap: .3rem; font-weight: 600; }

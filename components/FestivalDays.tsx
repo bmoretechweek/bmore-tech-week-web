@@ -17,10 +17,10 @@ export function FestivalDays({ preview = false }: { preview?: boolean }) {
             {tagline && <h3>{tagline}</h3>}
             {preview ? (
               <p>{id === "monday"
-                ? `Free coworking at Tribe · 9 AM–2 PM. Kickoff at NOLA Seafood & Spirits · ${kickoffVenue.time}.`
+                ? `Join free coworking at Tribe, 9 AM–2 PM. Meet the community at the kickoff at NOLA Seafood & Spirits · ${kickoffVenue.time}.`
                 : id === "tuesday"
-                  ? "Try a workshop at 4MLK. Meet up across the city after 5 PM."
-                  : `Meet founders at 4MLK. Closing celebration at Unity · ${closingVenue.time}.`}</p>
+                  ? "Build practical skills and explore tech careers at 4MLK. Meet up across the city after 5 PM."
+                  : `Explore entrepreneurship with local founders at 4MLK. Join the closing celebration at Unity · ${closingVenue.time}.`}</p>
             ) : <>
               <p>{summary}</p>
               {id === "monday" ? (

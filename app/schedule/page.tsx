@@ -1,3 +1,4 @@
+import { roomLimits } from "@/lib/session-times";
 import { Program } from "@/components/Program";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +25,7 @@ export default function FestivalGuide() {
           {perks.length >= 3 && <a href="#perks">Local perks</a>}
         </nav>
         <section id="schedule">
-          <h2>Three days in Baltimore</h2>
+          <h2>Connect. Learn. Grow.</h2>
           <FestivalDays />
           <Program />
         </section>
@@ -94,7 +95,7 @@ export default function FestivalGuide() {
           <h2>Plan your visit</h2>
           <details><summary>Directions, parking and transit</summary><p>Choose a venue above to open its map. Select transit or driving directions from your starting point. Check parking signs and garage hours for evening events.</p></details>
           <details><summary>What should I bring?</summary><p>Bring your student ID if you purchased a student pass. A laptop is welcome at Monday’s coworking session. Check workshop listings for specific supplies. Wednesday’s closing celebration calls for cocktail attire.</p></details>
-          <details><summary>Do I need to reserve a spot?</summary><p>Drop in at Tribe Social Cafe without a ticket. Workshops and roundtables seat up to 75 people or 20, depending on the room. Check session listings for RSVP instructions before you arrive.</p></details>
+          <details><summary>Do I need to reserve a spot?</summary><p>Drop in at Tribe Social Cafe without a ticket. {roomLimits} Check session listings for RSVP instructions before you arrive.</p></details>
           <details><summary>Food and drinks</summary><p>Food and drinks are available for purchase at Tribe Social Cafe. Monday’s drop-in has no scheduled lunch.</p></details>
           <details><summary>Accessibility and accommodations</summary><p>Email <a href={`mailto:${site.email}?subject=Accessibility`}>{site.email}</a> with the venue or session you plan to attend and what you need.</p></details>
         </section>
