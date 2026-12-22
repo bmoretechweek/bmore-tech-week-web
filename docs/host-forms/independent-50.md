@@ -4,7 +4,7 @@
 
 Bring people together for a founder dinner, a meetup, a demo or a conversation about working in tech. You provide the venue and run the event. We’ll help people find it.
 
-**Apply for free. Pay $50 per event after approval.** Your listing includes your description and registration link on the official Community Calendar, shared social media promotion, digital graphics and recognition as a Baltimore Tech Week Community Event Partner.
+**Apply for free. Pay $50 per event after approval.** Your listing includes your description and registration link on the official Community Calendar and recognition as a Baltimore Tech Week Community Event Partner.
 
 You can offer free or paid admission. You keep your ticket revenue. Guests do not need a festival pass.
 

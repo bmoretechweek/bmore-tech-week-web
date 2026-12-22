@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("/community-events", "Host a Community Event", `Run your own event in Baltimore City on Tuesday, April 27, 2027, starting at 5 PM or later. Get a Community Calendar listing and promotion for ${independentEventFee}.`);
+export const metadata = pageMeta("/community-events", "Host a Community Event", `Run your own event in Baltimore City on Tuesday, April 27, 2027, starting at 5 PM or later. Get a Community Calendar listing for ${independentEventFee}.`);
 
 export default function CommunityEventsPage() {
   return (
@@ -30,7 +30,6 @@ export default function CommunityEventsPage() {
             <ul className="tier-perks">
               <li>Official Community Calendar listing</li>
               <li>Your event description and registration link</li>
-              <li>Shared social media promotion and digital graphics</li>
               <li>Recognition as a Baltimore Tech Week Community Event Partner</li>
             </ul>
             {independentEventUrl && (
