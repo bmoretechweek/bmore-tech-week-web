@@ -1,6 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { trackCampaign } from "@/lib/campaign";
+
+import Script from "next/script";
 import { useEffect, useState } from "react";
 import { Laptop } from "lucide-react";
 
@@ -44,27 +46,42 @@ export function CookieNotice() {
   const [draft, setDraft] = useState<Consent>(essentialOnly);
 
   useEffect(() => {
-    const saved = readConsent();
-    setConsent(saved);
-    if (saved) setDraft(saved);
-    setReady(true);
+    const init = requestAnimationFrame(() => {
+      const saved = readConsent();
+      setConsent(saved);
+      if (saved) setDraft(saved);
+      setReady(true);
+    });
     const reopen = () => {
       setDraft(readConsent() ?? essentialOnly);
       setOpen(true);
     };
     window.addEventListener("btw-cookies", reopen);
-    return () => window.removeEventListener("btw-cookies", reopen);
+    return () => { cancelAnimationFrame(init); window.removeEventListener("btw-cookies", reopen); };
   }, []);
 
+  useEffect(() => {
+    if (ready) return trackCampaign(!!consent?.analytics);
+  }, [ready, consent]);
+
   function save(next: Consent) {
+    if (!next.analytics) trackCampaign(false);
     writeConsent(next);
+    if (consent?.analytics && !next.analytics) window.location.reload();
     setConsent(next);
     setDraft(next);
     setOpen(false);
   }
 
   if (!ready) return null;
-  if (consent && !open) return null;
+  if (consent && !open) return consent.analytics ? (
+      <Script
+          src="https://datafa.st/js/script.js"
+          data-website-id="dfid_NkMzxK2RVF41zqOJmuxkQ"
+          data-domain="www.bmoretechweek.com"
+          strategy="afterInteractive"
+        />
+  ) : null;
 
   return (
     <div className={open ? "cookie-layer is-open" : "cookie-layer"}>
@@ -76,7 +93,7 @@ export function CookieNotice() {
           {open ? (
             <p>Essential cookies remember this choice. Analytics and marketing stay off until you turn them on.</p>
           ) : (
-            <p>We use a cookie to remember this choice.</p>
+            <p>Allow optional analytics and marketing cookies?</p>
           )}
         </div>
         {open ? (
@@ -127,9 +144,7 @@ export function CookieNotice() {
             </>
           ) : (
             <>
-              <Link href="/privacy" className="cookie-learn">
-                Learn more
-              </Link>
+              <button type="button" className="week-btn week-btn-ghost" onClick={() => save(essentialOnly)}>Decline</button>
               <button type="button" className="cookie-prefs-link" onClick={() => setOpen(true)}>
                 Preferences
               </button>

@@ -1,28 +1,32 @@
+import { sessionFormats, workshopMinutes } from "@/lib/site";
 import { packages } from "@/lib/hosting";
 import { HostBooking } from "./HostBooking";
 
 export function HostBoard() {
   return (
     <div className="host-flow" id="packages">
-      <h2>Choose a room for your event</h2>
+      <h2>Choose a hosting package</h2>
+      <p>Featured Host offers up to 75 seats for every format, plus dedicated promotion. Community Host is designed for groups of up to 20. Room limits are subject to venue approval. Attendance is not guaranteed.</p>
       <ul className="tier-grid">
-        {packages.map((item) => (
+        {packages.slice().reverse().map((item) => (
           <li key={item.name}>
             <article className="tier-card">
-              <span className="host-availability">{item.slotsLeft} {item.slotsLeft === 1 ? "slot" : "slots"} left</span>
+              <span className="host-availability">Up to {item.seats} people</span>
               <h3 className="tier-name">{item.name}</h3>
               <p className="tier-price">${item.price.toLocaleString("en-US")}</p>
-              <strong>{item.includes ?? `Private room for up to ${item.seats} people`}</strong>
+              <strong>{item.includes ? "Reach a wider audience in any format" : "Teach a skill in a small group"}</strong>
               <ul className="tier-perks">
-                {item.includes && <li>A larger private room for up to {item.seats} people</li>}
+                <li>{item.includes ? "30-minute talk or panel for up to 75 people. We can help find panelists when possible." : "30-minute talk for up to 20 people"}</li>
+                <li>{workshopMinutes}-minute workshop or roundtable for up to {item.seats} people</li>
+                {item.includes && <li>All Community Host promotion benefits</li>}
                 {item.benefits.map(text => <li key={text}>{text}</li>)}
               </ul>
-              <HostBooking className="partnership-cta" label="Book a call" />
+              <HostBooking href={item.applicationUrl} className="partnership-cta" label={`Choose ${item.name}`} />
             </article>
           </li>
         ))}
       </ul>
-      <p>On the call, we’ll help you pick a time. You get 45 minutes to lead your event. We set aside 15 minutes between events for room setup.</p>
+      <p>{sessionFormats} Request a time for April 27 or 28 in your application. We’ll confirm availability after review. Applying does not reserve a room.</p>
     </div>
   );
 }

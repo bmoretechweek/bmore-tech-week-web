@@ -74,12 +74,11 @@ export function HarborScene() {
       }
     };
 
-    if (reduced) {
-      paint(mode === "night" ? 1 : 0);
-      return;
-    }
-
     const onScroll = () => {
+      if (reduced) {
+        paint(mode === "night" ? 1 : 0);
+        return;
+      }
       const distance = el.offsetHeight / 2;
       const progress = distance <= 0 ? 0 : clamp(-el.getBoundingClientRect().top / distance);
       paint(progress);
@@ -121,7 +120,7 @@ export function HarborScene() {
       <p className="sr-only" aria-live="polite">
         {status}
       </p>
-      {reduced ? (
+      {reduced && !isPast ? (
         <div className="mode-toggle">
           <button type="button" aria-pressed={mode === "sunset"} onClick={() => setMode("sunset")}>
             Sunset
@@ -161,14 +160,16 @@ export function HarborScene() {
         <div className="plate-veil" />
         <div className="hero-intro">
           <p className="hero-intro-message">
-            <span>{site.idea}</span>
+            <span className="sunset-name">{site.name}</span>
+            <span className="sunset-invite">Three days of tech, new connections and nights out in Baltimore.</span>
+            <small>{site.dates} · Baltimore, MD</small>
           </p>
         </div>
         <button
-          className={hintOn ? "day-scroll day-scroll-cue is-on" : "day-scroll day-scroll-cue"}
+          className={hintOn && !reduced ? "day-scroll day-scroll-cue is-on" : "day-scroll day-scroll-cue"}
           type="button"
           aria-label="Scroll into Baltimore Tech Week"
-          tabIndex={hintOn ? 0 : -1}
+          tabIndex={hintOn && !reduced ? 0 : -1}
           onClick={scrollIn}
         >
           <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -183,7 +184,7 @@ export function HarborScene() {
               <span>Tech Week</span>
             </h1>
             <p className="night-eyebrow night-title-date">
-              <span className="night-title-accent">{site.dates}</span>
+              <span className="night-title-accent">Technology Creates Opportunity.</span>
             </p>
           </div>
         </div>

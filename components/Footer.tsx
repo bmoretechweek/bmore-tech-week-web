@@ -1,3 +1,4 @@
+import { PassAction } from "./PassAction";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -15,6 +16,7 @@ export function Footer() {
         <div className="harbor-footer-meta">
           <div>
             <p><strong>{site.idea}</strong><br />{site.dates}<br />{site.where}</p>
+            <PassAction id="footer-list" />
           </div>
           <div>
             <p>
@@ -27,8 +29,13 @@ export function Footer() {
               <a href={site.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
-              <Link href="/partners">Host an Event</Link>
+              <Link href="/about">About</Link>
+              <Link href="/schedule">Festival Guide</Link>
+              <Link href="/partners">Host a Session</Link>
+              <Link href="/sponsors">Sponsor</Link>
+              <Link href="/tickets">Attend</Link>
               <Link href="/community-events">Host a Community Event</Link>
+              <Link href="/about#services">Local business &amp; service partners</Link>
               <Link href="/faq">FAQ</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/conduct">Code of Conduct</Link>

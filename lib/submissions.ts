@@ -1,4 +1,5 @@
-const LIVE = "https://www.bmoretechweek.com";
+import { sponsorPackages } from "@/lib/site";
+const LIVE = process.env.SUBMISSIONS_ORIGIN?.trim();
 
 export class SubmitError extends Error {
   status: number;
@@ -83,18 +84,21 @@ function oneOf(value: unknown, label: string, allowed: string[]) {
 
 const SPONSOR_CALL = "https://calendar.app.google/C69vNmaccTAaAgbf7";
 
-const TIER_LABEL: Record<string, string> = {
-  community: "Community Sponsor ($250)",
-  supporting: "Supporting Sponsor ($500)",
-  presenting: "Presenting Sponsor ($1,000)",
-  badge: "Community Sponsor ($250)",
-  day: "Presenting Sponsor ($1,000)",
-};
+const TIER_LABEL = new Map(sponsorPackages.map(({ id, name, price }) => [id, `${name} (${price})`]));
+// Preserve the original labels for legacy inquiries.
+TIER_LABEL.set("badge", "Community Sponsor ($250)");
+TIER_LABEL.set("day", "Presenting Sponsor ($1,000)");
 
 type SaveResult = { ok: true; id?: string };
 
 async function forward(path: string, body: Record<string, unknown>): Promise<SaveResult> {
-  const response = await fetch(`${LIVE}${path}`, {
+  if (!LIVE) throw new SubmitError("Submissions are temporarily unavailable.", 503);
+  const endpoint = new URL(path, LIVE);
+  if (endpoint.protocol !== "https:" || ["www.bmoretechweek.com", "bmoretechweek.com"].includes(endpoint.hostname)) {
+    throw new SubmitError("Submissions are temporarily unavailable.", 503);
+  }
+  const response = await fetch(endpoint, {
+    redirect: "error",
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -191,13 +195,13 @@ export async function saveApplication(body: Record<string, unknown>) {
   }
   if (kind === "sponsor") {
     const tier = text(body.tier, "Tier", 40);
-    if (!TIER_LABEL[tier]) throw new SubmitError("Choose a tier, or say you want to talk first");
+    const label = TIER_LABEL.get(tier);
+    if (!label) throw new SubmitError("Choose a sponsorship tier");
     const goals = list(body.goals);
     if (!goals.length) throw new SubmitError("Pick at least one goal");
     const booked = oneOf(body.booked, "Call", ["yes", "no"]);
     const note = optional(body.notes, "Notes", 2000);
     if (booked === "no" && !note) throw new SubmitError("Tell us a week that works");
-    const label = TIER_LABEL[tier];
     const notes = [
       `Tier: ${label}`,
       optional(body.size, "Company size", 40) && `Company size: ${optional(body.size, "Company size", 40)}`,

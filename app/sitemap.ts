@@ -4,8 +4,10 @@ import { communitySponsorLive, site } from "@/lib/site";
 const paths = [
   "",
   ...(communitySponsorLive ? ["/community"] : []),
+  "/about",
   "/schedule",
   "/partners",
+  "/sponsors",
   "/community-events",
   "/faq",
   "/tickets",

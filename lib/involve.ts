@@ -1,3 +1,4 @@
+import { sponsorPackages } from "@/lib/site";
 import type { ApplyField } from "@/lib/apply-fields";
 
 export const pronouns = ["she / her", "he / him", "they / them", "Prefer not to say", "Something else"];
@@ -65,11 +66,9 @@ export const partnerHelp = [
   "Introduce sponsors or speakers",
 ];
 
-export const sponsorTiers = [
-  { value: "community", label: "Community Sponsor · $250" },
-  { value: "supporting", label: "Supporting Sponsor · $500" },
-  { value: "presenting", label: "Presenting Sponsor · $1,000" },
-];
+export const sponsorTiers = sponsorPackages.map(({ id, name, price }) => ({
+  value: id, label: `${name} · ${price}`,
+}));
 
 export const roles = [
   "Founder",

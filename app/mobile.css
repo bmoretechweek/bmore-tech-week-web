@@ -93,3 +93,20 @@
   .topbar-drawer-link { padding-block: .6rem; font-size: 1.05rem; }
   .harbor-pin .night-title { padding-top: 4rem; }
 }
+
+.topbar a.ticket-nav { pointer-events: auto; min-height: 44px; }
+.topbar a.mobile-pass { display: none; }
+@media (max-width: 1040px) {
+  .topbar a.mobile-pass { display: inline-flex; font-size: 1rem; }
+  .cookie-actions { flex-wrap: wrap; }
+}
+.guide-inner.pass-page { max-width: 52rem; }
+.pass-page h1 { margin-block: .4rem 1rem; text-wrap: balance; }
+.pass-page .student-terms { font-size: .95rem; }
+.pass-page .guide-faq { margin-bottom: 2rem; }
+#pass-options { scroll-margin-top: 6rem; }
+#pass-options .guide-button { margin-top: 0; }
+.landing-page #schedule { padding-bottom: 3rem; }
+
+/* Leave the harbor and its scroll cue unobstructed until visitors reach the guide. */
+.bmore:has(.harbor-pin:not(.is-past)) .cookie-layer:not(.is-open) { visibility: hidden; }

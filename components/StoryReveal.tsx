@@ -27,12 +27,8 @@ export function StoryReveal({
     if (!node) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setActive(true);
-      return;
-    }
+    if (reduce) return;
 
-    setActive(false);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
@@ -42,8 +38,14 @@ export function StoryReveal({
       { threshold: 0.16, rootMargin: "0px 0px -10% 0px" },
     );
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    const frame = requestAnimationFrame(() => {
+      setActive(false);
+      observer.observe(node);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, []);
 
   return (

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { currentNavTone } from "@/lib/nav-tone";
+import { useTicketLink } from "./PassAction";
 import { nav } from "@/lib/site";
 
 function isCurrent(pathname: string, href: string) {
@@ -14,8 +15,8 @@ function isCurrent(pathname: string, href: string) {
 }
 
 const hostOptions = [
-  { href: "/partners", label: "At our venue", price: "From $250", icon: Building2 },
-  { href: "/community-events", label: "At your venue", price: "$150", icon: MapPin },
+  { href: "/partners", label: "At our venue", icon: Building2 },
+  { href: "/community-events", label: "At your venue", icon: MapPin },
 ];
 
 function HostOption({ option }: { option: (typeof hostOptions)[number] }) {
@@ -23,7 +24,6 @@ function HostOption({ option }: { option: (typeof hostOptions)[number] }) {
     <span className="host-choice">
       <option.icon size={20} strokeWidth={1.75} aria-hidden="true" />
       <span>{option.label}</span>
-      <span className="host-price">{option.price}</span>
       <ArrowRight size={17} aria-hidden="true" />
     </span>
   );
@@ -51,7 +51,7 @@ function HostMenu({ pathname }: { pathname: string }) {
         }
       }}
     >
-      <summary className="harbor-link">Host an Event <ChevronDown size={16} aria-hidden="true" /></summary>
+      <summary className="harbor-link">Host a Session <ChevronDown size={16} aria-hidden="true" /></summary>
       <div className="host-options">
         {hostOptions.map(option => (
           <Link key={option.href} href={option.href}
@@ -73,7 +73,9 @@ export function Topbar({
   inertBar?: boolean;
 }) {
   const pathname = usePathname();
-  const primaryLinks = nav.primary.filter((item) => item.href !== "/" || pathname !== "/");
+  const ticket = useTicketLink();
+  const primaryLinks = nav.primary.filter(item => item.href !== "/tickets" && (item.href !== "/" || pathname !== "/"));
+  const showTicket = pathname !== "/tickets" || ticket.open;
   const bar = useRef<HTMLElement>(null);
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
@@ -131,6 +133,7 @@ export function Topbar({
       data-nav-tone={tone}
       inert={inertBar || undefined}
     >
+      {!open && showTicket && <Link className="ticket-nav mobile-pass" href={ticket.href}>{ticket.label}</Link>}
       <button
         type="button"
         className="topbar-burger"
@@ -157,6 +160,7 @@ export function Topbar({
             </Link>
           </span>
         ))}
+        {showTicket && <Link className="ticket-nav" href={ticket.href}>{ticket.label}</Link>}
       </nav>
       {open ? (
         <div className="topbar-drawer-layer">
@@ -189,6 +193,7 @@ export function Topbar({
                 {item.label}
               </Link>
             ))}
+            {showTicket && <Link className="topbar-drawer-link ticket-nav" href={ticket.href} onClick={() => setOpenPath(null)}>{ticket.label}</Link>}
           </div>
         </div>
       ) : null}

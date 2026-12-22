@@ -422,3 +422,41 @@
   .community-host .community-package { grid-area: auto; margin-bottom: 2rem; }
   .community-terms { margin-top: 1rem; }
 }
+
+/* On-site hosting introduction */
+.host-intro { max-width: none; padding-block: 1.5rem 2rem; }
+.host-opening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.host-intro .host-opening h1 { color: #07141f; line-height: 1; font-size: clamp(3rem, 5.7vw, 4.8rem); }
+.host-opening figure { position: relative; margin: 0; }
+.host-opening img { width: 100%; height: clamp(22rem, 33vw, 28rem); object-fit: cover; object-position: 40% center; }
+.host-opening figcaption { position: absolute; bottom: 0; left: 0; background: #07141f; color: #f3ead7; padding: .6rem 1rem; font-size: .8rem; }
+.host-opening figcaption a { text-decoration: underline; }
+.host-actions, .host-alternative { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.7rem; }
+.host-actions a, .host-alternative a { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
+.host-actions a { padding: .95rem 1.25rem; background: #e2b13c; color: #07141f; border-radius: .5rem; }
+.host-actions a:hover { background: #f4cc5c; }
+.host-actions p { font-size: .94rem; }
+.host-actions time { font-weight: 700; }
+.host-intro section { margin-top: clamp(2.5rem, 5vw, 4rem); }
+#host-process { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 600; letter-spacing: -.04em; }
+.host-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 1rem 0 2rem; counter-reset: step; }
+.host-steps li { border-top: 1px solid #16120c44; padding-top: 1.1rem; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; }
+.host-steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); grid-row: span 2; color: #84600e; font-size: 1.45rem; line-height: 1.25; font-weight: 600; }
+.host-steps strong { font-size: 1.2rem; letter-spacing: -.025em; }
+.host-steps p { line-height: 1.5; color: #524d43; }
+.host-alternative { gap: .4rem .65rem; }
+.host-alternative a { text-decoration: underline; text-underline-offset: .22em; }
+.host-intro a:focus-visible { outline: 3px solid #215988; outline-offset: 4px; }
+#packages { scroll-margin-top: 6rem; }
+@media (max-width: 800px) {
+  .host-opening, .host-steps { grid-template-columns: 1fr; }
+  .host-opening img { height: auto; aspect-ratio: 16/10; }
+  .host-steps { gap: 1.2rem; }
+  .host-actions { gap: .85rem; }
+  .host-intro { padding-top: .5rem; }
+}

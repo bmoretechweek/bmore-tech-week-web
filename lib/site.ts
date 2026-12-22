@@ -8,17 +8,33 @@ import type { Metadata } from "next";
  * Set phase to "live" during the week to turn the homepage into the attendee view.
  */
 
-export const sponsorCallUrl = "https://calendar.app.google/C69vNmaccTAaAgbf7";
 
-/** Festival pass checkout. Set NEXT_PUBLIC_TICKET_URL (Luma / Eventbrite / Stripe) before launch. */
-export const ticketPrice = "$30";
-export const ticketSalesOpen = false;
-export const ticketUrl = ticketSalesOpen ? process.env.NEXT_PUBLIC_TICKET_URL?.trim() || "" : "";
 
-/** Primary nav CTA while checkout is closed (disabled). */
-export const ticketsSoonLabel = "Passes are not on sale yet.";
+export const ticketAllocation = 175;
+export const ticketPrice = "$50";
+export const studentPrice = "$25";
+export const salesStart = Date.parse("2026-12-25T00:00:00-05:00");
+// Add approved photos and published offers only. Empty entries stay off the site.
+export const venuePhotos: Record<string, { src: string; alt: string; credit: string }> = {};
+export const opportunities: { name: string; organization: string; url: string }[] = [];
+export const perks: { business: string; offer: string; terms: string }[] = [];
+export const studentPolicy = "You must be 18 or older and currently enrolled at a university. Use your university-issued .edu email address to purchase your pass and show a valid student ID at registration. Without it, you’ll pay the $25 difference for full $50 admission.";
+export const announcements = "Sessions are announced weekly starting in January. The full schedule will be posted in February.";
+export const morningVenue = {
+  name: "Tribe Social Cafe",
+  street: "233 E. Redwood St.",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tribe+Social+Cafe+233+E+Redwood+St+Baltimore+MD",
+};
+export const kickoffVenue = {
+  name: "NOLA Seafood & Spirits",
+  time: "6–9 PM",
+  street: "36 E. Cross St.",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=NOLA+Seafood+and+Spirits+36+E+Cross+St+Baltimore+MD",
+};
 export const closingVenue = {
   name: "Unity Bar & Restaurant",
+  time: "6–10 PM",
+  street: "111 W. Centre St.",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Unity%20Bar%20%26%20Restaurant%2C%20Baltimore%2C%20MD",
 };
 export const passCoverage = "Your pass includes the April 26 kickoff, the main festival program on April 27–28, and the closing celebration.";
@@ -44,14 +60,17 @@ export const communitySponsorCopy = {
 
 export const sponsorPaths = [
   {
-    href: "/partners",
+    href: "/sponsors",
     title: "Sponsor as a company",
-    text: "Sponsorships start at $250. Support the festival’s talks and workshops.",
+    text: "Support the festival’s talks and workshops.",
     tone: "corporate" as const,
   },
 ] as const;
 
-const festivalTheme = "Technology Creates Opportunity.";
+export const ticketPricing = `${ticketPrice} general admission · ${studentPrice} for students`;
+export const workshopMinutes = 45;
+export const sessionFormats = `Talks and panels run 30 minutes. Workshops and roundtables run ${workshopMinutes} minutes. All formats accommodate up to 75 people for Featured Hosts and up to 20 for Community Hosts.`;
+const festivalTheme = "Three days of tech talks, workshops, and meetups.";
 
 export const site = {
   name: "Baltimore Tech Week",
@@ -188,9 +207,9 @@ export const pillars: Pillar[] = [
     name: "Monday",
     night: "Baltimore Tech Week kickoff",
     question: "Who will you meet?",
-    tagline: "Official Kickoff",
-    summary: "Meet Baltimore’s tech community over coffee and music. Share what you’re working on or what you’d like to learn.",
-    purpose: "Kickoff details to be announced.",
+    tagline: "Morning social, coworking & kickoff",
+    summary: "Bring your laptop or just stop in to meet people. Coworking is free and open to everyone. Come back in the evening for the official kickoff.",
+    purpose: "Free public coworking followed by the evening kickoff.",
     stops: [],
   },
   {
@@ -200,8 +219,8 @@ export const pillars: Pillar[] = [
     name: "Tuesday",
     night: "Learn",
     question: "What will you build?",
-    tagline: "Tech Week Events",
-    summary: "Explore talks, workshops, panels, and meetups hosted by local organizations. Discover new career paths, startups, and emerging technologies.",
+    tagline: "Technology, skills & careers",
+    summary: "Explore career paths through talks, panels and hands-on workshops. Independent community events follow in the evening.",
     purpose: "Full programming to be announced.",
     stops: [],
   },
@@ -212,8 +231,8 @@ export const pillars: Pillar[] = [
     name: "Wednesday",
     night: "Community celebration",
     question: "What will you take with you?",
-    tagline: "Tech Week Finale",
-    summary: "Spend the day with local founders and community groups, then meet up at Unity to celebrate the end of Tech Week.",
+    tagline: "Technology, business & entrepreneurship",
+    summary: "Learn how founders use technology to start and grow businesses. Join us for the evening closing celebration in cocktail attire.",
     purpose: `Closing celebration at ${closingVenue.name}.`,
     stops: [],
   },
@@ -277,7 +296,7 @@ export const sponsorAudience = [
 ];
 
 /** Confirmed founding supporters only. Add a name when the partnership is real. */
-export const foundingSupporters: { name: string; role: string }[] = [];
+export const foundingSupporters: { name: string; role: string; logo?: string }[] = [];
 
 export const scheduleExperiences = "Baltimore Tech Week brings three days of technology, learning, and connection to Baltimore April 26–28, 2027. Full programming to be announced.";
 
@@ -301,26 +320,33 @@ export const hq = {
 
 export const waysIn: { href: string; title: string; text: string }[] = [
   {
-    href: "/partners",
+    href: "/sponsors",
     title: "Sponsor",
     text: communitySponsorLive
-      ? "Community gifts and company sponsorships start at $250."
-      : "Sponsorships start at $250. Book a call to find the right fit.",
+      ? "Support the festival as a company."
+      : "Introduce your organization to Baltimore’s tech community.",
   },
 ];
 
 export const nav = {
   primary: [
     { href: "/", label: "Home" },
-    { href: "/#why-baltimore", label: "About" },
+    { href: "/about", label: "About" },
     { href: "/schedule", label: "Festival Guide" },
-    { href: "/partners", label: "Host an Event" },
+    { href: "/partners", label: "Host a Session" },
+    { href: "/sponsors", label: "Sponsor" },
     { href: "/faq", label: "FAQ" },
-    { href: "/tickets", label: ticketUrl ? "Get Tickets" : "Tickets" },
+    { href: "/tickets", label: "Get Tickets" },
   ],
 };
 
 export type ScheduleItem = {
+  host: string;
+  format: string;
+  audience: string;
+  outcome: string;
+  accessibility?: string;
+  registrationUrl?: string;
   id: string;
   day: DayId;
   time: string;
@@ -345,53 +371,18 @@ export type Exhibitor = {
 /** Confirmed exhibitors only. */
 export const exhibitors: Exhibitor[] = [];
 
-export type SponsorPackage = {
-  id: string;
-  name: string;
-  price?: string;
-  summary: string;
-  includes: string[];
-};
-
-/**
- * Draft 2027 sponsorship packages. Confirm delivery details before agreement.
- */
-export const sponsorPackages: SponsorPackage[] = [
+export const sponsorPackages = [
   {
-    id: "community",
-    name: "Community Sponsor",
-    price: "$250",
-    summary: "Put your name behind the festival and attend in person.",
-    includes: [
-      "Logo on the Baltimore Tech Week sponsor page",
-      "Official Baltimore Tech Week brand kit to promote your sponsorship",
-      "Inclusion in a shared sponsor thank-you",
-      "1 festival pass",
-    ],
+    id: "community", name: "Community Sponsor", price: "$500",
+    summary: "A linked logo on our sponsor page and recognition in a shared social thank-you.",
   },
   {
-    id: "supporting",
-    name: "Supporting Sponsor",
-    price: "$500",
-    summary: "Introduce your team to the festival audience on social media.",
-    includes: [
-      "Everything in Community",
-      "Larger logo placement on the sponsor page",
-      "One dedicated social media spotlight",
-      "2 festival passes",
-    ],
+    id: "supporting", name: "Supporting Sponsor", price: "$1,000",
+    summary: "Everything in Community, plus a dedicated social post and a feature in one festival email.",
   },
   {
-    id: "presenting",
-    name: "Presenting Sponsor",
-    price: "$1,000",
-    summary: "Get top billing online and recognition during a main session.",
-    includes: [
-      "Everything in Supporting",
-      "Top logo placement on the website and sponsor page",
-      "Recognition during a main festival session",
-      "4 festival passes",
-    ],
+    id: "presenting", name: "Presenting Sponsor", price: "$2,500",
+    summary: "Everything in Supporting, plus prominent homepage logo placement, signage at 4MLK and a thank-you during opening remarks.",
   },
 ];
 
@@ -494,18 +485,26 @@ export function formatPrice(amount: number) {
   return `$${amount}`;
 }
 
+export const shareImage = {
+  url: "/festival-preview", width: 1200, height: 630,
+  alt: "Baltimore Tech Week · April 26–28, 2027 · Baltimore’s Inner Harbor at sunset",
+};
+
 export function pageMeta(path: string, title: string, description: string): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
+      images: [shareImage],
       siteName: site.name,
       url: path,
       title: `${title} · ${site.name} ${site.year}`,
       description,
     },
     twitter: {
+      card: "summary_large_image",
+      images: [shareImage.url],
       title: `${title} · ${site.name} ${site.year}`,
       description,
     },
@@ -513,4 +512,4 @@ export function pageMeta(path: string, title: string, description: string): Meta
 }
 
 export const homeDescription =
-  `${site.idea} Join Baltimore Tech Week, April 26–28, 2027, for two days of community-hosted events following the official kickoff.`;
+  `Baltimore Tech Week runs ${site.dates}. Explore tech careers, learn from local founders, and try tools for your business at 4MLK. ${ticketPricing}.`;

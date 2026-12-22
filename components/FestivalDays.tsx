@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { HarborPrint } from "@/components/HarborPrint";
-import { closingVenue, hq, pillars } from "@/lib/site";
+import { closingVenue, hq, pillars, morningVenue, kickoffVenue } from "@/lib/site";
 
-export function FestivalDays() {
+export function FestivalDays({ preview = false }: { preview?: boolean }) {
   return (
     <div className="day-prints">
       {pillars.map(({ id, day, tagline, summary }, index) => (
@@ -15,19 +15,28 @@ export function FestivalDays() {
           </time>
           <div>
             {tagline && <h3>{tagline}</h3>}
-            <p>{summary}</p>
-            {id === "monday" ? (
-              <div className="day-locations">
-                <p className="day-venue">Location to be announced</p>
-              </div>
-            ) : (
-              <div className="day-locations">
-                <VenueLink label="Main program" name={hq.venue} href={hq.mapsUrl} />
-                {id === "wednesday" && (
-                  <VenueLink label="Closing celebration" name={closingVenue.name} href={closingVenue.mapsUrl} />
-                )}
-              </div>
-            )}
+            {preview ? (
+              <p>{id === "monday"
+                ? `Free coworking at Tribe · 9 AM–2 PM. Kickoff at NOLA Seafood & Spirits · ${kickoffVenue.time}.`
+                : id === "tuesday"
+                  ? "Try a workshop at 4MLK. Meet up across the city after 5 PM."
+                  : `Meet founders at 4MLK. Closing celebration at Unity · ${closingVenue.time}.`}</p>
+            ) : <>
+              <p>{summary}</p>
+              {id === "monday" ? (
+                <div className="day-locations">
+                  <VenueLink label="Free · 9 AM–2 PM" name={morningVenue.name} href={morningVenue.mapsUrl} />
+                  <VenueLink label={`Official kickoff · ${kickoffVenue.time}`} name={kickoffVenue.name} href={kickoffVenue.mapsUrl} />
+                </div>
+              ) : (
+                <div className="day-locations">
+                  <VenueLink label="Main program · 9 AM–5 PM" name={hq.venue} href={hq.mapsUrl} />
+                  {id === "wednesday" && (
+                    <VenueLink label={`Closing celebration · ${closingVenue.time}`} name={closingVenue.name} href={closingVenue.mapsUrl} />
+                  )}
+                </div>
+              )}
+            </>}
           </div>
         </article>
       ))}

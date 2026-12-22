@@ -1,8 +1,10 @@
+import { independentEventFee, independentEventUrl } from "@/lib/hosting";
+import { HostBooking } from "@/components/HostBooking";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { pageMeta, sponsorCallUrl } from "@/lib/site";
+import { ArrowRight } from "lucide-react";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("/community-events", "Host a Community Event", "Run your own event in Baltimore City on April 26 or 27, 2027. Get a Community Calendar listing and promotion for $150.");
+export const metadata = pageMeta("/community-events", "Host a Community Event", `Run your own event in Baltimore City on Tuesday, April 27, 2027, starting at 5 PM or later. Get a Community Calendar listing and promotion for ${independentEventFee}.`);
 
 export default function CommunityEventsPage() {
   return (
@@ -15,34 +17,33 @@ export default function CommunityEventsPage() {
             <p className="plain-lede">You bring the venue and run the event. We’ll help people discover it on the Baltimore Tech Week Community Calendar.</p>
           </header>
 
-          <article className="tier-card community-package">
-            <h2 className="tier-name">Community Event Partner</h2>
-            <p className="tier-price">$150 <span>per event</span></p>
-            <ul className="tier-perks">
-              <li>Official Community Calendar listing</li>
-              <li>Your event description and registration link</li>
-              <li>Promotion alongside other community events</li>
-              <li>Recognition as a Baltimore Tech Week Community Event Partner</li>
-            </ul>
-            <a className="partnership-cta" href={sponsorCallUrl} target="_blank" rel="noopener noreferrer">
-              Apply to Host a Community Event <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-            <small>Book a call to discuss your event. All events require Baltimore Tech Week approval.</small>
-          </article>
-
           <section className="community-dates">
-            <h2>Available dates</h2>
+            <h2>Event date</h2>
             <dl>
-              <div><dt>Monday, April 26</dt><dd>Up to 10 community events until 5:00 PM</dd></div>
               <div><dt>Tuesday, April 27</dt><dd>Start at 5:00 PM or later</dd></div>
             </dl>
           </section>
 
+          <article className="tier-card community-package">
+            <h2 className="tier-name">Community Event Partner</h2>
+            <p className="tier-price">{independentEventFee} <span>per event</span></p>
+            <ul className="tier-perks">
+              <li>Official Community Calendar listing</li>
+              <li>Your event description and registration link</li>
+              <li>Shared social media promotion and digital graphics</li>
+              <li>Recognition as a Baltimore Tech Week Community Event Partner</li>
+            </ul>
+            {independentEventUrl && (
+              <HostBooking href={independentEventUrl} className="partnership-cta" label="Apply to Host a Community Event" />
+            )}
+            <small>Applying is free. The listing fee is due only after approval.</small>
+          </article>
+
           <section className="community-terms">
             <h2>What you’ll handle</h2>
             <div>
-              <p>Secure a venue in <strong>Baltimore City, Maryland</strong> and manage programming, speakers, registration, staffing, and day-of operations.</p>
-              <p>Build your event around <strong>Technology Creates Opportunity</strong>. You could host a founder meetup, a creative workshop, or a tech career conversation.</p>
+              <p>Secure a venue in <strong>Baltimore City, Maryland</strong> and manage programming, speakers, registration, safety, staffing, and day-of operations.</p>
+              <p>You can offer free or paid admission and keep your ticket revenue. Guests don’t need a festival pass.</p>
               <div className="venue-prompt">
                 <strong>Need a venue?</strong>
                 <Link href="/partners#packages">

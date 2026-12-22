@@ -54,13 +54,6 @@
   transform: none;
 }
 
-@media (min-width: 1041px) {
-  .harbor-pin:not(.is-night):not(.is-past) .topbar-desktop,
-  .harbor-pin:not(.is-night):not(.is-past) .topbar-cta {
-    opacity: var(--night);
-  }
-}
-
 .site-topbar,
 .site-topbar[data-nav-tone="light"],
 .site-topbar[data-nav-tone="dark"],

@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import type { ReactNode } from "react";
 import "@fontsource/figtree/400.css";
 import "@fontsource/figtree/500.css";
@@ -15,7 +14,7 @@ import "./mobile.css";
 import { CookieNotice } from "@/components/CookieNotice";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
-import { homeDescription, site } from "@/lib/site";
+import { homeDescription, hq, shareImage, site } from "@/lib/site";
 
 export const viewport: Viewport = {
   themeColor: "#07141f",
@@ -36,13 +35,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} ${site.year}`,
     description: homeDescription,
-    images: [{ url: "/images/harbor-sunset.jpg", alt: "Painted Baltimore harbor at sunset" }],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} ${site.year}`,
     description: homeDescription,
-    images: ["/images/harbor-sunset.jpg"],
+    images: [shareImage.url],
   },
   icons: {
     icon: [
@@ -66,9 +65,10 @@ const jsonLd = {
   image: `${site.url}/images/harbor-sunset.jpg`,
   location: {
     "@type": "Place",
-    name: site.where,
+    name: hq.venue,
     address: {
       "@type": "PostalAddress",
+      streetAddress: hq.street,
       addressLocality: "Baltimore",
       addressRegion: "MD",
       addressCountry: "US",
@@ -103,12 +103,6 @@ export default function RootLayout({
           <CookieNotice />
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <Script
-          src="https://datafa.st/js/script.js"
-          data-website-id="dfid_NkMzxK2RVF41zqOJmuxkQ"
-          data-domain="www.bmoretechweek.com"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
