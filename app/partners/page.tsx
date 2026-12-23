@@ -28,14 +28,6 @@ export default function PartnersPage() {
                 <figcaption>Civic Lounge, Baltimore · Photo by <a href="https://www.4mlk.com/">4MLK</a></figcaption>
               </figure>
             </div>
-            <section aria-labelledby="host-process">
-              <h2 id="host-process">How it works</h2>
-              <ol className="host-steps">
-                <li><strong>Choose a package</strong><p>Compare Community Host, Signature Host and Presenting Host to find the right fit for your event.</p></li>
-                <li><strong>Describe your event</strong><p>Share your topic, what people will learn and when you’re available on April 27 or 28.</p></li>
-                <li><strong>Confirm your spot</strong><p>Once approved, pay to secure your time and send your speaker and session details.</p></li>
-              </ol>
-            </section>
           </header>
           <section className="partnership-section" aria-labelledby="host-investment">
             <div className="host-investment">
