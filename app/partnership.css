@@ -468,3 +468,35 @@
 .offer-benefits li + li { margin-top: .25rem; }
 .offer-benefits li::marker { color: #966900; }
 @media (max-width: 800px) { .host-steps { grid-template-columns: 1fr; gap: 1.2rem; } }
+
+.host-investment {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  line-height: 1.55;
+}
+.host-investment h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.host-investment p + p { margin-top: 1rem; }
+.host-commitments {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.host-commitments li { border-top: 1px solid #16120c44; padding-top: 1rem; }
+.host-commitments strong { font-size: clamp(1rem, 1.55vw, 1.2rem); letter-spacing: -.025em; }
+@media (max-width: 900px) {
+  .host-commitments { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .host-investment { grid-template-columns: 1fr; gap: 1.2rem; }
+}
+@media (max-width: 520px) {
+  .host-commitments { grid-template-columns: 1fr; }
+}

@@ -31,12 +31,31 @@ export default function PartnersPage() {
             <section aria-labelledby="host-process">
               <h2 id="host-process">How it works</h2>
               <ol className="host-steps">
-                <li><strong>Choose a package</strong><p>Choose Community Host ($250), Signature Host ($500) or Presenting Host ($1,000).</p></li>
+                <li><strong>Choose a package</strong><p>Compare Community Host, Signature Host and Presenting Host to find the right fit for your event.</p></li>
                 <li><strong>Describe your event</strong><p>Share your topic, what people will learn and when you’re available on April 27 or 28.</p></li>
                 <li><strong>Confirm your spot</strong><p>Once approved, pay to secure your time and send your speaker and session details.</p></li>
               </ol>
             </section>
           </header>
+          <section className="partnership-section" aria-labelledby="host-investment">
+            <div className="host-investment">
+              <div>
+                <h2 id="host-investment">More Than a Hosting Fee. An Investment in Baltimore.</h2>
+                <p className="mt-4"><strong>Baltimore Tech Week is built with the community, for the community.</strong></p>
+              </div>
+              <div>
+                <p>Our goal is to create a sustainable model that doesn’t rely solely on sponsorships. Hosting fees help support the planning, operations, and resources needed to bring Baltimore Tech Week to life while keeping participation affordable.</p>
+                <p>Whether through time, expertise, resources, or financial support, everyone brings something to the table. Together, we’re creating opportunities for Baltimore.</p>
+                <p><strong>Technology Creates Opportunity.</strong></p>
+              </div>
+            </div>
+            <ul className="host-commitments">
+              <li><strong>Affordable Participation</strong></li>
+              <li><strong>Shared Investment</strong></li>
+              <li><strong>Community Impact</strong></li>
+              <li><strong>Long-Term Sustainability</strong></li>
+            </ul>
+          </section>
           <section className="partnership-section">
             <HostBoard />
             <p>Just want to attend? <Link className="underline" href="/tickets">See what your festival pass includes</Link></p>
