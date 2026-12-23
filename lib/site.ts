@@ -37,8 +37,7 @@ export const closingVenue = {
   street: "111 W. Centre St.",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Unity%20Bar%20%26%20Restaurant%2C%20Baltimore%2C%20MD",
 };
-export const passCoverage = "Your pass includes the April 26 kickoff, the main festival program on April 27–28, and the closing celebration.";
-export const independentEvents = "Independent events are separate. Some are free and others require a paid ticket.";
+export const passCoverage = "Both passes include the kickoff at NOLA, two days of talks, workshops and networking at 4MLK, and the closing celebration at Unity.";
 export const ticketsSoonHint = "Baltimore Tech Week · April 26–28, 2027 · Baltimore, MD";
 
 /** Community “Fund a seat” sponsorship is currently hidden. */
@@ -60,7 +59,7 @@ export const communitySponsorCopy = {
 
 export const sponsorPaths = [
   {
-    href: "/sponsors",
+    href: "/partners#panel-sponsor",
     title: "Sponsor as a company",
     text: "Support the festival’s talks and workshops.",
     tone: "corporate" as const,
@@ -206,7 +205,7 @@ export const pillars: Pillar[] = [
     night: "Baltimore Tech Week kickoff",
     question: "Who will you meet?",
     tagline: "Connect.",
-    summary: "Meet the people shaping Baltimore’s tech community. Join free coworking in the morning or stop by the evening kickoff.",
+    summary: "Drop in for free coworking at Tribe. Then use your pass for the kickoff at NOLA, where you can meet the people you’ll see at 4MLK the next morning.",
     purpose: "Free public coworking followed by the evening kickoff.",
     stops: [],
   },
@@ -218,7 +217,7 @@ export const pillars: Pillar[] = [
     night: "Learn",
     question: "What will you build?",
     tagline: "Learn.",
-    summary: "Try new tools in hands-on workshops and explore tech careers through talks and panels. Join community events across Baltimore after 5 PM.",
+    summary: "Explore careers in cybersecurity, pick up ways to protect your accounts and join a speed networking roundtable. Bring a question for the speakers.",
     purpose: "Full programming to be announced.",
     stops: [],
   },
@@ -230,7 +229,7 @@ export const pillars: Pillar[] = [
     night: "Community celebration",
     question: "What will you take with you?",
     tagline: "Grow.",
-    summary: "Meet local founders, learn how they grew their businesses and find people to work with on your next idea. Join us for the evening closing celebration in cocktail attire.",
+    summary: "Hear how founders took an app from idea to launch and see how AI can help market a small business. Dress up for the closing celebration at Unity. Cocktail attire requested.",
     purpose: `Closing celebration at ${closingVenue.name}.`,
     stops: [],
   },
@@ -318,7 +317,7 @@ export const hq = {
 
 export const waysIn: { href: string; title: string; text: string }[] = [
   {
-    href: "/sponsors",
+    href: "/partners#panel-sponsor",
     title: "Sponsor",
     text: communitySponsorLive
       ? "Support the festival as a company."
@@ -331,9 +330,7 @@ export const nav = {
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
     { href: "/schedule", label: "Festival Guide" },
-    { href: "/partners", label: "Host a Session" },
-    { href: "/sponsors", label: "Sponsor" },
-    { href: "/faq", label: "FAQ" },
+    { href: "/partners", label: "Host an Event" },
     { href: "/tickets", label: "Get Tickets" },
   ],
 };
@@ -379,7 +376,7 @@ export const sponsorPackages = [
     summary: "Everything in Community, plus a dedicated social post and a feature in one festival email.",
   },
   {
-    id: "presenting", name: "Presenting Sponsor", price: "$2,500",
+    id: "presenting", name: "Festival Presenting Sponsor", price: "$2,500",
     summary: "Everything in Supporting, plus prominent homepage logo placement, signage at 4MLK and a thank-you during opening remarks.",
   },
 ];
@@ -510,4 +507,4 @@ export function pageMeta(path: string, title: string, description: string): Meta
 }
 
 export const homeDescription =
-  `Baltimore Tech Week runs ${site.dates}. Explore tech careers, learn from local founders, and try tools for your business at 4MLK. ${ticketPricing}.`;
+  `Join Baltimore Tech Week, a three-day festival of workshops, talks and meetups, ${site.dates}. Beginners welcome. ${ticketPricing}.`;

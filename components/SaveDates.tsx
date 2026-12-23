@@ -8,7 +8,7 @@ googleEvent.search = new URLSearchParams({
   // All-day events end on the first day after the festival.
   dates: "20270426/20270429",
   location: site.where,
-  details: `Festival guide and tickets: ${site.url}/`,
+  details: `Festival details and tickets: ${site.url}/`,
 }).toString();
 
 export function SaveDates({ className }: { className: string }) {

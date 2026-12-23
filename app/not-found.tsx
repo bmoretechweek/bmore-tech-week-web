@@ -9,14 +9,14 @@ export default function NotFound() {
           <h1 className="week-title">Let’s get you back to the week.</h1>
           <p className="week-lede">Explore the three days or find out how to host an event.</p>
           <div className="week-actions">
-            <Link className="week-btn" href="/schedule">
-              Festival Guide
+            <Link className="week-btn" href="/tickets">
+              View passes
             </Link>
             <Link className="week-btn week-btn-ghost" href="/">
               Home
             </Link>
             <Link className="week-btn week-btn-ghost" href="/partners">
-              Host a Session
+              Host an Event
             </Link>
           </div>
         </div>

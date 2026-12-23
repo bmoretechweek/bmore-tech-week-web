@@ -1,8 +1,10 @@
+import { HarborPrint } from "@/components/HarborPrint";
+import { ArrowRight, BriefcaseBusiness, Route, Rocket, Store, CodeXml, Compass } from "lucide-react";
 import { PassAction } from "@/components/PassAction";
 import { HarborScene } from "@/components/HarborScene";
-import { FestivalDays } from "@/components/FestivalDays";
+import Link from "next/link";
 import Image from "next/image";
-import { foundingSupporters, site, ticketPricing } from "@/lib/site";
+import { site, studentPrice, ticketPrice } from "@/lib/site";
 import "@fontsource/space-grotesk/latin-500.css";
 import "@fontsource/space-grotesk/latin-600.css";
 
@@ -22,31 +24,66 @@ export default function Home() {
       <HarborScene />
       <main className="landing-page guide">
         <div className="guide-inner">
-          <section id="why-baltimore" className="guide-intro">
-            <div>
-              <h2>One pass for all three days</h2>
-              <p>{ticketPricing}</p>
+          <section className="audience" aria-labelledby="audience-title">
+            <h2 id="audience-title">What will you take home from Baltimore Tech Week?</h2>
+            <div className="festival-columns">
+              <article>
+                <BriefcaseBusiness size={28} strokeWidth={1.7} aria-hidden="true" />
+                <h3>Your first step into tech</h3>
+                <p>Curious about cybersecurity? Hear what the work involves, then ask a speaker which skills to practice before you apply.</p>
+              </article>
+              <article>
+                <Route size={28} strokeWidth={1.7} aria-hidden="true" />
+                <h3>A plan for switching careers</h3>
+                <p>Bring your career questions to lunch. Talk through when a certification helps and how to make your current experience count.</p>
+              </article>
+              <article>
+                <Rocket size={28} strokeWidth={1.7} aria-hidden="true" />
+                <h3>A clearer idea of what to build</h3>
+                <p>Hear how a Baltimore founder turned a personal interest into an app. Ask what made the first version and what could wait.</p>
+              </article>
+              <article>
+                <Store size={28} strokeWidth={1.7} aria-hidden="true" />
+                <h3>AI ideas for your business</h3>
+                <p>Bring a product you want to promote. Explore how to use AI to turn one customer question into a week of marketing ideas.</p>
+              </article>
+              <article>
+                <CodeXml size={28} strokeWidth={1.7} aria-hidden="true" />
+                <h3>New people to build with</h3>
+                <p>Pitch a project in a speed networking roundtable. Keep the conversation going over coffee with someone who shares your interests.</p>
+              </article>
+              <article>
+                <Compass size={28} strokeWidth={1.7} aria-hidden="true" />
+                <h3>A way in, even if you come solo</h3>
+                <p>Meet someone at Monday’s kickoff, try a workshop together at 4MLK and catch up at the closing party at Unity.</p>
+              </article>
             </div>
-            <PassAction hero id="hero-list" />
           </section>
-
-          <section id="schedule">
-            <h2>Connect. Learn. Grow.</h2>
-            <p>Baltimore Tech Week brings builders, founders, creatives, students and the tech-curious together for three days of learning, connection and discovery across Baltimore.</p>
-            <FestivalDays preview />
-          </section>
-          {foundingSupporters.length > 0 && (
-            <section className="festival-supporters">
-              <h2>Festival partners</h2>
-              <ul>{foundingSupporters.map(partner => (
-                <li key={partner.name}>
-                  {partner.logo ? <Image src={partner.logo} width={150} height={65} alt={partner.name} /> : partner.name}
-                  <small>{partner.role}</small>
-                </li>
-              ))}</ul>
-            </section>
-          )}
         </div>
+        <section id="passes" className="festival-pass" aria-labelledby="pass-heading">
+          <HarborPrint day={2} />
+          <div className="guide-inner">
+            <h2 id="pass-heading">One pass. Three days.</h2>
+            <p>Both passes include Monday’s kickoff at NOLA, two days of talks, workshops and networking at 4MLK, and Wednesday’s closing party at Unity.</p>
+            <dl className="pass-rates">
+              <div><dt>General admission</dt><dd>{ticketPrice}</dd></div>
+              <div><dt>Student</dt><dd>{studentPrice}</dd></div>
+            </dl>
+            <PassAction hero id="hero-list" />
+          </div>
+        </section>
+        <section className="guide-inner home-host" aria-labelledby="home-host-heading">
+          <figure>
+            <Image src="/images/4mlk-lounge.webp" alt="People gathering in the Civic Lounge at 4MLK" width={760} height={500} sizes="(max-width: 760px) 90vw, 36rem" />
+            <figcaption>Photo by <a href="https://www.4mlk.com/">4MLK</a></figcaption>
+          </figure>
+          <div>
+            <h2 id="home-host-heading">Host your own event at Baltimore Tech Week</h2>
+            <p>Teach a workshop, demo your product or lead a panel. Bring your team and your ideas. We’ll provide the room, equipment and promotion.</p>
+            <strong>Hosting starts at $250.</strong>
+            <Link className="guide-button" href="/partners">Explore hosting packages <ArrowRight aria-hidden="true" /></Link>
+          </div>
+        </section>
       </main>
     </>
   );

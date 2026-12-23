@@ -18,6 +18,10 @@ function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
 }
 
+function sceneTravel(el: HTMLElement) {
+  return Math.max(0, el.offsetHeight - (el.querySelector(".harbor-fixed")?.clientHeight ?? window.innerHeight));
+}
+
 export function HarborScene() {
   const pin = useRef<HTMLElement>(null);
   const announced = useRef(false);
@@ -79,7 +83,7 @@ export function HarborScene() {
         paint(mode === "night" ? 1 : 0);
         return;
       }
-      const distance = el.offsetHeight / 2;
+      const distance = sceneTravel(el);
       const progress = distance <= 0 ? 0 : clamp(-el.getBoundingClientRect().top / distance);
       paint(progress);
     };
@@ -96,7 +100,7 @@ export function HarborScene() {
   function scrollIn() {
     const el = pin.current;
     if (!el) return;
-    window.scrollTo({ top: el.offsetTop + el.offsetHeight / 2, behavior: "smooth" });
+    window.scrollTo({ top: el.offsetTop + sceneTravel(el), behavior: "smooth" });
   }
 
   const pinClass = [
@@ -184,6 +188,7 @@ export function HarborScene() {
             </h1>
             <p className="night-eyebrow night-title-date">
               <span className="night-title-accent">Connect. Learn. Grow.</span>
+              {reduced && <small className="night-dates">{site.dates}</small>}
             </p>
           </div>
         </div>

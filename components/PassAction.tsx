@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { salesStart, site } from "@/lib/site";
@@ -48,8 +49,7 @@ export function PassAction({ id, tickets = false, hero = false }: {
         ? <a className="guide-button" href={`mailto:${site.email}?subject=Please%20add%20me%20to%20the%20ticket%20waitlist`}>Request a waitlist spot by email</a>
         : <SaveDates className="guide-button" />) : (
         <div className="intro-links">
-          <Link className="pass-link" href={href}>{label}</Link>
-          {hero && <Link className="underline underline-offset-4" href="/schedule">Festival Guide</Link>}
+          <Link className="pass-link" href={href}>{label}{hero && <ArrowRight aria-hidden="true" />}</Link>
         </div>
       )}
     </div>

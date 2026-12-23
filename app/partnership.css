@@ -88,74 +88,6 @@
   line-height: 1.5;
 }
 
-.partnership-page .tier-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.75rem 0 1.2rem;
-}
-
-.partnership-page .tier-card {
-  position: relative;
-  min-height: 100%;
-  padding: 1.75rem 1.35rem 1.35rem;
-  border: 1px solid rgb(22 18 12 / 0.22);
-  border-top: 3px solid #e2b13c;
-  border-radius: 0;
-  background: #fffdf8;
-  color: #16120c;
-}
-
-.host-availability {
-  position: absolute;
-  top: -1.5px;
-  left: 1rem;
-  transform: translateY(-50%);
-  padding: .3rem .75rem;
-  background: #f4cc5c;
-  color: #16120c;
-  font-size: .875rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-@media (max-width: 800px) {
-  .partnership-page .host-flow .tier-grid { row-gap: 1.8rem; }
-}
-
-.partnership-page .tier-name {
-  min-height: 2.5rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.partnership-page .tier-price {
-  margin-top: 0.35rem;
-  font-size: 2.8rem;
-  font-weight: 600;
-  letter-spacing: -0.06em;
-}
-
-
-.partnership-page .tier-perks {
-  gap: 0.65rem;
-  margin-top: 1.2rem;
-}
-
-.partnership-page .tier-perks li {
-  padding-left: 1rem;
-  font-size: 0.92rem;
-  letter-spacing: 0;
-  line-height: 1.4;
-}
-
-.partnership-page .tier-perks li::before {
-  top: 0.47rem;
-  width: 0.28rem;
-  height: 0.28rem;
-  background: #705315;
-  opacity: 1;
-}
-
 .partnership-cta {
   display: inline-flex;
   align-items: center;
@@ -442,6 +374,89 @@
 .host-actions a:hover { background: #f4cc5c; }
 .host-actions p { font-size: .94rem; }
 .host-actions time { font-weight: 700; }
+.host-intro a:focus-visible { outline: 3px solid #215988; outline-offset: 4px; }
+#packages { scroll-margin-top: 6rem; }
+@media (max-width: 800px) {
+  .host-opening { grid-template-columns: 1fr; }
+  .host-opening img { height: auto; aspect-ratio: 16/10; }
+
+  .host-actions { gap: .85rem; }
+  .host-intro { padding-top: .5rem; }
+}
+
+#panel-sponsor { scroll-margin-top: 6rem; }
+.host-offers { display: grid; gap: 1rem; margin: 1.65rem 0 1rem; padding: 0; list-style: none; }
+.host-offers > li {
+  display: grid;
+  grid-template-columns: 13rem 1fr 16rem;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  background: #fffcf5;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #07141f20;
+}
+.offer-price {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  min-height: 9rem;
+  padding: 1.5rem;
+  background: #edbb46;
+  color: #16120c;
+  font-weight: 600;
+}
+.offer-price svg {
+  position: absolute;
+  z-index: -1;
+  width: 105%;
+  height: 85%;
+  bottom: -19%;
+  left: 0;
+  opacity: .24;
+}
+.offer-price strong { font-size: 2.7rem; letter-spacing: -.05em; line-height: 1.15; }
+.host-offers li:nth-child(2) .offer-price { background: #1b3d62; color: #fff8ea; }
+.host-offers li:nth-child(3) .offer-price { background: #07141f; color: #f3c350; }
+.offer-description { padding-block: 1.4rem; }
+.offer-description h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .85rem;
+  font-size: 1.45rem;
+  letter-spacing: -.035em;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.offer-description small { font-size: .85rem; letter-spacing: 0; color: #785009; }
+.offer-description p, .host-food p { color: #4c443a; margin-top: .45rem; line-height: 1.5; max-width: 55ch; }
+.host-flow .host-offers .partnership-cta {
+  margin: 0 1.25rem 0 0;
+  gap: .45rem;
+  padding: .8rem .5rem;
+  text-align: center;
+  border-radius: .55rem;
+  background: #07141f;
+  color: #fff8ea;
+  border: none;
+}
+.host-offers .partnership-cta svg { flex: none; }
+.host-flow .host-offers li:nth-child(2) .partnership-cta { background: #edbb46; color: #07141f; }
+.host-flow .host-offers .partnership-cta:hover { text-decoration: underline; text-underline-offset: .2em; }
+.host-offers a:focus-visible { outline: 3px solid #215988; outline-offset: 3px; }
+.host-flow .visit-notes { margin: 1.25rem 0; max-width: 54rem; }
+@media (max-width: 900px) {
+  .host-offers > li { grid-template-columns: 1fr; gap: 0; }
+  .offer-price { min-height: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; padding: 1rem 1.25rem; }
+  .offer-price strong { font-size: 2.1rem; }
+  .offer-description { padding: 1.15rem 1.25rem; }
+  .host-flow .host-offers .partnership-cta { margin: 0 1.25rem 1.25rem; width: auto; }
+}
+
 .host-intro section { margin-top: clamp(2.5rem, 5vw, 4rem); }
 #host-process { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 600; letter-spacing: -.04em; }
 .host-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 1rem 0 2rem; counter-reset: step; }
@@ -449,14 +464,7 @@
 .host-steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); grid-row: span 2; color: #84600e; font-size: 1.45rem; line-height: 1.25; font-weight: 600; }
 .host-steps strong { font-size: 1.2rem; letter-spacing: -.025em; }
 .host-steps p { line-height: 1.5; color: #524d43; }
-.host-alternative { gap: .4rem .65rem; }
-.host-alternative a { text-decoration: underline; text-underline-offset: .22em; }
-.host-intro a:focus-visible { outline: 3px solid #215988; outline-offset: 4px; }
-#packages { scroll-margin-top: 6rem; }
-@media (max-width: 800px) {
-  .host-opening, .host-steps { grid-template-columns: 1fr; }
-  .host-opening img { height: auto; aspect-ratio: 16/10; }
-  .host-steps { gap: 1.2rem; }
-  .host-actions { gap: .85rem; }
-  .host-intro { padding-top: .5rem; }
-}
+.offer-benefits { list-style: disc; padding-left: 1.1rem; margin: .75rem 0 0; line-height: 1.45; }
+.offer-benefits li + li { margin-top: .25rem; }
+.offer-benefits li::marker { color: #966900; }
+@media (max-width: 800px) { .host-steps { grid-template-columns: 1fr; gap: 1.2rem; } }

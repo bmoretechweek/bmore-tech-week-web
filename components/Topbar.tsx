@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight, Building2, ChevronDown, MapPin } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -12,57 +11,6 @@ function isCurrent(pathname: string, href: string) {
   if (href.includes("#")) return false;
   const path = href.split("#")[0];
   return pathname === path || pathname.startsWith(`${path}/`);
-}
-
-const hostOptions = [
-  { href: "/partners", label: "At our venue", icon: Building2 },
-  { href: "/community-events", label: "At your venue", icon: MapPin },
-];
-
-function HostOption({ option }: { option: (typeof hostOptions)[number] }) {
-  return (
-    <span className="host-choice">
-      <option.icon size={20} strokeWidth={1.75} aria-hidden="true" />
-      <span>{option.label}</span>
-      <ArrowRight size={17} aria-hidden="true" />
-    </span>
-  );
-}
-
-function HostMenu({ pathname }: { pathname: string }) {
-  const menu = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const dismiss = (event: PointerEvent) => {
-      if (menu.current && !menu.current.contains(event.target as Node)) menu.current.open = false;
-    };
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, []);
-
-  return (
-    <details ref={menu} className="host-menu"
-      onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
-      }}
-      onKeyDown={event => {
-        if (event.key === "Escape") {
-          event.currentTarget.open = false;
-          event.currentTarget.querySelector("summary")?.focus();
-        }
-      }}
-    >
-      <summary className="harbor-link">Host a Session <ChevronDown size={16} aria-hidden="true" /></summary>
-      <div className="host-options">
-        {hostOptions.map(option => (
-          <Link key={option.href} href={option.href}
-            aria-current={pathname === option.href ? "page" : undefined}
-            onClick={() => { if (menu.current) menu.current.open = false; }}>
-            <HostOption option={option} />
-          </Link>
-        ))}
-      </div>
-    </details>
-  );
 }
 
 export function Topbar({
@@ -151,9 +99,7 @@ export function Topbar({
         </svg>
       </button>
       <nav className="topbar-links topbar-desktop" aria-label="Primary">
-        {primaryLinks.map((item) => item.href === "/partners" ? (
-          <HostMenu key={item.href} pathname={pathname} />
-        ) : (
+        {primaryLinks.map((item) => (
           <span key={item.href} className="topbar-corner-item">
             <Link className="harbor-link" href={item.href} aria-current={isCurrent(pathname, item.href) ? "page" : undefined}>
               {item.label}
@@ -171,18 +117,7 @@ export function Topbar({
               <br />
               <span>Tech</span> Week
             </Link>
-            {primaryLinks.map((item) => item.href === "/partners" ? (
-              <div key={item.href} className="drawer-host-options" role="group" aria-label={item.label}>
-                <strong>{item.label}</strong>
-                {hostOptions.map(option => (
-                  <Link className="topbar-drawer-link" key={option.href} href={option.href}
-                    aria-current={pathname === option.href ? "page" : undefined}
-                    onClick={() => setOpenPath(null)}>
-                    <HostOption option={option} />
-                  </Link>
-                ))}
-              </div>
-            ) : (
+            {primaryLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

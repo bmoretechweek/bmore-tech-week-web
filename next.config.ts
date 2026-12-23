@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: "/events", destination: "/schedule", permanent: true },
+      { source: "/events", destination: "/schedule", permanent: false },
       { source: "/summit", destination: "/", permanent: true },
       { source: "/build-summit", destination: "/", permanent: true },
       { source: "/bmore-build-summit", destination: "/", permanent: true },
@@ -12,10 +12,10 @@ const nextConfig: NextConfig = {
       { source: "/speakers", destination: "/", permanent: false },
       { source: "/apply/speak", destination: "/", permanent: false },
       { source: "/apply/partner", destination: "/partners", permanent: false },
-      { source: "/apply/sponsor", destination: "/sponsors", permanent: true },
-      { source: "/sponsor", destination: "/sponsors", permanent: true },
-      { source: "/sponsor/community", destination: "/sponsors", permanent: true },
-      { source: "/sponsor/corporate", destination: "/sponsors", permanent: true },
+      { source: "/apply/sponsor", destination: "/partners#panel-sponsor", permanent: true },
+      { source: "/sponsor", destination: "/partners#panel-sponsor", permanent: true },
+      { source: "/sponsor/community", destination: "/partners#panel-sponsor", permanent: true },
+      { source: "/sponsor/corporate", destination: "/partners#panel-sponsor", permanent: true },
       { source: "/apply/ambassador", destination: "/get-involved", permanent: false },
       { source: "/ambassador", destination: "/get-involved", permanent: false },
       { source: "/ambassadors", destination: "/get-involved", permanent: false },

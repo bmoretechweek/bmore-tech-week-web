@@ -1,10 +1,8 @@
-export const independentEventFee = "$50";
-export const independentEventUrl = process.env.INDEPENDENT_EVENT_TALLY_URL?.trim() || "https://tally.so/r/OQ0Prp";
+export const hostApplicationUrl = "https://tally.so/r/Vp8lZj";
 
 export const packages = [
   {
     name: "Community Host", price: 250, seats: 20,
-    applicationUrl: "https://tally.so/r/M15Ob8",
     benefits: [
       "Your event on the festival schedule",
       "A link you can share so people can sign up",
@@ -13,8 +11,7 @@ export const packages = [
     ],
   },
   {
-    name: "Featured Host", price: 500, seats: 75,
-    applicationUrl: "https://tally.so/r/Vp8lZj",
+    name: "Signature Host", price: 500, seats: 75,
     includes: "Everything in Community Host, plus",
     benefits: [
       "Your event marked “Featured” on the festival schedule",

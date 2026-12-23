@@ -87,7 +87,7 @@ const SPONSOR_CALL = "https://calendar.app.google/C69vNmaccTAaAgbf7";
 const TIER_LABEL = new Map(sponsorPackages.map(({ id, name, price }) => [id, `${name} (${price})`]));
 // Preserve the original labels for legacy inquiries.
 TIER_LABEL.set("badge", "Community Sponsor ($250)");
-TIER_LABEL.set("day", "Presenting Sponsor ($1,000)");
+TIER_LABEL.set("day", "Presenting Host ($1,000)");
 
 type SaveResult = { ok: true; id?: string };
 

@@ -9,8 +9,8 @@ Lead a focused session for up to 20 people. Your package includes an official fe
 **Which format would you like to host?** (Single choice, required)
 
 - Tech talk · 30 minutes · up to 20 people
-- Hands-on workshop · 45 minutes · up to 20 people
-- Roundtable · 45 minutes · up to 20 people
+- Hands-on workshop · 30 minutes · up to 20 people
+- Product demo · 30 minutes · up to 20 people
 
 **When can you host?** (Choose all that work, required)
 
@@ -20,7 +20,7 @@ Lead a focused session for up to 20 people. Your package includes an official fe
 - Wednesday, April 28 · 1–4:30 PM
 - Any eligible time
 
-Proposed starts each day (Eastern) · Tech talks at 10:30 AM and 3 PM, roundtables at 11:15 AM and 2 PM, workshops at 1 PM and 3:45 PM.
+Timing is confirmed after application review.
 
 All times are Eastern. We’ll review your preferences before offering a time.
 
@@ -41,7 +41,7 @@ AI and automation / Cybersecurity / Software and data / Careers and education / 
 Show only the matching question and require it when visible.
 
 - Workshop only · What will participants build, practice or complete?
-- Roundtable only · What question will guide the conversation?
+- Product demo only · What will attendees learn to do?
 
 ## 3. Contact and submit
 

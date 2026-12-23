@@ -74,7 +74,7 @@
   .guide .guide-intro { padding: 1.15rem; gap: 1rem; }
   .guide .guide-tickets { padding-block: 2rem; gap: 1rem; }
   .guide-note a { display: inline-flex; align-items: center; min-height: 44px; }
-  .guide #schedule h2 { margin-top: 2rem; }
+  .guide #overview h2 { margin-top: 2rem; }
   .guide-index, .guide-faq { padding-block: 1rem; }
   .guide-index h2 { margin-bottom: .65rem; }
   .guide-faq summary { padding-block: .95rem; font-size: 1.02rem; }
@@ -106,7 +106,7 @@
 .pass-page .guide-faq { margin-bottom: 2rem; }
 #pass-options { scroll-margin-top: 6rem; }
 #pass-options .guide-button { margin-top: 0; }
-.landing-page #schedule { padding-bottom: 3rem; }
+
 
 /* Leave the harbor and its scroll cue unobstructed until visitors reach the guide. */
 .bmore:has(.harbor-pin:not(.is-past)) .cookie-layer:not(.is-open) { visibility: hidden; }

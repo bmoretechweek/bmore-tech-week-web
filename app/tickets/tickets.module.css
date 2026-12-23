@@ -1,0 +1,77 @@
+.page.page {
+  max-width: 60rem;
+  text-align: center;
+}
+.page.page h1 { margin: .55rem 0 .8rem; text-wrap: balance; }
+.page.page > p { margin-inline: auto; max-width: 62ch; text-wrap: pretty; }
+.options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+  margin: 2rem auto 1rem;
+}
+.options article {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border-radius: 1rem;
+  color: #fff8ea;
+  background: #071b32;
+  text-align: left;
+}
+.options article + article { background: #edbb46; color: #101c28; }
+.options svg {
+  position: absolute;
+  z-index: -1;
+  width: 90%;
+  height: 110%;
+  bottom: 0;
+  right: -27%;
+  color: #ffce63;
+  opacity: .72;
+  mask-image: linear-gradient(90deg,transparent 12%,black 77%);
+}
+.options article + article svg { color: #071b32; opacity: .44; }
+.options.options h2 { font-size: clamp(1.18rem,2vw,1.5rem); color: inherit; }
+.options strong { display: block; margin-block: .5rem 1.1rem; font: 600 clamp(3.5rem,6vw,5rem)/1 var(--face); letter-spacing: -.07em; }
+.options span { font-weight: 600; }
+.page .terms { font-size: .94rem; }
+.page :global(.festival-action) { justify-items: center; margin-block: 1.25rem 3rem; }
+.page :global(.save-dates) { margin: 0; }
+.page :global(.pass-link), .page :global(.guide-button) {
+  min-height: 48px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: .85rem 2rem;
+  border-radius: .6rem;
+  color: white;
+  background: #143859;
+}
+.page :global(.pass-link):hover, .page :global(.guide-button):hover { background: #07141f; }
+.page .heading { font-size: clamp(1.65rem,3vw,2.25rem); }
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  list-style: none;
+  text-align: left;
+  gap: 1.35rem 3rem;
+  padding: 0;
+  margin: 2rem 0;
+}
+.benefits li { display: flex; gap: .8rem; }
+.benefits svg { color: #835800; flex: none; margin-top: .15rem; }
+.benefits strong { font: 600 1.13rem/1.4 var(--face); }
+.benefits p { margin-top: .3rem; }
+.links { display: flex; justify-content: center; gap: .8rem 2rem; flex-wrap: wrap; margin-top: 2rem; }
+.links a { display: inline-flex; align-items: center; gap: .35rem; color: #16365c; text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 640px) {
+  .options, .benefits { grid-template-columns: 1fr; }
+  .options { margin-top: 1.25rem; gap: .75rem; }
+  .options article { display: grid; align-items: center; grid-template-columns: 1fr auto; gap: .3rem; padding: 1.15rem; }
+  .options strong { grid-area: 1 / 2 / 3; font-size: 2.65rem; margin: 0; }
+  .options svg { opacity: .25; }
+  .options article + article svg { opacity: .16; }
+  .options span { font-size: .86rem; }
+}

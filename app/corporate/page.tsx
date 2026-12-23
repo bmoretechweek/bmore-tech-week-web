@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function CorporatePage() {
-  redirect("/sponsors");
+  redirect("/partners#panel-sponsor");
 }

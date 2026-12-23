@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { packages } from "@/lib/hosting";
+import { hostApplicationUrl } from "@/lib/hosting";
 
 export default function Featured() {
-  redirect(packages[1].applicationUrl);
+  redirect(hostApplicationUrl);
 }

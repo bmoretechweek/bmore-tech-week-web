@@ -1,23 +1,32 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { clockTime, dailyBlocks, sessionMinutes } from "../lib/session-times.ts";
+import { hostedSessions, programDays, programEnd } from "../lib/session-times.ts";
 
-test("Each room has six sessions with the planned mix", () => {
-  assert.deepEqual(sessionMinutes, { "Tech talk": 30, Panel: 30, Workshop: 45, Roundtable: 45 });
-  for (const [room, special] of [[1, "Panel"], [2, "Roundtable"]]) {
-    const formats = dailyBlocks.map(block => block[room]);
-    assert.deepEqual(formats.sort(), ["Tech talk", "Workshop", special].flatMap(format => [format, format]).sort());
+test("Each day fits two panels and ten hosted sessions with transition time", () => {
+  assert.equal(programEnd, 17 * 60);
+  for (const { blocks } of programDays) {
+    assert.equal(blocks[0][0], 540);
+    assert.deepEqual(blocks.filter(b => b[3] === "panel").map(b => b[0]), [630, 885]);
+    assert.equal(blocks.filter(b => b[1].startsWith("Signature Host") || b[1] === "Presenting Host").length, 4);
+    assert.equal(blocks.filter(b => b[2]?.startsWith("Community Host")).length, 6);
+    let lastEnd = 0;
+    for (const [index, [start, , community, kind]] of blocks.entries()) {
+      const end = blocks[index + 1]?.[0] ?? programEnd;
+      assert.ok(end > start);
+      if (kind === "lunch") assert.deepEqual([start, end], [720, 780]);
+      if (community?.startsWith("Community Host")) {
+        assert.equal(end - start, 30);
+        assert.ok(start >= lastEnd + 15);
+        lastEnd = end;
+      }
+    }
   }
 });
 
-test("Both rooms leave time for lunch, coffee, transitions and speaker networking", () => {
-  assert.equal(clockTime(dailyBlocks[0][0]), "10:30 AM");
-  assert.equal(clockTime(720), "12:00 PM");
-  for (const [i, [start, featured, community]] of dailyBlocks.entries()) {
-    const end = start + Math.max(sessionMinutes[featured], sessionMinutes[community]);
-    if (dailyBlocks[i + 1]) assert.ok(end + 15 <= dailyBlocks[i + 1][0]);
-    assert.ok(end <= 720 || start >= 780);
-    assert.ok(end <= 885 || start >= 900);
-    assert.ok(end <= 990);
+test("Each assigned slot appears once in the timetable", () => {
+  const blocks = programDays.flatMap(day => day.blocks);
+  for (const slot of Object.keys(hostedSessions)) {
+    const room = slot.startsWith("Community Host") ? 2 : 1;
+    assert.equal(blocks.filter(block => block[room] === slot).length, 1, slot);
   }
 });

@@ -17,15 +17,27 @@ export function FestivalDays({ preview = false }: { preview?: boolean }) {
             {tagline && <h3>{tagline}</h3>}
             {preview ? (
               <p>{id === "monday"
-                ? `Join free coworking at Tribe, 9 AM–2 PM. Meet the community at the kickoff at NOLA Seafood & Spirits · ${kickoffVenue.time}.`
+                ? <>
+                    Bring your laptop to {morningVenue.name} for a free morning social with coworking, coffee and conversation · 9 AM–noon.
+                    <br /><br />
+                    Join the kickoff at {kickoffVenue.name} · {kickoffVenue.time}.
+                  </>
                 : id === "tuesday"
-                  ? "Build practical skills and explore tech careers at 4MLK. Meet up across the city after 5 PM."
-                  : `Explore entrepreneurship with local founders at 4MLK. Join the closing celebration at Unity · ${closingVenue.time}.`}</p>
+                  ? <>
+                      Explore careers in AI and cybersecurity through hands-on workshops and talks at {hq.venue} · 9 AM–5 PM.
+                      <br /><br />
+                      Over lunch, ask local professionals which skills helped them land their first tech job.
+                    </>
+                  : <>
+                      Meet Baltimore founders at {hq.venue} and learn how they turned ideas into apps and found their first customers · 9 AM–5 PM.
+                      <br /><br />
+                      Celebrate the week at Unity · {closingVenue.time}.
+                    </>}</p>
             ) : <>
               <p>{summary}</p>
               {id === "monday" ? (
                 <div className="day-locations">
-                  <VenueLink label="Free · 9 AM–2 PM" name={morningVenue.name} href={morningVenue.mapsUrl} />
+                  <VenueLink label="Free · 9 AM–noon" name={morningVenue.name} href={morningVenue.mapsUrl} />
                   <VenueLink label={`Official kickoff · ${kickoffVenue.time}`} name={kickoffVenue.name} href={kickoffVenue.mapsUrl} />
                 </div>
               ) : (
