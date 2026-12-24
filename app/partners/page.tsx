@@ -49,6 +49,7 @@ export default function PartnersPage() {
             </ul>
           </section>
           <section className="partnership-section">
+            <p>Be seen throughout the festival without hosting a session. <Link className="underline" href="/sponsors">Compare Silver ($500) and Gold ($1,000) sponsorships</Link></p>
             <HostBoard />
             <p>Just want to attend? <Link className="underline" href="/tickets">See what your festival pass includes</Link></p>
           </section>

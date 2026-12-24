@@ -7,6 +7,7 @@ const paths = [
   "/about",
   "/schedule",
   "/partners",
+  "/sponsors",
   "/volunteer",
   "/tickets",
   "/conduct",

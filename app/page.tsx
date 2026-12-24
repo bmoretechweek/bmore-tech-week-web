@@ -63,8 +63,8 @@ export default function Home() {
         <section id="passes" className="festival-pass" aria-labelledby="pass-heading">
           <HarborPrint day={2} />
           <div className="guide-inner">
-            <h2 id="pass-heading">One pass. Three days.</h2>
-            <p>Both passes include Monday’s kickoff at NOLA, two days of talks, workshops and networking at 4MLK, and Wednesday’s closing party at Unity.</p>
+            <h2 id="pass-heading">Three days to find your people.</h2>
+            <p>Meet someone at NOLA on Monday. Try a workshop together at 4MLK. By Wednesday’s party at Unity, you’ll have someone to look for when you walk in. One pass covers all three days.</p>
             <dl className="pass-rates">
               <div><dt>General admission</dt><dd>{ticketPrice}</dd></div>
               <div><dt>Student</dt><dd>{studentPrice}</dd></div>

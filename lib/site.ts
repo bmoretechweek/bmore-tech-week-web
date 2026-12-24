@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 export const ticketAllocation = 175;
 export const ticketPrice = "$50";
 export const studentPrice = "$25";
-export const salesStart = Date.parse("2026-12-25T00:00:00-05:00");
+export const ticketUrl = "https://getwicon.com/bmoretechweekevents/tickets";
 // Add approved photos and published offers only. Empty entries stay off the site.
 export const venuePhotos: Record<string, { src: string; alt: string; credit: string }> = {};
 export const opportunities: { name: string; organization: string; url: string }[] = [];
@@ -59,7 +59,7 @@ export const communitySponsorCopy = {
 
 export const sponsorPaths = [
   {
-    href: "/partners#panel-sponsor",
+    href: "/sponsors",
     title: "Sponsor as a company",
     text: "Support the festival’s talks and workshops.",
     tone: "corporate" as const,
@@ -317,7 +317,7 @@ export const hq = {
 
 export const waysIn: { href: string; title: string; text: string }[] = [
   {
-    href: "/partners#panel-sponsor",
+    href: "/sponsors",
     title: "Sponsor",
     text: communitySponsorLive
       ? "Support the festival as a company."
@@ -331,6 +331,7 @@ export const nav = {
     { href: "/about", label: "About" },
     { href: "/schedule", label: "Festival Guide" },
     { href: "/partners", label: "Host an Event" },
+    { href: "/sponsors", label: "Sponsor" },
     { href: "/volunteer", label: "Volunteer" },
     { href: "/tickets", label: "Get Tickets" },
   ],

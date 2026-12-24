@@ -11,6 +11,8 @@ export function HostBoard() {
         "All Signature Host promotion benefits",
         "“Presented by” credit on your panel or roundtable",
         "Official festival sponsor recognition and logo placement",
+        "Your logo on attendee badges",
+        "Two complimentary festival passes ($100 value)",
         "Bring a roundtable facilitator or up to three panelists and a moderator",
       ],
     },
@@ -31,7 +33,7 @@ export function HostBoard() {
             <div className="offer-description">
               <h3>{item.name}{item.price === 500 && <small>Recommended</small>}</h3>
               <ul className="offer-benefits">
-                <li>{item.price === 1000 ? "Lead a branded panel or roundtable" : "Host a talk, workshop or product demo"}</li>
+                <li>{item.price === 1000 ? "Own the conversation. Lead a branded panel or roundtable." : "Host a talk, workshop or product demo"}</li>
                 {item.price === 500 && <li>All Community Host promotion benefits</li>}
                 {item.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}
               </ul>

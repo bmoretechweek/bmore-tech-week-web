@@ -9,7 +9,7 @@ export const metadata = pageMeta(
 );
 
 export default function CommunitySponsorPage() {
-  if (!communitySponsorLive) redirect("/partners#panel-sponsor");
+  if (!communitySponsorLive) redirect("/sponsors");
 
   return (
     <main className="plain-page">

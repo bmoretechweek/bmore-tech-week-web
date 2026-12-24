@@ -1,0 +1,57 @@
+.page.page { max-width: 62rem; }
+.page header, .page footer { text-align: center; }
+.page header strong { color: #16365c; }
+.page header h1 { margin: .75rem auto 1rem; text-wrap: balance; }
+.page header p { max-width: 65ch; margin-inline: auto; font-size: 1.125rem; }
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 2.25rem;
+}
+.tiers article {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.1rem;
+  background: #fffaf0;
+  overflow: hidden;
+}
+.band {
+  position: relative;
+  isolation: isolate;
+  background: #16365c;
+  color: #edf2f6;
+  padding: 1.5rem 2rem;
+}
+.tiers article + article .band { background: #edbb46; color: #07141f; }
+.band svg {
+  position: absolute;
+  z-index: -1;
+  width: 85%;
+  height: 115%;
+  right: -18%;
+  bottom: 0;
+  opacity: .6;
+  mask-image: linear-gradient(to right, transparent 15%, black 80%);
+}
+.band strong { font: 600 clamp(3rem, 6vw, 4.75rem)/1.15 var(--face); letter-spacing: -.06em; }
+.tiers ul { flex: 1; padding: 1.6rem; }
+.tiers li { display: flex; gap: .75rem; }
+.tiers li + li { margin-top: .8rem; }
+.tiers li svg { flex: none; margin-top: .2rem; color: #16365c; }
+.tiers article a { margin: 0 1.6rem 1.6rem; width: auto; justify-content: center; }
+.page footer a { color: #16365c; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.page footer p + p { margin-top: .6rem; }
+@media (max-width: 700px) {
+  .tiers { grid-template-columns: 1fr; }
+  .band { padding: 1.25rem 1.6rem; }
+}
+.page header .mission {
+  margin-bottom: 1rem;
+  font: 600 clamp(1.3rem, 2.5vw, 1.75rem)/1.25 var(--face);
+  color: #16365c;
+  text-wrap: balance;
+}
+.tiers article h3 { padding: 1.5rem 1.6rem 0; text-wrap: balance; }
+.tiers article ul { padding-top: 1rem; }
+.passNote { padding: 0 1.6rem 1.25rem; font-size: .94rem; }

@@ -1,3 +1,5 @@
+import { ticketUrl } from "./site";
+
 const key = "btw-campaign";
 const fields = ["utm_source","utm_medium","utm_campaign","utm_content","ref"];
 
@@ -20,8 +22,7 @@ export function trackCampaign(allowed: boolean) {
     const link = event.target instanceof Element && event.target.closest("a");
     if (!(link instanceof HTMLAnchorElement)) return;
     const url = new URL(link.href);
-    const checkout = process.env.NEXT_PUBLIC_TICKET_URL?.trim();
-    if (url.hostname !== "tally.so" && link.href !== checkout) return;
+    if (url.hostname !== "tally.so" && link.href !== ticketUrl) return;
     const original = link.href;
     const tags = new URLSearchParams(sessionStorage.getItem(key) || "");
     for (const field of fields) {
