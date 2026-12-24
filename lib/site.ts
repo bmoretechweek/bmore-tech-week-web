@@ -331,6 +331,7 @@ export const nav = {
     { href: "/about", label: "About" },
     { href: "/schedule", label: "Festival Guide" },
     { href: "/partners", label: "Host an Event" },
+    { href: "/volunteer", label: "Volunteer" },
     { href: "/tickets", label: "Get Tickets" },
   ],
 };

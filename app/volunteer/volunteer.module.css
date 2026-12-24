@@ -1,0 +1,136 @@
+main.page {
+  padding-top: 4rem;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #07141f;
+  color: #fff8ea;
+  padding-block: clamp(4rem, 8vw, 9rem);
+}
+
+.hero img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 27%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #07141ff5, #07141fc9 34%, transparent 73%);
+  z-index: -1;
+}
+
+.hero strong { color: #f4cc5c; }
+
+.page h1 {
+  margin-block: 1.25rem;
+  max-width: 12ch;
+  font: 600 clamp(2.65rem, 5.6vw, 5.3rem)/1 var(--face);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.page .hero p {
+  max-width: min(42ch, 45vw);
+  color: inherit;
+  font-size: clamp(1.1rem, 1.45vw, 1.25rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.6rem;
+}
+
+.actions a:last-child {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  overflow-wrap: anywhere;
+}
+
+
+.page .benefits {
+  padding-block: var(--section-space);
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 2rem;
+}
+
+.page .benefits h2 {
+  font-size: clamp(2.6rem, 4.8vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.tickets {
+  display: grid;
+  gap: 1rem;
+}
+
+.tickets article {
+  --stub: #f4cc5c;
+  --width: clamp(5rem, 8vw, 7rem);
+  display: grid;
+  grid-template-columns: var(--width) 1fr;
+  background: linear-gradient(to right, var(--stub) var(--width), #fffaf0 var(--width));
+  border-radius: 1rem;
+  mask: radial-gradient(circle at var(--width) 0, transparent 9px, black 10px),
+        radial-gradient(circle at var(--width) 100%, transparent 9px, black 10px);
+  mask-composite: intersect;
+}
+
+.tickets article:nth-child(2) { --stub: #16365c; color: #fffaf0; }
+.tickets article:last-child { --stub: #07141f; color: #f4cc5c; }
+.tickets svg {
+  grid-row: 1 / 3;
+  place-self: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.page .tickets :is(h3,p) {
+  margin: 0;
+  padding-inline: clamp(1.1rem, 2.3vw, 2rem);
+  border-left: 2px dashed #ae967788;
+}
+
+.page .tickets h3 { padding-top: 1.45rem; color: #07141f; }
+.page .tickets p { padding-block: .5rem 1.45rem; color: #524d43; }
+
+.page .actions a:first-child {
+  background: #f4cc5c;
+  color: #07141f;
+}
+
+.page .actions a:first-child:hover {
+  background: var(--paper);
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 4px;
+}
+
+
+@media (max-width: 850px) {
+  .page .benefits { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .hero { padding-block: 58vw 2.5rem; }
+  .hero img { height: 75vw !important; object-position: right top; }
+  .hero::before { background: linear-gradient(transparent 32vw, #07141f 65vw); }
+  .page .hero p { max-width: 100%; }
+  .page h1 { max-width: 16ch; margin-block: .8rem; }
+  .tickets article { --width: 3.25rem; }
+  .tickets svg { width: 1.6rem; height: 1.6rem; }
+  .page .benefits { gap: 1.4rem; }
+}

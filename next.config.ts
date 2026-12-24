@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
       { source: "/ambassador", destination: "/get-involved", permanent: false },
       { source: "/ambassadors", destination: "/get-involved", permanent: false },
       { source: "/the-week", destination: "/", permanent: true },
-      { source: "/volunteer", destination: "/", permanent: true },
       { source: "/expo", destination: "/partners", permanent: false },
       { source: "/partner", destination: "/partners", permanent: false },
     ];

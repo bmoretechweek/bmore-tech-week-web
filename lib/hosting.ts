@@ -1,4 +1,4 @@
-export const hostApplicationUrl = "https://tally.so/r/Vp8lZj";
+export const hostApplicationUrl = "https://getwicon.com/bmoretechweekevents/get-involved?type=host";
 
 export const packages = [
   {
