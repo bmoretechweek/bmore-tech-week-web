@@ -17,7 +17,6 @@ export function HostBoard() {
             </div>
             <div className="offer-description">
               <h3>{item.name}</h3>
-              <p><em>{item.message}</em></p>
               <ul className="offer-benefits">
                 {item.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}
               </ul>

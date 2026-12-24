@@ -440,7 +440,7 @@
   font-weight: 650;
   line-height: 1.15;
 }
-.offer-description p, .host-food p { color: #4c443a; margin-top: .45rem; line-height: 1.5; max-width: 55ch; }
+.host-food p { color: #4c443a; margin-top: .45rem; line-height: 1.5; max-width: 55ch; }
 .host-flow .host-offers .partnership-cta {
   margin: 0 1.25rem 0 0;
   gap: .45rem;

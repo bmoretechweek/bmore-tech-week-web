@@ -4,7 +4,6 @@ export const packages = [
   {
     name: "Community Host", price: 250, seats: 20,
     id: "community-host",
-    message: "Share what you know with a small group.",
     benefits: [
       "A room for up to 20 people",
       "Your event on the Tech Week schedule",
@@ -16,7 +15,6 @@ export const packages = [
   {
     name: "Signature Host", price: 500, seats: 75,
     id: "signature-host",
-    message: "Everything in Silver, plus your own session.",
     benefits: [
       "A room for up to 75 people",
       "A “Featured” spot on the schedule",
@@ -33,7 +31,6 @@ export const packages = [
 export const presentingHost = {
   name: "Presenting Host", price: 1000, seats: 75,
   id: "panel-sponsor",
-  message: "Everything in Gold, plus your own panel or roundtable.",
   benefits: [
     "Everything in Signature Host",
     "“Presented by” credit on your session",
