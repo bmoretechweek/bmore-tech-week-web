@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Baltimore Tech Week//Festival 2027//EN
+PRODID:-//Baltimore Tech Week//Tech Week 2027//EN
 BEGIN:VEVENT
 UID:festival-2027@bmoretechweek.com
 DTSTAMP:20261218T150000Z
@@ -8,7 +8,7 @@ DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270429
 SUMMARY:Baltimore Tech Week
 LOCATION:Baltimore\, MD
-DESCRIPTION:Festival preview and tickets at https://bmoretechweek.com/
+DESCRIPTION:Tech Week preview and tickets at https://bmoretechweek.com/
 URL:https://bmoretechweek.com/
 TRANSP:TRANSPARENT
 END:VEVENT

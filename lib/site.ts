@@ -52,7 +52,7 @@ export const communitySponsorCopy = {
   title: "Fund a seat",
   lede: "Every $50 puts a student or a laid-off neighbor in the room at Baltimore Tech Week.",
   belief:
-    "Not everyone has $500, $1,000, or $5,000+ to give a festival. We’re building this for Baltimore, so give what you can, from $25 up. The community starts with us first. Opportunities get made when we pull resources together, little by little.",
+    "Not everyone has $500, $1,000, or $5,000+ to give to Tech Week. We’re building this for Baltimore, so give what you can, from $25 up. The community starts with us first. Opportunities get made when we pull resources together, little by little.",
   cta: "Checkout coming soon",
   note: "Checkout will be added soon. You can still pick an amount to see how many seats it funds.",
 };
@@ -61,7 +61,7 @@ export const sponsorPaths = [
   {
     href: "/sponsors",
     title: "Sponsor as a company",
-    text: "Support the festival’s talks and workshops.",
+    text: "Support Tech Week’s talks and workshops.",
     tone: "corporate" as const,
   },
 ] as const;
@@ -87,7 +87,7 @@ export const site = {
   sell: "Explore a career in tech, try a tool for your business, or meet someone in Baltimore who can help with your project.",
   ticketLine: ticketsSoonHint,
   idea: festivalTheme,
-  positioning: "A three-day festival where Baltimore comes together to explore careers, learn new skills, and start businesses.",
+  positioning: "A three-day event where Baltimore comes together to explore careers, learn new skills, and start businesses.",
   room: "Technology professionals, founders, entrepreneurs, creatives, students, and community leaders come together to learn, build, connect, and celebrate.",
   roomHeadline: "Meet the people building businesses and teaching tech in Baltimore.",
   roomKicker: "Who you’ll meet",
@@ -320,7 +320,7 @@ export const waysIn: { href: string; title: string; text: string }[] = [
     href: "/sponsors",
     title: "Sponsor",
     text: communitySponsorLive
-      ? "Support the festival as a company."
+      ? "Support Tech Week as a company."
       : "Introduce your organization to Baltimore’s tech community.",
   },
 ];
@@ -329,11 +329,11 @@ export const nav = {
   primary: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "/schedule", label: "Festival Guide" },
+    { href: "/schedule", label: "Tech Week Guide" },
     { href: "/partners", label: "Host an Event" },
     { href: "/sponsors", label: "Sponsor" },
     { href: "/volunteer", label: "Volunteer" },
-    { href: "/tickets", label: "Get Tickets" },
+    { href: "/tickets", label: "Pass details" },
   ],
 };
 
@@ -375,10 +375,10 @@ export const sponsorPackages = [
   },
   {
     id: "supporting", name: "Supporting Sponsor", price: "$1,000",
-    summary: "Everything in Community, plus a dedicated social post and a feature in one festival email.",
+    summary: "Everything in Community, plus a dedicated social post and a feature in one Tech Week email.",
   },
   {
-    id: "presenting", name: "Festival Presenting Sponsor", price: "$2,500",
+    id: "presenting", name: "Tech Week Presenting Sponsor", price: "$2,500",
     summary: "Everything in Supporting, plus prominent homepage logo placement, signage at 4MLK and a thank-you during opening remarks.",
   },
 ];
@@ -509,4 +509,4 @@ export function pageMeta(path: string, title: string, description: string): Meta
 }
 
 export const homeDescription =
-  `Join Baltimore Tech Week, a three-day festival of workshops, talks and meetups, ${site.dates}. Beginners welcome. ${ticketPricing}.`;
+  `Join Baltimore Tech Week, three days of workshops, talks and meetups, ${site.dates}. Beginners welcome. ${ticketPricing}.`;

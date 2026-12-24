@@ -30,12 +30,12 @@ export function Footer() {
                 LinkedIn
               </a>
               <Link href="/about">About</Link>
-              <Link href="/schedule">Festival Guide</Link>
+              <Link href="/schedule">Tech Week Guide</Link>
               <Link href="/schedule#venue">Venues &amp; directions</Link>
               <Link href="/partners">Host an Event</Link>
               <Link href="/sponsors">Sponsor Tech Week</Link>
               <Link href="/volunteer">Volunteer</Link>
-              <Link href="/tickets">Attend</Link>
+              <Link href="/tickets">Pass details</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/conduct">Code of Conduct</Link>
             </nav>

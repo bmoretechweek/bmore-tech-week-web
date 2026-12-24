@@ -25,7 +25,7 @@ export default function TicketsPage() {
         <p>{site.dates} · Baltimore, MD</p>
         <h1>Who will you meet in three days?</h1>
         <p>Bring a question about your career, your business or an idea you’ve been sketching out. Spend three days with Baltimore founders, students and people doing the work you want to try.</p>
-        <section className={styles.options} aria-label="Festival pass prices">
+        <section className={styles.options} aria-label="Tech Week pass prices">
           {[[ticketPrice, "General admission"], [studentPrice, "Student"]].map(([price, name], index) => (
             <article key={name}>
               <HarborPrint day={index} />
@@ -47,10 +47,9 @@ export default function TicketsPage() {
           ))}
         </ul>
         <p className={styles.terms}>Room capacity varies. Some sessions may require a separate RSVP.</p>
-        {process.env.NEXT_PUBLIC_TICKETS_SOLD_OUT !== "true" && <PassAction hero id="ticket-close" />}
         <div className={styles.links}>
-          <Link href="/schedule">Explore the Festival Guide <ArrowRight aria-hidden="true" /></Link>
-          <a href={`mailto:${site.email}?subject=Festival%20passes`}>Ask about groups, refunds or transfers</a>
+          <Link href="/schedule">Explore the Tech Week Guide <ArrowRight aria-hidden="true" /></Link>
+          <a href={`mailto:${site.email}?subject=Tech%20Week%20passes`}>Ask about groups, refunds or transfers</a>
         </div>
       </div>
     </main>

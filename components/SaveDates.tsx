@@ -5,10 +5,10 @@ const googleEvent = new URL("https://calendar.google.com/calendar/r/eventedit");
 googleEvent.search = new URLSearchParams({
   action: "TEMPLATE",
   text: site.name,
-  // All-day events end on the first day after the festival.
+  // All-day events end on the first day after the Tech Week.
   dates: "20270426/20270429",
   location: site.where,
-  details: `Festival details and tickets: ${site.url}/`,
+  details: `Tech Week details and tickets: ${site.url}/`,
 }).toString();
 
 export function SaveDates({ className }: { className: string }) {

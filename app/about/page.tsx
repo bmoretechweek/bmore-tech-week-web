@@ -11,7 +11,7 @@ export default function AboutPage() {
       <div className="guide-inner faq-content">
         <h1>About Baltimore Tech Week</h1>
         <p>{site.dates} · Baltimore, Maryland</p>
-        <p>Baltimore Tech Week is a three-day festival where you can explore a career in tech, try an idea for your business and meet the people building technology across Baltimore.</p>
+        <p>Baltimore Tech Week is a three-day event where you can explore a career in tech, try an idea for your business and meet the people building technology across Baltimore.</p>
 
         <h2 className="pricing-line">Why we started Tech Week</h2>
         <p>It’s hard to picture yourself in a new field when you don’t know anyone who works in it. We started Baltimore Tech Week to make that first introduction easier, whether you’re a student, changing careers or starting a company.</p>
@@ -24,7 +24,7 @@ export default function AboutPage() {
         <p>Join us Monday morning at Tribe Social Cafe for free coworking from 9 AM to noon. Or start with the evening kickoff at NOLA, included in your pass. You’ll have two more days to get to know the people you meet.</p>
         <p className="pricing-line"><strong>{ticketPricing}</strong></p>
         <div className="intro-links">
-          <Link href="/tickets" className="guide-button host-invite">View festival passes <ArrowRight aria-hidden="true" /></Link>
+          <Link href="/tickets" className="guide-button host-invite">View Tech Week passes <ArrowRight aria-hidden="true" /></Link>
           <Link href="/partners">Host an Event</Link>
         </div>
       </div>

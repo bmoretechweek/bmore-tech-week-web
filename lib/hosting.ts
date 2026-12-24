@@ -4,17 +4,17 @@ export const packages = [
   {
     name: "Community Host", price: 250, seats: 20,
     benefits: [
-      "Your event on the festival schedule",
+      "Your event on the Tech Week schedule",
       "A link you can share so people can sign up",
       "Your name and logo on our website",
-      "Your event included in festival announcements",
+      "Your event included in Tech Week announcements",
     ],
   },
   {
     name: "Signature Host", price: 500, seats: 75,
     includes: "Everything in Community Host, plus",
     benefits: [
-      "Your event marked “Featured” on the festival schedule",
+      "Your event marked “Featured” on the Tech Week schedule",
       "One social media post just for your event",
       "Priority choice of available event times",
       "Your event featured in a Tech Week email",

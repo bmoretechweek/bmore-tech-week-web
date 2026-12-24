@@ -10,9 +10,9 @@ export function HostBoard() {
       benefits: [
         "All Signature Host promotion benefits",
         "“Presented by” credit on your panel or roundtable",
-        "Official festival sponsor recognition and logo placement",
+        "Official Tech Week sponsor recognition and logo placement",
         "Your logo on attendee badges",
-        "Two complimentary festival passes ($100 value)",
+        "Two complimentary Tech Week passes ($100 value)",
         "Bring a roundtable facilitator or up to three panelists and a moderator",
       ],
     },
@@ -21,7 +21,7 @@ export function HostBoard() {
   return (
     <div className="host-flow" id="packages">
       <h2>Choose your hosting package</h2>
-      <p>Every host gets 30 minutes in a dedicated room, AV, microphones and festival promotion.</p>
+      <p>Every host gets 30 minutes in a dedicated room, AV, microphones and Tech Week promotion.</p>
       <ul className="host-offers">
         {offers.map((item, index) => (
           <li key={item.name} id={item.price === 1000 ? "panel-sponsor" : undefined}>

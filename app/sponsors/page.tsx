@@ -19,20 +19,20 @@ const tiers = [
     price: "$500",
     message: "Show your support for local talent.",
     benefits: [
-      "Your logo and a link to your website on the festival site",
-      "Your logo on festival signage",
+      "Your logo and a link to your website on the Tech Week site",
+      "Your logo on Tech Week signage",
       "A thank-you in a group social post featuring our sponsors",
     ],
   },
   {
     name: "Gold",
     price: "$1,000",
-    message: "Be seen throughout the festival.",
+    message: "Be seen throughout Tech Week.",
     benefits: [
       "Everything in Silver",
-      "Two complimentary festival passes ($100 value)",
+      "Two complimentary Tech Week passes ($100 value)",
       "Recognition during the opening celebration",
-      "Priority logo placement on the festival website and signage",
+      "Priority logo placement on the Tech Week website and signage",
       "Your logo on attendee badges",
       "A dedicated social post about your organization",
       "A sponsor feature in a Tech Week email",
@@ -64,7 +64,7 @@ export default function SponsorsPage() {
                   <li key={benefit}><Check aria-hidden="true" size={20} />{benefit}</li>
                 ))}
               </ul>
-              {name === "Silver" && <p className={styles.passNote}>Silver does not include complimentary festival passes.</p>}
+              {name === "Silver" && <p className={styles.passNote}>Silver does not include complimentary Tech Week passes.</p>}
               <a href={sponsorUrl} className="guide-button" target="_blank" rel="noopener noreferrer">
                 Apply for {name} <ArrowUpRight aria-hidden="true" />
               </a>

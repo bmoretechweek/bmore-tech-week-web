@@ -5,18 +5,18 @@ import { FestivalDays } from "@/components/FestivalDays";
 import { morningVenue, kickoffVenue, closingVenue, hq, pageMeta, site, ticketPricing, passCoverage } from "@/lib/site";
 import "@fontsource/space-grotesk/latin-600.css";
 
-export const metadata = pageMeta("/schedule", "Festival Guide", "Explore three days of workshops, career conversations and meetups across Baltimore. Find venues, directions and festival passes for April 26–28, 2027.");
+export const metadata = pageMeta("/schedule", "Tech Week Guide", "Explore three days of workshops, career conversations and meetups across Baltimore. Find venues, directions and Tech Week passes for April 26–28, 2027.");
 
 export default function FestivalGuide() {
   return (
     <main id="main" className="guide festival-guide">
       <div className="guide-inner">
-        <h1>Festival Guide</h1>
+        <h1>Tech Week Guide</h1>
         <p>{site.dates} · Baltimore, Maryland · All times Eastern</p>
         <p className="festival-welcome">Bring a question you’ve been trying to answer on your own. How do you get your first tech job? What should you build first? Spend three days in Baltimore talking it through with people who’ve done it.</p>
-        <Link className="guide-button" href="/tickets">View festival passes <ArrowUpRight aria-hidden="true" /></Link>
-        <nav className="guide-actions" aria-label="Festival guide sections">
-          <a href="#overview">Festival overview</a>
+        <Link className="guide-button" href="/tickets">View Tech Week passes <ArrowUpRight aria-hidden="true" /></Link>
+        <nav className="guide-actions" aria-label="Tech Week guide sections">
+          <a href="#overview">Tech Week overview</a>
           <a href="#venue">Venues &amp; directions</a>
         </nav>
         <section id="overview">
@@ -63,7 +63,7 @@ export default function FestivalGuide() {
             <p><strong>{ticketPricing}</strong></p>
             <p>{passCoverage}</p>
           </div>
-          <Link className="guide-button" href="/tickets">View festival passes <ArrowUpRight aria-hidden="true" /></Link>
+          <Link className="guide-button" href="/tickets">View Tech Week passes <ArrowUpRight aria-hidden="true" /></Link>
         </section>
       </div>
     </main>

@@ -37,7 +37,7 @@ export default function VolunteerPage() {
           <p>Everyone’s welcome on the crew. You don’t need a background in tech to greet guests, help a workshop run smoothly or show someone around.</p>
           <div className={styles.actions}>
             <VolunteerLink />
-            <Link href="/schedule">Festival guide</Link>
+            <Link href="/schedule">Tech Week guide</Link>
           </div>
         </div>
       </header>

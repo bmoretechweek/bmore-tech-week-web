@@ -49,9 +49,9 @@ export default function PartnersPage() {
             </ul>
           </section>
           <section className="partnership-section">
-            <p>Be seen throughout the festival without hosting a session. <Link className="underline" href="/sponsors">Compare Silver ($500) and Gold ($1,000) sponsorships</Link></p>
+            <p>Be seen throughout Tech Week without hosting a session. <Link className="underline" href="/sponsors">Compare Silver ($500) and Gold ($1,000) sponsorships</Link></p>
             <HostBoard />
-            <p>Just want to attend? <Link className="underline" href="/tickets">See what your festival pass includes</Link></p>
+            <p>Just want to attend? <Link className="underline" href="/tickets">See what your Tech Week pass includes</Link></p>
           </section>
           <section className="partnership-section food-partners" id="food" aria-labelledby="food-heading">
             <div className="food-photo">
@@ -60,7 +60,7 @@ export default function PartnersPage() {
             <div>
               <p className="week-kicker">Food &amp; Beverage Partners</p>
               <h2 id="food-heading">Help fuel Baltimore Tech Week</h2>
-              <p className="food-intro">Bring a taste of your restaurant, café, or bakery to the festival. We’re also looking for local brands to share drinks between sessions.</p>
+              <p className="food-intro">Bring a taste of your restaurant, café, or bakery to Tech Week. We’re also looking for local brands to share drinks between sessions.</p>
               <ul className="food-options">
                 <li><strong>Breakfast</strong> Coffee, tea, and pastries</li>
                 <li><strong>Lunch</strong> Boxed meals or catering</li>
