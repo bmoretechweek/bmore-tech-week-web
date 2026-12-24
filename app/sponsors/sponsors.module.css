@@ -54,38 +54,4 @@
 }
 .message { padding: 1.5rem 1.6rem 0; color: #4c443a; line-height: 1.5; }
 .passNote { padding: 0 1.6rem 1.25rem; font-size: .94rem; }
-.examples { padding: 0 1.6rem 1.25rem; color: #16365c; }
-.previews {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
-  margin-top: .75rem;
-}
-.previews button { cursor: pointer; color: inherit; font-weight: 600; }
-.previews > div { display: flex; align-items: start; }
-.previews > div > button { width: 100%; font-size: .9rem; cursor: zoom-in; }
-.previews img { display: block; width: 100%; height: auto; border-radius: .5rem; }
-.previews button img { margin-bottom: .4rem; }
-.previews button:hover { text-decoration: underline; }
-.previews dialog {
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  width: min(1200px, 96vw, calc((100dvh - 5rem) * 4 / 3));
-  max-height: calc(100dvh - 1rem);
-}
-.previews dialog::backdrop { background: rgb(7 20 31 / 85%); }
-.previews form button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: 0 0 .5rem auto;
-  background: #fffaf0;
-  color: #16365c;
-  border-radius: 50%;
-}
-@media (max-width: 480px) {
-  .previews { grid-template-columns: 1fr; gap: 1rem; }
-}
+.tiers .examples { padding: 0 1.6rem 1.25rem; }

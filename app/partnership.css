@@ -464,7 +464,7 @@
   .host-flow .host-offers .partnership-cta { margin: 0 1.25rem 1.25rem; width: auto; }
 }
 
-.offer-benefits { list-style: disc; padding-left: 1.1rem; margin: .75rem 0 0; line-height: 1.45; }
+.offer-benefits { list-style: disc; padding-left: 1.1rem; margin: .75rem 0 1.25rem; line-height: 1.45; }
 .offer-benefits li + li { margin-top: .25rem; }
 .offer-benefits li::marker { color: #966900; }
 

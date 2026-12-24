@@ -2,20 +2,20 @@ export const hostApplicationUrl = "https://getwicon.com/bmoretechweekevents/get-
 
 export const packages = [
   {
-    name: "Community Host", price: 250, seats: 20,
+    name: "Community Host" as const, price: 250, seats: 20,
     id: "community-host",
     benefits: [
       "A room for up to 20 people",
       "Your event on the Tech Week schedule",
-      "A link to share so people can sign up",
       "Your name and logo on our website",
       "Your event in Tech Week announcements",
     ],
   },
   {
-    name: "Signature Host", price: 500, seats: 75,
+    name: "Signature Host" as const, price: 500, seats: 75,
     id: "signature-host",
     benefits: [
+      "Everything in Community Host",
       "A room for up to 75 people",
       "A “Featured” spot on the schedule",
       "Priority choice of event times",
@@ -29,7 +29,7 @@ export const packages = [
 ];
 
 export const presentingHost = {
-  name: "Presenting Host", price: 1000, seats: 75,
+  name: "Presenting Host" as const, price: 1000, seats: 75,
   id: "panel-sponsor",
   benefits: [
     "Everything in Signature Host",

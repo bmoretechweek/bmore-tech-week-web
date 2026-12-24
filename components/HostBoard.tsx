@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { hostApplicationUrl, packages, presentingHost } from "@/lib/hosting";
 import { HarborPrint } from "./HarborPrint";
+import { PackageExamples } from "./PackageExamples";
 import { HostBooking } from "./HostBooking";
 
 export function HostBoard() {
@@ -20,6 +21,7 @@ export function HostBoard() {
               <ul className="offer-benefits">
                 {item.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}
               </ul>
+              <PackageExamples tier={item.name} />
             </div>
             <HostBooking href={hostApplicationUrl} className="partnership-cta" label={`Choose ${item.name}`} />
           </li>
