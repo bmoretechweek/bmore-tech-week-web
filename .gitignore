@@ -24,6 +24,7 @@
 .DS_Store
 *.pem
 /assets
+/public/
 
 # debug
 npm-debug.log*

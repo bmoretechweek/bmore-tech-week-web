@@ -363,7 +363,12 @@
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
 }
-.host-intro .host-opening h1 { color: #07141f; line-height: 1; font-size: clamp(3rem, 5.7vw, 4.8rem); }
+.host-intro .host-opening h1,
+.partnership-page .sponsor-intro h1 {
+  color: #07141f;
+  line-height: 1;
+  font-size: clamp(3rem, 5.7vw, 4.8rem);
+}
 .host-opening figure { position: relative; margin: 0; }
 .host-opening img { width: 100%; height: clamp(22rem, 33vw, 28rem); object-fit: cover; object-position: 40% center; }
 .host-opening figcaption { position: absolute; bottom: 0; left: 0; background: #07141f; color: #f3ead7; padding: .6rem 1rem; font-size: .8rem; }
@@ -376,15 +381,18 @@
 .host-actions time { font-weight: 700; }
 .host-intro a:focus-visible { outline: 3px solid #215988; outline-offset: 4px; }
 #packages { scroll-margin-top: 6rem; }
-@media (max-width: 800px) {
-  .host-opening { grid-template-columns: 1fr; }
-  .host-opening img { height: auto; aspect-ratio: 16/10; }
+@media (max-width: 900px) {
+  .host-opening { grid-template-columns: 1fr; gap: 1.5rem; }
+  .host-opening img { height: auto; aspect-ratio: 2 / 1; }
 
   .host-actions { gap: .85rem; }
   .host-intro { padding-top: .5rem; }
 }
+@media (max-width: 720px) {
+  .host-opening img { aspect-ratio: 16 / 10; }
+}
 
-#panel-sponsor { scroll-margin-top: 6rem; }
+.host-offers > li[id] { scroll-margin-top: 6rem; }
 .host-offers { display: grid; gap: 1rem; margin: 1.65rem 0 1rem; padding: 0; list-style: none; }
 .host-offers > li {
   display: grid;
@@ -418,11 +426,11 @@
   left: 0;
   opacity: .24;
 }
-.offer-price strong { font-size: 2.7rem; letter-spacing: -.05em; line-height: 1.15; }
+.offer-price strong, .sponsor-price { font-size: 2.7rem; font-weight: 900; letter-spacing: -.05em; line-height: 1.15; }
 .host-offers li:nth-child(2) .offer-price { background: #1b3d62; color: #fff8ea; }
 .host-offers li:nth-child(3) .offer-price { background: #07141f; color: #f3c350; }
 .offer-description { padding-block: 1.4rem; }
-.offer-description h3 {
+.offer-description h3, .sponsor-name {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -432,7 +440,6 @@
   font-weight: 650;
   line-height: 1.15;
 }
-.offer-description small { font-size: .85rem; letter-spacing: 0; color: #785009; }
 .offer-description p, .host-food p { color: #4c443a; margin-top: .45rem; line-height: 1.5; max-width: 55ch; }
 .host-flow .host-offers .partnership-cta {
   margin: 0 1.25rem 0 0;
@@ -452,7 +459,7 @@
 @media (max-width: 900px) {
   .host-offers > li { grid-template-columns: 1fr; gap: 0; }
   .offer-price { min-height: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; padding: 1rem 1.25rem; }
-  .offer-price strong { font-size: 2.1rem; }
+  .offer-price strong, .sponsor-price { font-size: 2.1rem; }
   .offer-description { padding: 1.15rem 1.25rem; }
   .host-flow .host-offers .partnership-cta { margin: 0 1.25rem 1.25rem; width: auto; }
 }

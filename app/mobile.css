@@ -14,6 +14,7 @@
   html.is-nav-open { overflow: hidden; }
   .is-nav-open .cookie-layer:not(.is-open) { visibility: hidden; }
   .topbar-drawer {
+    width: min(24rem, calc(100vw - 4.25rem));
     overscroll-behavior: contain;
     padding-top: max(1.5rem,env(safe-area-inset-top));
   }
@@ -24,7 +25,32 @@
   .cookie-actions :is(button.week-btn, .cookie-learn, .cookie-prefs-link) { min-height: 44px; }
   .host-flow :is(input,textarea,select) { font-size: 16px; scroll-margin-block: 6rem 10rem; }
   .harbor-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .harbor-footer-links { row-gap: 0; }
+  .harbor-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+  .guide-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .guide-actions { row-gap: 0; }
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .harbor-footer-meta { grid-template-columns: 1fr 1.5fr; }
+  .partnership-page .week-wrap { width: 90%; }
+  .partnership-page .page-top, .festival-guide { padding-block: 6rem 2.5rem; }
+  .partnership-page .host-intro { padding-top: 0; }
+  .partnership-page .host-opening h1 { max-width: 24ch; }
+}
+
+@media (min-width: 560px) and (max-width: 900px) {
+  .day-prints { grid-template-columns: 1fr; }
+  .day-prints article {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+  }
+  .day-prints time { aspect-ratio: auto; }
+  .day-prints time svg { top: auto; height: auto; }
+  .day-prints strong { top: 2.25rem; }
 }
 
 @media (max-width: 720px) {
@@ -81,7 +107,6 @@
   .faq-answer { padding-right: .5rem; }
   .packs .pack-waitlist { text-align: center; }
   .packs .week-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; }
-  .harbor-footer-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .harbor-footer-inner { padding-bottom: max(1.5rem,env(safe-area-inset-bottom)); }
   .cookie-actions { gap: .4rem; justify-content: space-between; }
   .cookie-notice .cookie-actions > * { padding-inline: .5rem; font-size: .82rem; }

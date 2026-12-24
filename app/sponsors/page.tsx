@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { HarborPrint } from "@/components/HarborPrint";
+import { SponsorExamples } from "./SponsorExamples";
 import { pageMeta, site } from "@/lib/site";
-import "@fontsource/space-grotesk/latin-600.css";
 import styles from "./sponsors.module.css";
 
 const sponsorUrl = "https://getwicon.com/bmoretechweekevents/get-involved?type=sponsor";
@@ -19,9 +19,9 @@ const tiers = [
     price: "$500",
     message: "Show your support for local talent.",
     benefits: [
-      "Your logo and a link to your website on the Tech Week site",
-      "Your logo on Tech Week signage",
-      "A thank-you in a group social post featuring our sponsors",
+      "Your logo and a link on our website",
+      "Your logo on event signs",
+      "Your logo in our group sponsor thank-you post",
     ],
   },
   {
@@ -30,51 +30,57 @@ const tiers = [
     message: "Be seen throughout Tech Week.",
     benefits: [
       "Everything in Silver",
-      "Two complimentary Tech Week passes ($100 value)",
-      "Recognition during the opening celebration",
-      "Priority logo placement on the Tech Week website and signage",
+      "Priority logo placement on our website and signs",
       "Your logo on attendee badges",
-      "A dedicated social post about your organization",
-      "A sponsor feature in a Tech Week email",
+      "A social post about your company",
+      "Your company featured in a Tech Week email",
+      "Recognition at the opening celebration",
+      "Two Tech Week passes ($100 value)",
     ],
   },
-];
+] as const;
 
 export default function SponsorsPage() {
   return (
-    <main id="main" className="guide festival-guide">
-      <div className={`guide-inner ${styles.page}`}>
-        <header>
-          <strong>Sponsor Baltimore Tech Week · {site.dates}</strong>
-          <h1>Technology Creates Opportunity.</h1>
-          <p className={styles.mission}>Put your brand behind the people building Baltimore’s future.</p>
-          <p>Your sponsorship keeps workshops affordable for local talent, small business owners and emerging founders. Help a student explore a first job in tech, a shop owner reach new customers or a founder test an idea. We’ll handle the programming.</p>
-        </header>
-        <section aria-label="Sponsorship packages" className={styles.tiers}>
-          {tiers.map(({ name, price, message, benefits }, index) => (
-            <article key={name}>
-              <div className={styles.band}>
-                <HarborPrint day={index} />
-                <h2>{name} Sponsor</h2>
-                <strong>{price}</strong>
-              </div>
-              <h3>{message}</h3>
-              <ul>
-                {benefits.map(benefit => (
-                  <li key={benefit}><Check aria-hidden="true" size={20} />{benefit}</li>
-                ))}
-              </ul>
-              {name === "Silver" && <p className={styles.passNote}>Silver does not include complimentary Tech Week passes.</p>}
-              <a href={sponsorUrl} className="guide-button" target="_blank" rel="noopener noreferrer">
-                Apply for {name} <ArrowUpRight aria-hidden="true" />
-              </a>
-            </article>
-          ))}
-        </section>
-        <footer>
-          <p><strong>Own the conversation.</strong> Lead a panel or roundtable as a <Link href="/partners#panel-sponsor">$1,000 Presenting Host</Link>.</p>
-          <p>Questions about sponsorship? <a href={`mailto:${site.email}`}>{site.email}</a></p>
-        </footer>
+    <main id="main" className="plain-page partnership-page">
+      <div className={`page-top ${styles.page}`}>
+        <div className="week-wrap">
+          <header className="partnership-hero sponsor-intro">
+            <p className="week-kicker">Sponsor Baltimore Tech Week · {site.dates}</p>
+            <h1>Be seen at Baltimore Tech Week, no session required</h1>
+          </header>
+          <section aria-label="Sponsorship packages" className={styles.tiers}>
+            {tiers.map(({ name, price, message, benefits }, index) => (
+              <article key={name}>
+                <div className={styles.band}>
+                  <HarborPrint day={index} />
+                  <h2 className="sponsor-name">{name} Sponsor</h2>
+                  <strong className="sponsor-price">{price}</strong>
+                </div>
+                <p className={styles.message}><em>{message}</em></p>
+                <ul>
+                  {benefits.map(benefit => (
+                    <li key={benefit}><Check aria-hidden="true" size={20} />{benefit}</li>
+                  ))}
+                </ul>
+                <SponsorExamples tier={name} />
+                {name === "Silver" ? (
+                  <p className={styles.passNote}>Silver does not include Tech Week passes.</p>
+                ) : (
+                  <p className={styles.passNote}>Limited to six companies, shared with Presenting Hosts.</p>
+                )}
+                <a href={sponsorUrl} className="guide-button" target="_blank" rel="noopener noreferrer">
+                  Apply for {name} <ArrowUpRight aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </section>
+          <footer>
+            <p><strong>Apply by <time dateTime="2027-01-29">January 29, 2027</time>.</strong></p>
+            <p><em>Want to lead a session too? See <Link href="/partners#signature-host">Signature</Link> and <Link href="/partners#panel-sponsor">Presenting Host</Link>.</em></p>
+            <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          </footer>
+        </div>
       </div>
     </main>
   );
