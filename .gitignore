@@ -26,6 +26,25 @@
 /assets
 /public/
 
+# images (any directory, any letter case)
+*.[aA][pP][nN][gG]
+*.[aA][vV][iI][fF]
+*.[bB][mM][pP]
+*.[gG][iI][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[iI][cC][oO]
+*.[jJ][fF][iI][fF]
+*.[jJ][pP][eE][gG]
+*.[jJ][pP][gG]
+*.[jJ][xX][lL]
+*.[pP][nN][gG]
+*.[sS][vV][gG]
+*.[sS][vV][gG][zZ]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[wW][eE][bB][pP]
+
 # debug
 npm-debug.log*
 yarn-debug.log*
