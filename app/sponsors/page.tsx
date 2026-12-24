@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { HarborPrint } from "@/components/HarborPrint";
 import { PackageExamples } from "@/components/PackageExamples";
-import { pageMeta, site } from "@/lib/site";
+import { hostAndSponsorDeadline, pageMeta, site } from "@/lib/site";
 import styles from "./sponsors.module.css";
 
 const sponsorUrl = "https://getwicon.com/bmoretechweekevents/get-involved?type=sponsor";
@@ -10,7 +10,7 @@ const sponsorUrl = "https://getwicon.com/bmoretechweekevents/get-involved?type=s
 export const metadata = pageMeta(
   "/sponsors",
   "Sponsor Baltimore Tech Week",
-  "Invest in Baltimore’s talent, small businesses and emerging founders. Sponsor Tech Week without hosting a session. Silver is $500 and Gold is $1,000.",
+  `Sponsor Baltimore Tech Week without hosting a session. Silver is $500 and Gold is $1,000. Apply by ${hostAndSponsorDeadline.label}.`,
 );
 
 const tiers = [
@@ -78,7 +78,7 @@ export default function SponsorsPage() {
             ))}
           </section>
           <footer>
-            <p><strong>Apply by <time dateTime="2027-01-29">January 29, 2027</time>.</strong></p>
+            <p><strong>Apply by <time dateTime={hostAndSponsorDeadline.date}>{hostAndSponsorDeadline.label}</time>.</strong></p>
             <p><em>Want to lead a session too? See <Link href="/partners#signature-host">Signature</Link> and <Link href="/partners#panel-sponsor">Presenting Host</Link>.</em></p>
             <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
           </footer>

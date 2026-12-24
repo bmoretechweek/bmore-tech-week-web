@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { hostAndSponsorDeadline } from "@/lib/site";
 import { hostApplicationUrl, packages, presentingHost } from "@/lib/hosting";
 import { HarborPrint } from "./HarborPrint";
 import { PackageExamples } from "./PackageExamples";
@@ -27,7 +28,7 @@ export function HostBoard() {
           </li>
         ))}
       </ul>
-      <p>Apply by <time dateTime="2027-02-14">February 14, 2027</time>. You pay only after approval.</p>
+      <p>Apply by <time dateTime={hostAndSponsorDeadline.date}>{hostAndSponsorDeadline.label}</time>. You pay only after approval.</p>
       <p><em>Don’t want to host? <Link href="/sponsors" className="underline">See Silver and Gold sponsorships</Link>.</em></p>
     </div>
   );

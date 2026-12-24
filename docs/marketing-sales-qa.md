@@ -20,7 +20,7 @@ Use new form links for the new offer so current applicants retain their terms. U
 
 **Presenting Host · $1,000**
 
-Lead a 30-minute panel or roundtable for up to 75 people at 4MLK on April 27 or 28. Your team leads the discussion. Baltimore Tech Week provides the room, AV, promotion and presenter credit. Apply by February 14. No payment is due today.
+Lead a 30-minute panel or roundtable for up to 75 people at 4MLK on April 27 or 28. Your team leads the discussion. Baltimore Tech Week provides the room, AV, promotion and presenter credit. Apply by Friday, March 5, 2027. No payment is due today.
 
 1. Choose a panel, discussion roundtable or speed networking roundtable.
 2. What’s your working title? Who should attend and what will they take away?

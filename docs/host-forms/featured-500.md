@@ -2,7 +2,7 @@
 
 ## 1. Choose your session
 
-April 27–28, 2027 · 4MLK, Baltimore · Apply by February 14, 2027
+April 27–28, 2027 · 4MLK, Baltimore · Apply by Friday, March 5, 2027
 
 **Broader visibility · Up to 75 attendees**
 

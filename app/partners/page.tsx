@@ -1,9 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { HostBoard } from "@/components/HostBoard";
-import { pageMeta, site } from "@/lib/site";
+import { hostAndSponsorDeadline, pageMeta, site } from "@/lib/site";
 
-export const metadata = pageMeta("/partners", "Host a Session at Baltimore Tech Week", "Lead a session at Baltimore Tech Week. Compare Community, Signature and Presenting Host packages starting at $250. Apply by February 14, 2027.");
+export const metadata = pageMeta("/partners", "Host a Session at Baltimore Tech Week", `Lead a session at Baltimore Tech Week. Compare Community, Signature and Presenting Host packages starting at $250. Apply by ${hostAndSponsorDeadline.label}.`);
 
 export default function PartnersPage() {
   const foodForm = process.env.FOOD_BEVERAGE_TALLY_URL?.trim() || "https://tally.so/r/laRA8X";
@@ -19,7 +19,7 @@ export default function PartnersPage() {
                 <p className="plain-lede">Every package includes a 30-minute session in a dedicated room, with AV and microphones.</p>
                 <div className="host-actions">
                   <a href="#packages">Compare packages <ArrowRight size={19} aria-hidden="true" /></a>
-                  <p>Apply by <time dateTime="2027-02-14">February 14, 2027</time></p>
+                  <p>Apply by <time dateTime={hostAndSponsorDeadline.date}>{hostAndSponsorDeadline.label}</time></p>
                 </div>
               </div>
               <figure>

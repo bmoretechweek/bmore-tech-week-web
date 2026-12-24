@@ -69,6 +69,11 @@ export const sponsorPaths = [
 export const ticketPricing = `${ticketPrice} general admission · ${studentPrice} for students`;
 const festivalTheme = "Three days. One tech community.";
 
+export const hostAndSponsorDeadline = {
+  date: "2027-03-05",
+  label: "Friday, March 5, 2027",
+};
+
 export const site = {
   name: "Baltimore Tech Week",
   year: 2027,
