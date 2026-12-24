@@ -49,7 +49,6 @@ export default function TicketsPage() {
         <p className={styles.terms}>Room capacity varies. Some sessions may require a separate RSVP.</p>
         <div className={styles.links}>
           <Link href="/schedule">Explore the Tech Week Guide <ArrowRight aria-hidden="true" /></Link>
-          <a href={`mailto:${site.email}?subject=Tech%20Week%20passes`}>Ask about groups, refunds or transfers</a>
         </div>
       </div>
     </main>

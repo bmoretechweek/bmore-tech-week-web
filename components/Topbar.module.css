@@ -1,0 +1,120 @@
+.group {
+  position: relative;
+  flex: none;
+}
+
+.group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.group summary::-webkit-details-marker { display: none; }
+.group[open] summary svg { transform: rotate(180deg); }
+
+.options {
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  width: 21rem;
+  padding: .45rem;
+  border-radius: .95rem;
+  background: #fff8ea;
+  box-shadow: 0 12px 36px #07141f33;
+  text-align: left;
+  text-shadow: none;
+  white-space: normal;
+}
+
+.options a {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  padding: .85rem;
+  border-radius: .6rem;
+  color: #071b32;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.options a svg { flex: none; }
+.options small {
+  display: block;
+  margin-top: .2rem;
+  color: #34495c;
+  font-size: .9rem;
+  font-weight: 400;
+}
+
+.options a:is(:hover, :focus-visible, [aria-current]) { background: #f9df95; }
+.group :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (min-width: 1041px) {
+  .group:is([open], :has([aria-current]), :hover) summary::after {
+    background: var(--gold);
+    opacity: 1;
+  }
+
+  .options {
+    width: 18.75rem;
+    border-radius: .75rem;
+    box-shadow: 0 4px 10px #07141f0d, 0 14px 32px #07141f24;
+  }
+
+  .options a {
+    position: relative;
+    align-items: center;
+    gap: .625rem;
+    padding: .625rem;
+    font-size: .9375rem;
+  }
+
+  .options a + a::before {
+    content: "";
+    position: absolute;
+    inset: 0 .625rem auto;
+    height: 1px;
+    background: #071b3217;
+  }
+
+  .options .icon {
+    box-sizing: content-box;
+    width: 18px;
+    height: 18px;
+    padding: 8px;
+    border-radius: .55rem;
+    background: #f8e8bd;
+  }
+
+  .options small { font-size: .8125rem; }
+  .arrow { position: absolute; right: .75rem; top: .75rem; opacity: 0; }
+  .options a:is(:hover, :focus-visible) .arrow { opacity: 1; }
+}
+
+@media (min-width: 1041px) and (prefers-reduced-motion: no-preference) {
+  .group[open] .options { animation: reveal 180ms ease-out; }
+  .options a { transition: background-color 150ms ease; }
+  .arrow { transform: translateX(-4px); transition: opacity 150ms, transform 150ms; }
+  .options a:is(:hover, :focus-visible) .arrow { transform: translateX(0); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1040px) {
+  .options {
+    position: static;
+    width: 100%;
+    margin-block: .5rem;
+    padding: .3rem;
+    box-shadow: none;
+  }
+  .options a { padding: .7rem .5rem; gap: .55rem; }
+}

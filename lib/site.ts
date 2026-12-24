@@ -330,10 +330,11 @@ export const nav = {
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
     { href: "/schedule", label: "Tech Week Guide" },
-    { href: "/partners", label: "Host an Event" },
-    { href: "/sponsors", label: "Sponsor" },
-    { href: "/volunteer", label: "Volunteer" },
-    { href: "/tickets", label: "Pass details" },
+  ],
+  involved: [
+    { href: "/partners", label: "Host an Event", description: "Lead a workshop, panel or demo.", compactDescription: "Share your expertise." },
+    { href: "/sponsors", label: "Become a Sponsor", description: "Invest in Baltimore’s tech community.", compactDescription: "Invest in Baltimore’s future." },
+    { href: "/volunteer", label: "Volunteer", description: "Join the crew behind Tech Week.", compactDescription: "Help make Tech Week happen." },
   ],
 };
 
