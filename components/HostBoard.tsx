@@ -8,7 +8,7 @@ export function HostBoard() {
     {
       name: "Presenting Host", price: 1000, seats: 75,
       benefits: [
-        "All Event Host promotion benefits",
+        "All Signature Host promotion benefits",
         "“Presented by” credit on your panel or roundtable",
         "Official Tech Week sponsor recognition and logo placement",
         "Your logo on attendee badges",

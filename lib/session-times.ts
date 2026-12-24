@@ -12,7 +12,7 @@ function day(tuesday: boolean, morning: string, afternoon: string, lunch: string
   ];
   let event = tuesday ? 0 : 4;
   let community = tuesday ? 0 : 6;
-  const eventHost = () => "Event Host " + String(++event).padStart(2, "0");
+  const eventHost = () => "Signature Host " + String(++event).padStart(2, "0");
   const communityHost = () => "Community Host " + String(++community).padStart(2, "0");
   return [
     [540, "Breakfast & networking", "Open coworking"],
@@ -83,7 +83,7 @@ export const hostedSessions: Partial<Record<string, HostedSession>> = {
     title: "AI Marketing for Small Businesses",
     host: "Quintel",
   },
-  "Event Host 06": {
+  "Signature Host 06": {
     title: "From Idea to App: Building a Tech Startup Around Something You Love",
     host: "Donnisha Davis · Flixmate",
   },

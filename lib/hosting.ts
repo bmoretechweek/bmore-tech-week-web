@@ -13,7 +13,7 @@ export const packages = [
     ],
   },
   {
-    name: "Event Host", price: 500, seats: 75,
+    name: "Signature Host", price: 500, seats: 75,
     focus: "Broader visibility",
     bestFor: ["Thought leadership", "Employer branding", "Product awareness", "Community engagement"],
     includes: "Everything in Community Host, plus",

@@ -11,7 +11,7 @@ Hold promotion of the revised host packages until the application forms match. T
 | Destination | Observed on the first page in Chrome | Required for the revised offer |
 |---|---|---|
 | [Community](https://tally.so/r/M15Ob8) | Roundtables and workshops run 45 minutes. | Community Host · $250 · up to 20. Offer a 30-minute talk, workshop or product demo. |
-| [Event Host](https://tally.so/r/Vp8lZj) | Featured Host offers panels and roundtables. Workshops show 20 seats and 45 minutes. | Event Host · $500 · up to 75. Same formats and duration as Community. Lead with featured placement, dedicated promotion and priority scheduling. |
+| [Signature Host](https://tally.so/r/Vp8lZj) | Featured Host offers panels and roundtables. Workshops show 20 seats and 45 minutes. | Signature Host · $500 · up to 75. Same formats and duration as Community. Lead with featured placement, dedicated promotion and priority scheduling. |
 | [Current sponsorship form](https://tally.so/r/aOGx1W) | Three sponsor tiers. $1,000 buys Supporting Sponsor. Presenting Sponsor is $2,500. | Create a dedicated Presenting Host application. $1,000 · up to 75 · 30-minute panel or roundtable. Include speed networking. Keep festival sponsorship inquiries separate. |
 
 Use new form links for the new offer so current applicants retain their terms. Update the two links in lib/hosting.ts and the sponsor destination in components/HostBoard.tsx, including the production environment override. Review earlier agreements individually.
@@ -42,7 +42,7 @@ Lead a 30-minute panel or roundtable for up to 75 people at 4MLK on April 27 or 
 ## Host sales and growth
 
 - Use “Apply to host” with the tier name on each card. Put “No payment today. We review your event before you pay.” above the buttons. Offer one optional 15-minute call below the cards. The current call request opens email.
-- Give each tier a concrete example. Community can demonstrate a tool in a small group. Event Host can teach a workshop with dedicated promotion. Presenting can convene an employer roundtable with presenter credit.
+- Give each tier a concrete example. Community can demonstrate a tool in a small group. Signature Host can teach a workshop with dedicated promotion. Presenting can convene an employer roundtable with presenter credit.
 - With permission, show three confirmed hosts and their topics near the application buttons. Keep tentative times and individual payments private.
 - Start with six unique host referral links and one for each confirmed distribution partner. Example path /?utm_source=host01&utm_medium=partner&utm_campaign=btw2027. Use separate links for host recruitment and ticket referrals. Verify attribution survives consent, navigation, Tally and checkout. The code passes campaign tags after analytics consent. End-to-end attribution is unverified.
 - Review weekly by channel. Track applications per hosting page visitor, paid hosts per approved application, paid tickets per checkout start, and committed versus collected revenue. Separate referral sources from direct or unknown traffic. Establish a baseline before setting conversion targets.

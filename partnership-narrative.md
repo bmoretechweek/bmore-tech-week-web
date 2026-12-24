@@ -23,7 +23,7 @@ You control the programming. Every package includes an official festival listing
 | Hosting package | Focus and capacity | Best for |
 | --- | --- | --- |
 | Community Host · $250 | Focused engagement · Up to 20 attendees | Product education, Hands-on workshops, Relationship building, Specialized audiences, Program recruitment |
-| Event Host · $500 | Broader visibility · Up to 75 attendees | Thought leadership, Employer branding, Product awareness, Community engagement |
+| Signature Host · $500 | Broader visibility · Up to 75 attendees | Thought leadership, Employer branding, Product awareness, Community engagement |
 | Presenting Host · $1,000 | Sponsor recognition · Up to 75 attendees | Branded panels and roundtables |
 
 Restaurants, cafés, and beverage brands can also bring people together over breakfast, lunch, or refreshments between sessions.
