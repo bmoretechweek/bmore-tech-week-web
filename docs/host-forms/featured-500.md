@@ -1,10 +1,14 @@
-# Baltimore Tech Week 2027 | Signature Host Application · $500
+# Baltimore Tech Week 2027 | Event Host Application · $500
 
 ## 1. Choose your session
 
 April 27–28, 2027 · 4MLK, Baltimore · Apply by February 14, 2027
 
-Reach up to 75 people with a talk, product demo or workshop. Your package includes priority scheduling, featured schedule placement, a dedicated social post, featured email coverage and logo recognition online and on festival signage. We provide the room, AV, microphones and on-site coordination. No payment is due today.
+**Broader visibility · Up to 75 attendees**
+
+Best for thought leadership, employer branding, product awareness and community engagement. You control the programming. We provide an official festival listing and shared promotion. Room capacity is a maximum. Attendance is not guaranteed.
+
+Your package includes priority scheduling, featured schedule placement, a dedicated social post, featured email coverage and logo recognition online and on festival signage. We provide the room, AV, microphones and on-site coordination. No payment is due today.
 
 **Which format would you like to host?** (Single choice, required)
 
@@ -51,12 +55,12 @@ Show only the matching question and require it when visible.
 
 **Required checkbox**
 
-I’m applying for the $500 Signature Host package. I understand that my session is confirmed only after approval and payment.
+I’m applying for the $500 Event Host package. I understand that my session is confirmed only after approval and payment.
 
-**Submit button** — Submit Signature Host Application
+**Submit button** — Submit Event Host Application
 
 ## Confirmation screen
 
-Thanks for applying as a Signature Host. We’ll review your proposal and availability. If approved, you’ll receive a proposed time, hosting agreement and payment instructions by email. After payment, we’ll collect speaker details and promotional materials.
+Thanks for applying as an Event Host. We’ll review your proposal and availability. If approved, you’ll receive a proposed time, hosting agreement and payment instructions by email. After payment, we’ll collect speaker details and promotional materials.
 
 Questions? Email team@bmoretechweek.com.

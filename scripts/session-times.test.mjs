@@ -7,7 +7,7 @@ test("Each day fits two panels and ten hosted sessions with transition time", ()
   for (const { blocks } of programDays) {
     assert.equal(blocks[0][0], 540);
     assert.deepEqual(blocks.filter(b => b[3] === "panel").map(b => b[0]), [630, 885]);
-    assert.equal(blocks.filter(b => b[1].startsWith("Signature Host") || b[1] === "Presenting Host").length, 4);
+    assert.equal(blocks.filter(b => b[1].startsWith("Event Host") || b[1] === "Presenting Host").length, 4);
     assert.equal(blocks.filter(b => b[2]?.startsWith("Community Host")).length, 6);
     let lastEnd = 0;
     for (const [index, [start, , community, kind]] of blocks.entries()) {

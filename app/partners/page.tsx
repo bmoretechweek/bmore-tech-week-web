@@ -4,7 +4,7 @@ import Image from "next/image";
 import { HostBoard } from "@/components/HostBoard";
 import { hq, pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("/partners", "Host an Event", "Host a workshop, give a product demo or lead a conversation at Baltimore Tech Week. Hosting at 4MLK starts at $250.");
+export const metadata = pageMeta("/partners", "Host an Event", "Host an event at Baltimore Tech Week to meet potential customers, business partners and future hires. Share your expertise and introduce your work to new audiences.");
 
 export default function PartnersPage() {
   const foodForm = process.env.FOOD_BEVERAGE_TALLY_URL?.trim() || "https://tally.so/r/laRA8X";
@@ -16,8 +16,8 @@ export default function PartnersPage() {
             <div className="host-opening">
               <div>
                 <p className="week-kicker">Baltimore Tech Week · April 26–28, 2027</p>
-                <h1>Host an event <br />at {hq.venue}</h1>
-                <p className="plain-lede">Show a small business owner how your product works or walk a student through a real project on your team. Keep the conversation going over coffee at 4MLK. We provide the room, AV, microphones and promotion.</p>
+                <h1>Connect with Baltimore’s tech community</h1>
+                <p className="plain-lede">Host an event at Baltimore Tech Week to share your expertise and introduce your products, services or career opportunities to new audiences. We handle the venue at {hq.venue}, AV, branding and promotion so your team can focus on building relationships.</p>
                 <div className="host-actions">
                   <a href="#packages">Compare packages <ArrowRight size={19} aria-hidden="true" /></a>
                   <p>Apply by <time dateTime="2027-02-14">February 14, 2027</time></p>
@@ -32,25 +32,26 @@ export default function PartnersPage() {
           <section className="partnership-section" aria-labelledby="host-investment">
             <div className="host-investment">
               <div>
-                <h2 id="host-investment">More Than a Hosting Fee. An Investment in Baltimore.</h2>
-                <p className="mt-4"><strong>Baltimore Tech Week is built with the community, for the community.</strong></p>
+                <h2 id="host-investment">Who would you like to meet?</h2>
+                <p className="mt-4">Plan your session around the conversation you want to continue after Tech Week.</p>
               </div>
               <div>
-                <p>Our goal is to create a sustainable model that doesn’t rely solely on sponsorships. Hosting fees help support the planning, operations, and resources needed to bring Baltimore Tech Week to life while keeping participation affordable.</p>
-                <p>Whether through time, expertise, resources, or financial support, everyone brings something to the table. Together, we’re creating opportunities for Baltimore.</p>
-                <p><strong>Technology Creates Opportunity.</strong></p>
+                <p><strong>Potential customers.</strong> Show a small business owner how your product or service solves a problem they face. Ask what would make it work better for them.</p>
+                <p><strong>Future teammates.</strong> Walk students through a real project, let them try one of the tasks and show them how to apply for an opening.</p>
+                <p><strong>Community partners.</strong> Bring local organizations together to compare the needs they see and identify people they can refer to one another.</p>
               </div>
             </div>
             <ul className="host-commitments">
-              <li><strong>Affordable Participation</strong></li>
-              <li><strong>Shared Investment</strong></li>
-              <li><strong>Community Impact</strong></li>
-              <li><strong>Long-Term Sustainability</strong></li>
+              <li><strong>Product demos</strong></li>
+              <li><strong>Hands-on workshops</strong></li>
+              <li><strong>Expert talks</strong></li>
+              <li><strong>Panels and roundtables</strong></li>
             </ul>
           </section>
           <section className="partnership-section">
-            <p>Be seen throughout Tech Week without hosting a session. <Link className="underline" href="/sponsors">Compare Silver ($500) and Gold ($1,000) sponsorships</Link></p>
             <HostBoard />
+            <p>Hosting fees help cover planning and operations so Baltimore Tech Week can keep participation affordable.</p>
+            <p>Be seen throughout Tech Week without hosting a session. <Link className="underline" href="/sponsors">Compare Silver ($500) and Gold ($1,000) sponsorships</Link></p>
             <p>Just want to attend? <Link className="underline" href="/tickets">See what your Tech Week pass includes</Link></p>
           </section>
           <section className="partnership-section food-partners" id="food" aria-labelledby="food-heading">

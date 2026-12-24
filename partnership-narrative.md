@@ -14,13 +14,17 @@ You’ll hear where people get stuck, introduce your work to residents who could
 
 ## Host an event
 
-Your team brings the speakers and programming. Baltimore Tech Week provides an approved venue slot, an official calendar listing, and shared promotion.
+Connect directly with Baltimore’s technology community. A workshop or demo gives new audiences a chance to see your expertise firsthand, ask about your products or services, and explore opportunities with your team.
 
-| Hosting package | Room | Suggested format |
+Bring your speakers and programming. We handle the venue, AV, branding and promotion so you can focus on building relationships.
+
+You control the programming. Every package includes an official festival listing and shared promotion. Room capacities are maximums. Attendance is not guaranteed.
+
+| Hosting package | Focus and capacity | Best for |
 | --- | --- | --- |
-| Workshop Host · $250 | 20 people | Hands-on practice or small discussion |
-| Session or Networking Host · $500 | 75 people | Talk, panel, demonstration, mixer, or industry meetup |
-| Featured Event Host · $1,000 | 75 people | Longer or multi-part program |
+| Community Host · $250 | Focused engagement · Up to 20 attendees | Product education, Hands-on workshops, Relationship building, Specialized audiences, Program recruitment |
+| Event Host · $500 | Broader visibility · Up to 75 attendees | Thought leadership, Employer branding, Product awareness, Community engagement |
+| Presenting Host · $1,000 | Sponsor recognition · Up to 75 attendees | Branded panels and roundtables |
 
 Restaurants, cafés, and beverage brands can also bring people together over breakfast, lunch, or refreshments between sessions.
 

@@ -3,6 +3,8 @@ export const hostApplicationUrl = "https://getwicon.com/bmoretechweekevents/get-
 export const packages = [
   {
     name: "Community Host", price: 250, seats: 20,
+    focus: "Focused engagement",
+    bestFor: ["Product education", "Hands-on workshops", "Relationship building", "Specialized audiences", "Program recruitment"],
     benefits: [
       "Your event on the Tech Week schedule",
       "A link you can share so people can sign up",
@@ -11,7 +13,9 @@ export const packages = [
     ],
   },
   {
-    name: "Signature Host", price: 500, seats: 75,
+    name: "Event Host", price: 500, seats: 75,
+    focus: "Broader visibility",
+    bestFor: ["Thought leadership", "Employer branding", "Product awareness", "Community engagement"],
     includes: "Everything in Community Host, plus",
     benefits: [
       "Your event marked “Featured” on the Tech Week schedule",

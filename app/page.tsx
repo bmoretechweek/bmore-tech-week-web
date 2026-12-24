@@ -78,10 +78,10 @@ export default function Home() {
             <figcaption>Photo by <a href="https://www.4mlk.com/">4MLK</a></figcaption>
           </figure>
           <div>
-            <h2 id="home-host-heading">Host your own event at Baltimore Tech Week</h2>
-            <p>Teach a workshop, demo your product or lead a panel. Bring your team and your ideas. We’ll provide the room, equipment and promotion.</p>
+            <h2 id="home-host-heading">Meet your next customer, business partner or teammate</h2>
+            <p>Host a Baltimore Tech Week event to connect directly with Baltimore’s tech community. Teach a skill, introduce a service or let people try your product and tell you what they think.</p>
             <strong>Hosting starts at $250.</strong>
-            <Link className="guide-button" href="/partners">Explore hosting packages <ArrowRight aria-hidden="true" /></Link>
+            <Link className="guide-button" href="/partners">Explore hosting options <ArrowRight aria-hidden="true" /></Link>
           </div>
         </section>
       </main>

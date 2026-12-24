@@ -4,7 +4,11 @@
 
 April 27–28, 2027 · 4MLK, Baltimore · Apply by February 14, 2027
 
-Lead a focused session for up to 20 people. Your package includes an official festival listing, shared promotion, a shareable registration link and website logo recognition. We provide the room, AV, microphones and on-site coordination. No payment is due today.
+**Focused engagement · Up to 20 attendees**
+
+Best for product education, hands-on workshops, relationship building, specialized audiences and program recruitment. You control the programming. We provide an official festival listing and shared promotion. Room capacity is a maximum. Attendance is not guaranteed.
+
+Your package includes a shareable registration link and website logo recognition. We provide the room, AV, microphones and on-site coordination. No payment is due today.
 
 **Which format would you like to host?** (Single choice, required)
 
